@@ -20,6 +20,14 @@ func 每帧(delta: float) -> void:
 	var h = host
 	# 键盘归不归我（没被操控时不能因为别人按方向键就自己爬）
 	var 受控: bool = h.受控()
+	# 【2026-11-15 瘫即死】对局已结束（挂了结算的图里打空两格血）就彻底躺平：
+	# 不吃方向键、不蹭爬、不自救——死了没有站起来的路。
+	# 没挂结算的图里 `Match.对局结束` 永远是 false，这条不挡人，老自测照旧能爬能自救。
+	if Match.对局结束:
+		h.velocity.x = move_toward(h.velocity.x, 0.0, h.FRICTION * delta)
+		通用重力(h, delta)
+		h.move_and_slide()
+		return
 
 	# ── 爬行：4 档速度（隐形重物唯一露在外面的表现）───────
 	var dir: float = Input.get_axis("left", "right") if 受控 else 0.0
@@ -30,10 +38,7 @@ func 每帧(delta: float) -> void:
 		h.velocity.x = move_toward(h.velocity.x, 0.0, h.FRICTION * delta)
 
 	# 重力照常 —— 被放下 / 被搬到空中会自己落到地上
-	if not h.is_on_floor():
-		h.velocity.y += h.GRAVITY * delta
-	else:
-		h.velocity.y = 0.0
+	通用重力(h, delta)
 
 	# 只有当前被玩家操作时才响应 H 自救，避免一次按键让所有瘫痪角色同时起身。
 	if 受控:
@@ -42,26 +47,29 @@ func 每帧(delta: float) -> void:
 	h.move_and_slide()
 
 
+## 离开本状态时收尾：自救中途被扛走 / 被队友拉起，进度作废、头顶读条收起。
+## 不清的话进度会留着半截 —— 下次瘫倒自救从中间续起，读条也残留在头顶。
+## 自救成功自己爬起来的那条路不用管：走完时进度和读条已经自己清过了，这里再清一遍无副作用。
+func 离开(_下个: String = "") -> void:
+	host.清自救()
+
+
 ## 瘫痪时按住 H：自己爬起来。条走满 `自救读条` 秒站起，颜色由红变白。
 func _推进自救(h, delta: float) -> void:
 	if not Input.is_action_pressed("self_rescue"):
-		h._自救进度 = 0.0
-		h._收读条()
+		h.清自救()
 		if not h.被扛着:
 			h.换色(h.瘫痪变色)
 		return
 
 	# 刚按下（进度还在 0）：开一根条。之后每帧只报进度，不重复开
-	if h._自救进度 <= 0.0:
-		h._我的读条().开始(h, "自救", h.自救读条)
+	h.自救开场()
 
-	h._自救进度 += delta
-	h._我的读条().推进(h._自救进度)
-	h.换色(h.瘫痪变色.lerp(Color.WHITE, minf(h._自救进度 / h.自救读条, 1.0)))
+	var 比: float = h.自救推进(delta)
+	h.换色(h.瘫痪变色.lerp(Color.WHITE, 比))
 
-	if h._自救进度 >= h.自救读条:
-		h._自救进度 = 0.0
-		h._收读条()
+	if 比 >= 1.0:
+		h.清自救()
 		h.换色(Color.WHITE)
 		h.拉起()                     # 血量补满 → 瘫痪 getter 自动变 false → 下一帧抢占切回正常
 		print("[学生] 自救成功，自己爬起来了")

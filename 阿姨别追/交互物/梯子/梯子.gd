@@ -36,6 +36,11 @@ func setup(中心: Vector2, 高: float, 宽: float = 32.0, 显示贴图: bool = 
 	var 图: Sprite2D = $Sprite2D
 	图.visible = 显示贴图
 	if 显示贴图:
-		var 原尺寸: Vector2 = 图.texture.get_size()
-		图.scale = Vector2(宽 / 原尺寸.x, 高 / 原尺寸.y)
-		图.position = Vector2.ZERO
+		# 要显示但没贴图：当场报错并藏掉，别在 get_size() 上直接崩
+		if 图.texture == null:
+			push_error("[梯子] 开了「显示贴图」但 Sprite2D 没有贴图（位置 %s）" % 中心)
+			图.visible = false
+		else:
+			var 原尺寸: Vector2 = 图.texture.get_size()
+			图.scale = Vector2(宽 / 原尺寸.x, 高 / 原尺寸.y)
+			图.position = Vector2.ZERO

@@ -24,25 +24,23 @@ const 瘫痪状态 := preload("res://角色/学生/状态/瘫痪.gd")
 const 被搬运状态 := preload("res://角色/学生/状态/被搬运.gd")
 const 旁观状态 := preload("res://角色/学生/状态/旁观.gd")
 const 已逃出状态 := preload("res://角色/学生/状态/已逃出.gd")
+const 已死亡状态 := preload("res://角色/学生/状态/已死亡.gd")
 
 ## 状态机本体。`_ready` 里建，状态对象也在那儿注册。
 ## 下划线开头：供状态脚本通过 `host._机器` 取用。
 var _机器
 
 # ── 手感 ─────────────────────────────────────────────────────
-const SPEED: float = 260.0     #速度（常走）
-const ACCEL: float = 1400.0
+const SPEED: float = 200.0     #速度（常走）
+const ACCEL: float = 1000.0
 const FRICTION: float = 1800.0
 
 # 按住 Shift：减速档（按住=慢走，松手=快走）
-const SLOW_SPEED: float = 150.0  # 慢走目标速度。嫌不够慢 → 调小
-const SLOW_DECEL: float = 100.0  # 减速快慢。嫌切太突兀 → 调小
-const SPRINT_TIME: float = 0.16   # 冲刺时长（废弃，暂留）
-const SPRINT_CD: float = 1.5     # 冲刺冷却（废弃，暂留）
-const SPRINT_SPEED: float = 288.0  # 冲刺速度（废弃，暂留）
+const SLOW_SPEED: float = 100.0  # 慢走目标速度。嫌不够慢 → 调小
+const SLOW_DECEL: float = 50.0  # 减速快慢。嫌切太突兀 → 调小
 
-const GRAVITY: float = 368.0   #跳
-const JUMP_VELOCITY: float = -260.0
+const GRAVITY: float = 200.0   #跳
+const JUMP_VELOCITY: float = -180.0
 const JUMP_CUT: float = 0.45
 const COYOTE_TIME: float = 0.10
 const JUMP_BUFFER: float = 0.12
@@ -75,14 +73,18 @@ var _下穿剩余: float = 0.0
 # ── 血量与瘫痪 ───────────────────────────────────────────────
 # 学生 2 格血，被打中掉 1 格；两格打空进入瘫痪：不能动、不能交互，可被扛走。
 const MAX_HP: int = 2                      # 血量上限（格子数，不是小数）
-const 瘫痪变色 := Color(1.0, 0.35, 0.35, 0.6)  # 瘫痪时的身体颜色（红 + 半透明）
+const 瘫痪变色 := Color(0.903, 0.473, 0.133, 0.6)  # 瘫痪时的身体颜色（红 + 半透明）
 const 拉起读条: float = 4.0                 # 拉队友起来要按住多久（秒）
 const 自救读条: float = 2.0                 # 自己爬起来的时长（秒）
-## 站立 / 瘫痪时身体所在的物理层。瘫痪时换到「瘫痪」层，
-## 好让其他角色能跨过去，同时感应区仍然能找到。
+## 站立 / 瘫痪时身体所在的物理层。
+## 【2026-11-15 改，主人定：人和人不再互相挡路】站着时占**角色层**（第 6 层），
+## 不再是「地板层」—— 地板层是墙和楼板的地盘，人也住那儿的话，两个身体会互相顶住。
+## 现在学生和宿管的 mask 都只认地形，谁也不认角色层 → 两人可以互相穿过去。
+## 瘫痪时**两层都占**：角色层让宿管的棍子和视线照旧找得到他，
+## 瘫痪层是老规矩（出口 / 判定区 / 视锥都认这一层，别断）。
 ## 具体位掩码只在 `数据/通用规则.gd` 定义，这里引用。
-const 正常碰撞层: int = 规则.层_地板
-const 瘫痪碰撞层: int = 规则.层_瘫痪
+const 正常碰撞层: int = 规则.层_角色
+const 瘫痪碰撞层: int = 规则.层_角色 | 规则.层_瘫痪
 
 var 血量: int = MAX_HP                     # 现在还剩几格
 
@@ -202,10 +204,10 @@ const 重量档位 := preload("res://数据/重量档位.gd")
 
 var _负重公斤: float = 0.0        # 扛着的东西多重（空手 = 0）
 var _负重档名: String = "空手"    # "1 档" / "2 档" / "3 档" / "4 档" / "空手"
-var _移速倍率: float = 1.0        # 目标速度乘它
-var _跳跃高度倍率: float = 1.0    # 跳跃**高度**乘它（初速要开根，见起跳那段）
-var _可否慢走: bool = true        # 负重时禁 Shift
-var _可否攀爬: bool = true        # 2 档以上爬不了梯
+var 移速倍率: float = 1.0        # 目标速度乘它
+var 跳跃高度倍率: float = 1.0    # 跳跃**高度**乘它（初速要开根，见起跳那段）
+var 可否慢走: bool = true        # 负重时禁 Shift
+var 可否攀爬: bool = true        # 2 档以上爬不了梯
 var _拖行: bool = false           # 只能拖在地上走（决定箱子挂在胸前还是脚边）
 
 
@@ -216,9 +218,6 @@ var _item_icon: Texture2D = null
 # 土狼时间、跳跃记账、顶点定格这些手感记忆需要跨状态保持，所以在角色身上。
 var _coyote: float = 0.0
 var _buffer: float = 0.0
-var _sprint_left: float = 0.0
-var _sprint_dir: float = 0.0
-var _sprint_cd: float = 0.0
 var _hang_left: float = 0.0   # 顶点定格还剩几秒（0=没在定格）
 var _fast_fall: bool = false  # 定格结束后处于快落中
 
@@ -226,12 +225,13 @@ var _fast_fall: bool = false  # 定格结束后处于快落中
 func _ready() -> void:
 	# ── 碰撞层按规则表设置 ───────────────────────────────────
 	# `.tscn` 里的数值是备份；这里以规则表为准，出生时统一纠正一次。
-	collision_layer = 正常碰撞层                              # 站立时占「地板」层，别人能撞见我
+	collision_layer = 正常碰撞层                              # 站着时占「角色」层（第 6 层）
 	collision_mask = 规则.人站的地面                           # 认：地板 + 可以穿过的地板（踩得住）
 	$ClimbZone.collision_mask = 规则.层_梯子                   # 攀爬感应区只认梯子
-	# 感应区认三层：站着的人（地板层）+ 瘫倒的人（瘫痪层）+ 可搬的东西（交互物层）。
-	# 站着的人要能被搬，就必须认地板层；门 / 墙虽然也在这层，但没「拉起」接口，会被 _贴身队友 筛掉。
-	$PickupZone.collision_mask = 规则.层_地板 | 规则.层_瘫痪 | 规则.层_交互物
+	# 感应区认三层：站着的人（角色层）+ 瘫倒的人（瘫痪层）+ 可搬的东西（交互物层）。
+	# 站着的人要能被搬，就必须认角色层；角色层上只有人，筛起来比地板层干净
+	# （以前认地板层，墙 / 门 / 楼板全都会挤进感应区，再靠「有没有接口」筛掉）。
+	$PickupZone.collision_mask = 规则.场上有个人 | 规则.层_交互物
 	$ClimbZone.area_entered.connect(_on_climb_enter)
 	$ClimbZone.area_exited.connect(_on_climb_exit)
 	# 被抛出时的飞行参数：原点就在脚底，所以底半高是 0；碰撞体 20 宽 → 半宽 10
@@ -264,6 +264,7 @@ func _搭状态机() -> void:
 	_机器.加(状态名.被搬运, 被搬运状态.new())
 	_机器.加(状态名.旁观, 旁观状态.new())
 	_机器.加(状态名.已逃出, 已逃出状态.new())
+	_机器.加(状态名.已死亡, 已死亡状态.new())
 	_机器.启动(状态名.正常)
 
 
@@ -275,15 +276,19 @@ func _on_control_changed(who: Node) -> void:
 	# 控制权被拿走：手上的力条、救援读条都得当场收掉。
 	# 这两件事本来就有两道保险（`正常.离开` 收力条、`旁观.进入` 收读条），
 	# 这里在信号里再做一次 —— 全是置空操作，重复做是幂等的，不会互相打架。
-	_取消蓄力()
-	_取消救人()
+	取消蓄力()
+	取消救人()
 
 
 ## 对局账本说「有人逃出去了」。是自己就把标记立起来，
 ## 下一帧 `抢占()` 会把我接进「已逃出」
+## 【2026-11-15 加】别人逃出去也要看一眼：楼里又少一个人，
+## 如果我是瘫着的最后一个，这一下就该判我输了（见 `_检查判负`）。
 func _on_escaped(谁: Node) -> void:
 	if 谁 == self:
 		已逃出 = true
+		return
+	_检查判负()
 
 
 func _on_climb_enter(_area: Area2D) -> void:
@@ -321,8 +326,10 @@ func 抢占(现在: String) -> String:
 		return 状态名.已逃出         # 已经跑出大门：最高优先级，任何输入都抢不回来
 	if 被扛着 or _抛投.在飞:
 		return 状态名.被搬运          # 身体不由我做主：被扛着走，或被扔在空中
+	if Match.对局结束 and 瘫痪:
+		return 状态名.已死亡          # 【2026-11-15】瘫即死：终局已宣布，这个学生彻底躺平
 	if 瘫痪:
-		return 状态名.瘫痪            # 两格血打空，趴地上（能蹭着挪）
+		return 状态名.瘫痪            # 两格血打空，趴地上（能蹭着挪——只在还没结算的场景里出现）
 	if 被钉住:
 		return 状态名.插钥匙中        # 锁孔前那几秒，钉住
 	if Director.当前控制 != null and Director.当前控制 != self:
@@ -344,7 +351,7 @@ func 受控() -> bool:
 
 ## 是否该进入攀爬。已经在爬时直接返回 true，避免松手后掉下去。
 func _该攀爬() -> bool:
-	if not _on_ladder or not _可否攀爬:
+	if not _on_ladder or not 可否攀爬:
 		return false
 	if _机器 != null and _机器.当前() == 状态名.攀爬:
 		return true
@@ -355,7 +362,7 @@ func _该攀爬() -> bool:
 
 ## 摘掉「可以穿过的地板」这一层，稍后由 `_推进下穿` 挂回。
 ## 给一点向下初速，避免摘层当帧看起来像没反应。
-func _开始下穿() -> void:
+func 开始下穿() -> void:
 	collision_mask &= ~规则.层_可穿过地板
 	_下穿剩余 = 规则.下穿放开时长
 	velocity.y = 20.0
@@ -383,18 +390,18 @@ func _上报交互(键: String) -> bool:
 
 ## F 键按下：搬运相关的交互收在这一个键里，顺序即优先级，谁先接手就到此为止。
 ##   1 肩上有队友 → 开始蓄力，松手按蓄力长短把人扔出去
-##   2 手上有箱子 → 开始蓄力，松手才扔（见 `_松开交互`）
+##   2 手上有箱子 → 开始蓄力，松手才扔（见 `松开交互`）
 ##   3 环境 → 箱子、道具（"interaction"）
 ##   4 身边的人 → 扛起最近的队友（站着、瘫着都算）
-## 门不在这条链里：门走 E（见 `_open_door`），这样门口堆着箱子也开得掉门。
+## 门不在这条链里：门走 E（见 `开门`），这样门口堆着箱子也开得掉门。
 ## 人和箱子走同一条蓄力路：短按 = 原地放下，按住越久扔越远。
-func _交互键() -> void:
+func 交互键() -> void:
 	if 正扛着人() or 正搬着():
 		_开始蓄力()
 		return
 	if _上报交互("interaction"):
 		return
-	var 目标 := _贴身队友(false)
+	var 目标 := 贴身队友(false)
 	if 目标 != null:
 		扛起同学(目标)
 		return
@@ -412,7 +419,7 @@ func _开始蓄力() -> void:
 
 
 ## 每帧推进蓄力。按住左/右可以改扔的方向，松手才落地。
-func _推进蓄力(delta: float) -> void:
+func 推进蓄力(delta: float) -> void:
 	if not _蓄力.在蓄力():
 		return
 	_蓄力.推进(delta)
@@ -423,7 +430,7 @@ func _推进蓄力(delta: float) -> void:
 
 ## 松开 F：按蓄力比例把东西扔出去。比例 0 = 原地放下，比例 1 = 这一档的极限距离。
 ## 箱子和队友走同一个比例、同一张档位表（队友固定 45kg = 3 档）。
-func _松开交互() -> void:
+func 松开交互() -> void:
 	if not _蓄力.在蓄力():
 		return
 	var 比例 := _蓄力.松开()
@@ -435,7 +442,7 @@ func _松开交互() -> void:
 
 
 ## 蓄力作废：东西还在手上，力条收掉。被打断 / 切状态 / 被扛走都走这里，可以重复调。
-func _取消蓄力() -> void:
+func 取消蓄力() -> void:
 	_蓄力.取消()
 
 
@@ -464,12 +471,12 @@ func _这一档极限距离() -> float:
 func _抛出箱子(朝向: float, 比例: float) -> void:
 	var box := _carried
 	if box == null or not is_instance_valid(box):
-		_drop_box()
+		放下箱子()
 		return
-	var 起点 := _扛着的位置()      # 得在 _drop_box 之前取：放下后负重清零，姿势会变
+	var 起点 := _扛着的位置()      # 得在 放下箱子 之前取：放下后负重清零，姿势会变
 	# 身位是从「人」量起的，不是从「手的出手点」量起 —— 把出手点那一小段先扣掉
 	var 距离 := maxf(_这一档极限距离() * 比例 - absf(起点.x), 0.0)
-	_drop_box()                    # 交还场景 + 恢复负重 + 收掉蓄力
+	放下箱子()                    # 交还场景 + 恢复负重 + 收掉蓄力
 	box.global_position = global_position + Vector2(absf(起点.x) * 朝向, 起点.y)
 	if box.has_method("抛"):
 		# 第三个参数是「脚下的地面在多高」：学生原点就在脚底，站着扔时它就是地面
@@ -497,14 +504,14 @@ func _抛出同学(朝向: float, 比例: float) -> void:
 
 
 # E 键：开门。双手占着（搬箱子或扛人）时不开 —— 得先按 F 放下东西。
-func _open_door() -> void:
+func 开门() -> void:
 	if 正搬着() or 正扛着人():
 		print("[学生] 手上占着，先按 F 放下才能开门")
 		return
 	_上报交互("open_door")
 
 # R 键：把手上搬着的东西往锁口里插。空手时不响应。
-func _insert_key() -> void:
+func 插钥匙() -> void:
 	if not 正搬着():
 		return
 	_上报交互("insert_key")
@@ -539,7 +546,7 @@ func 扛起同学(谁: Node) -> void:
 
 ## 放下队友：交还场景，摆到脚边。他自己的状态（瘫着还是站着）原样保留。
 func 放下同学() -> void:
-	_取消蓄力()                    # 人脱手了，头顶那根力条也得收掉
+	取消蓄力()                    # 人脱手了，头顶那根力条也得收掉
 	var 人 := _扛着的人
 	_扛着的人 = null
 	if 人 == null or not is_instance_valid(人):
@@ -595,8 +602,8 @@ func 扛起(box: Area2D) -> void:
 	box.position = _扛着的位置()
 
 # 放下箱子：还回场景里，落在脚边，然后它自己受重力落到地面
-func _drop_box() -> void:
-	_取消蓄力()                          # 东西脱手了，蓄力自然作废
+func 放下箱子() -> void:
+	取消蓄力()                          # 东西脱手了，蓄力自然作废
 	var box := _carried
 	var 手上真有东西: bool = box != null and is_instance_valid(box)
 	_carried = null
@@ -618,10 +625,10 @@ func _应用负重(公斤: float) -> void:
 	_负重档名 = "空手" if 公斤 <= 0.0 else 重量档位.档位全名(公斤)
 	var 档: Dictionary = 重量档位.空手() if 公斤 <= 0.0 else 重量档位.取(公斤)
 	_档号 = int(档["档号"])               # 抛投的极限距离按它算（4 / 3 / 2 / 1 身位）
-	_移速倍率 = float(档["移速倍率"])
-	_跳跃高度倍率 = float(档["跳跃高度倍率"])
-	_可否慢走 = bool(档["可否慢走"])
-	_可否攀爬 = bool(档["可否攀爬"])
+	移速倍率 = float(档["移速倍率"])
+	跳跃高度倍率 = float(档["跳跃高度倍率"])
+	可否慢走 = bool(档["可否慢走"])
+	可否攀爬 = bool(档["可否攀爬"])
 	_拖行 = bool(档["拖行"])
 
 # 抱在胸前还是拖在脚边？看档位表里的「拖行」
@@ -635,9 +642,9 @@ func 负重说明() -> String:
 	return "%s %.0fkg｜速度 %d%%｜%s｜%s" % [
 		_负重档名,
 		_负重公斤,
-		roundi(_移速倍率 * 100.0),
-		"能跳" if _跳跃高度倍率 >= 1.0 else ("跳一半高" if _跳跃高度倍率 > 0.0 else "不能跳"),
-		"能爬梯" if _可否攀爬 else "不能爬梯",
+		roundi(移速倍率 * 100.0),
+		"能跳" if 跳跃高度倍率 >= 1.0 else ("跳一半高" if 跳跃高度倍率 > 0.0 else "不能跳"),
+		"能爬梯" if 可否攀爬 else "不能爬梯",
 	]
 
 # 捡道具：图记进道具格，地上的物件消失。
@@ -660,7 +667,7 @@ func 收起道具(item: Area2D) -> bool:
 	return true
 
 # 用道具：今天没有任何效果，只负责消耗掉
-func _use_item() -> void:
+func 用道具() -> void:
 	_item_icon = null
 	_refresh_item_slot()
 
@@ -676,7 +683,7 @@ func _refresh_item_slot() -> void:
 
 ## 身边最近的队友：站着、瘫着都算；排除自己、排除已经被别人扛走的、排除还飞在空中的。
 ## `只找瘫的` = true 时只认瘫倒的 —— 拉起（H）要的就是这个筛法。
-func _贴身队友(只找瘫的 := true) -> Node:
+func 贴身队友(只找瘫的 := true) -> Node:
 	for body in $PickupZone.get_overlapping_bodies():
 		if body == self or not body.has_method("拉起"):
 			continue
@@ -699,16 +706,118 @@ func 借读条() -> CanvasLayer:
 
 
 ## 收起读条。没建过则跳过。
-func _收读条() -> void:
+func 收读条() -> void:
 	if _读条条 != null and is_instance_valid(_读条条):
 		_读条条.收()
 
 
+# ── 给状态脚本用的公开接口 ─────────────────────────────────────────────
+# 规矩：状态脚本只准走这一层拿数据、下指令，不许直接碰 `_` 开头的私有成员。
+# 以前九个状态大面积直写私有变量，进度、读条、颜色经常清一半留一半 ——
+# 自救读条残留那个 bug（更新日志 2026-11-17）就是这么来的。
+
+## 跳跃整套手感，正常状态每帧调一次：顶点定格 / 快落 / 土狼宽限 / 跳跃记账 /
+## 起跳 / 松手小跳。跳键的「刚按」「刚松」两个事实由状态转告，剩下全是角色自己的记性。
+func 跳跃手感(delta: float, 跳键刚按: bool, 跳键刚松: bool) -> void:
+	# 重力（三分支：定格中 / 刚到顶 / 正常下落加速）
+	if not is_on_floor():
+		if _hang_left > 0.0:
+			_hang_left = maxf(_hang_left - delta, 0.0)
+			if _hang_left <= 0.0:
+				_fast_fall = true
+		elif absf(velocity.y) < HANG_VY_BAND and not _fast_fall:
+			_hang_left = HANG_TIME
+		else:
+			velocity.y += GRAVITY * (FALL_GRAVITY_MULT if _fast_fall else 1.0) * delta
+	else:
+		_fast_fall = false
+	# 秒表：土狼宽限（还在地上时永远满格）、跳跃记账
+	_coyote = COYOTE_TIME if is_on_floor() else maxf(_coyote - delta, 0.0)
+	_buffer = JUMP_BUFFER if 跳键刚按 else maxf(_buffer - delta, 0.0)
+	# 起跳（跳跃高度倍率为 0 时禁止起跳）
+	if _buffer > 0.0 and _coyote > 0.0 and 跳跃高度倍率 > 0.0:
+		velocity.y = JUMP_VELOCITY * sqrt(跳跃高度倍率)
+		_buffer = 0.0
+		_coyote = 0.0
+		_hang_left = 0.0    # 新跳清掉上一跳的定格 / 快落
+		_fast_fall = false
+	# 松手小跳
+	if 跳键刚松 and velocity.y < 0.0:
+		velocity.y *= JUMP_CUT
+
+
+## 记下这次要拉的队友（正常状态按 H 时填，救人中状态读）。
+func 设拉人目标(目标: Node) -> void:
+	_救人目标 = 目标
+
+
+## 这次救援的目标是谁。没开始救援时是 null。
+func 拉人目标() -> Node:
+	return _救人目标
+
+
+## 救人中状态开场：进度归零、头顶立一根「拉队友」条。
+func 拉人开场() -> void:
+	_救人进度 = 0.0
+	print("[学生] 开始拉 %s（按住 %.0f 秒）" % [_救人目标.name, 拉起读条])
+	_我的读条().开始(self, "拉队友", 拉起读条)
+
+
+## 救人中状态每帧调：推进拉人读条（填到几分、还剩几秒都在里面）。
+## 返回 true = 已经拉满，可以喊目标起来了。
+func 拉人推进(delta: float) -> bool:
+	_救人进度 += delta
+	_我的读条().推进(_救人进度)
+	return _救人进度 >= 拉起读条
+
+
+## 自救开场：头顶立一根「自救」条。进度还是 0 才开，之后每帧只报进度。
+func 自救开场() -> void:
+	if _自救进度 <= 0.0:
+		_我的读条().开始(self, "自救", 自救读条)
+
+
+## 瘫痪状态每帧调：推进自救读条，返回 0~1 的完成比例（身体由红转白的渐变用它）。
+func 自救推进(delta: float) -> float:
+	_自救进度 += delta
+	_我的读条().推进(_自救进度)
+	return minf(_自救进度 / 自救读条, 1.0)
+
+
+## 自救收尾：进度清零、头顶读条收起 —— 这两件事必须一起做，收口成一个方法。
+## 以前散在外面各写各的，出了「进度清了、条还挂着」的残留 bug。
+func 清自救() -> void:
+	_自救进度 = 0.0
+	收读条()
+
+
+## 扛着的东西 / 扛着的人跟着走：箱子按档位挂胸前或脚边，队友拖在脚边。
+## 正常状态每帧调一次。
+func 同步搬运跟随() -> void:
+	if 正搬着() and is_instance_valid(_carried):
+		_carried.position = _扛着的位置()
+	if 正扛着人():
+		_扛着的人.position = 扛人偏移
+
+
+## 身上有没有道具（道具格亮不亮就看这个）。
+func 有道具() -> bool:
+	return _item_icon != null
+
+
+## 被搬运状态每帧问一句：正被抛在空中吗？是就推进一格抛物线，返回是否还在飞。
+func 抛投推进(delta: float) -> bool:
+	if not _抛投.在飞:
+		return false
+	_飞(delta)
+	return true
+
+
 ## 清掉本次救援：进度归零、颜色还原、读条收起。可重复调用。
-func _取消救人() -> void:
+func 取消救人() -> void:
 	_救人目标 = null
 	_救人进度 = 0.0
-	_收读条()
+	收读条()
 	换色(Color.WHITE)
 
 
@@ -724,7 +833,7 @@ func 换色(色: Color) -> void:
 func 被打中(来自方向: float = 0.0) -> void:
 	if 瘫痪 or 被扛着:
 		return   # 已经瘫了就别再打了；扛着的时候打不着
-	_取消救人()   # 正在拉人的时候挨了一下 → 手上的劲散了，读条作废
+	取消救人()   # 正在拉人的时候挨了一下 → 手上的劲散了，读条作废
 	# 正在锁孔前插钥匙（被钉住）时挨了一下：钉住必须当场解除。
 	# 不解除的话 `抢占()` 永远返回「插钥匙中」，人会一直钉在原地 ——
 	# 明明被打飞出去 68px、手上也空了，却还挂着插钥匙的读条。
@@ -734,8 +843,8 @@ func 被打中(来自方向: float = 0.0) -> void:
 	if 正扛着人():
 		放下同学()   # 肩上的人跟着落地（策划案：被挥击命中即掉落）
 	if 正搬着():
-		_drop_box()  # 手上的东西一样脱手，不能挨了打还端着
-	_取消蓄力()      # 正在掂量扔多远，一棍打散
+		放下箱子()  # 手上的东西一样脱手，不能挨了打还端着
+	取消蓄力()      # 正在掂量扔多远，一棍打散
 	血量 -= 1
 	if 血量 <= 0:
 		_瘫了()
@@ -771,20 +880,38 @@ func 被击退(方向: float) -> void:
 	velocity.y = 击退上挑 if not is_on_floor() else 0.0
 	_击退剩余 = 击退硬直
 
-## 两格血打空：换成瘫痪颜色，此后不能移动和交互。
+## 两格血打空：趴下。【2026-11-15 主人改口径：瘫≠输】
+## 以前是「打空当场判死」，现在改成：**只有楼里只剩他一个人时才判他输**。
+## 楼里还有队友 → 他只是趴着（能蹭爬、能被队友按 H 拉起来、能自己按 H 爬起来），
+## 账本上不记死，结算不盖屏。判断落在 `_检查判负` 里，这里只负责倒下这一下。
 ## 不直接写 `瘫痪 = true`，该值是 `血量 <= 0` 派生出来的。
+## 死亡上报账本（`Match.register_death`）：挂在图上的结算界面听到广播就宣布终局；
+## 没挂结算的场景里这只是记一笔账，老自测的自救 / 蹭爬断言不受影响。
 func _瘫了() -> void:
 	velocity = Vector2.ZERO
-	collision_layer = 瘫痪碰撞层   # 瘫在地上，别人能跨过去（不然整条走廊被她堵死）
+	collision_layer = 瘫痪碰撞层   # 瘫在地上，别人能跨过去（不然整条走廊被他堵死）
 	$AnimatedSprite2D.modulate = 瘫痪变色
+	_检查判负()
 	print("[学生] 我瘫了（%d/%d 格）" % [血量, MAX_HP])
+
+
+## 【2026-11-15 加，主人定】瘫了到底算不算输：**只有楼里只剩他一个人**才算。
+## 什么时候问这一句：
+##   ① 刚被打瘫（`_瘫了`）；
+##   ② 有队友逃出大门（`_on_escaped`）—— 人走光了，躺着的那个就真成最后一个了。
+## 「在场」的口径在 `Match.在场学生()`：逃出去的、已经阵亡的都不算，瘫着的算（他还躺在楼里）。
+func _检查判负() -> void:
+	if not 瘫痪 or 已逃出 or Match.is_dead(self):
+		return
+	if Match.在场学生().size() <= 1:
+		Match.register_death(self)
 
 ## 被扛起（宿管或队友都走这里）：挂到对方名下并禁用自身碰撞体，避免两人互相挤压。
 func 被扛起(谁: Node2D) -> void:
 	if 正扛着人():
 		放下同学()   # 自己被抬走时，不能把肩上的同学一起带走
 	if 正搬着():
-		_drop_box()  # 手上的东西也一样，抬走之前先落地
+		放下箱子()  # 手上的东西也一样，抬走之前先落地
 	_抛投.在飞 = false   # 被人从半空接住：飞行作废，从此交给扛我的人
 	被扛着 = true
 	_扛我的人 = 谁        # 记下是谁扛的我：+1 队友 / 宿管，决定我能不能按跳挣开
@@ -895,7 +1022,12 @@ func _set_collision_disabled(禁用: bool) -> void:
 		col.set_deferred("disabled", 禁用)
 
 ## 调试/恢复用：把血量补满，瘫痪随之自动解除。
+## 【2026-11-15】终局已宣布的学生不许复活——死了就是这局输了，没有站起来的路。
+## 没结算的场景里照常能用（自测造瘫子靠它）。
 func 拉起() -> void:
+	if Match.对局结束 and 瘫痪:
+		print("[学生] 这局已经结束了，死人站不起来")
+		return
 	血量 = MAX_HP
 	collision_layer = 正常碰撞层   # 站起来又能挡人了
 	$AnimatedSprite2D.modulate = Color.WHITE

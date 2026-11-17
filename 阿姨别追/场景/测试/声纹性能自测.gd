@@ -6,6 +6,8 @@ extends Node
 ## （Events / Director 都报 Identifier not found），声纹.gd 直接编译失败。
 ## 走正常场景树就没事，代价是多一个 .tscn。
 
+const 声音表 := preload("res://数据/声音表.gd")
+
 var _过: int = 0
 var _败: int = 0
 
@@ -22,6 +24,7 @@ func _ready() -> void:
 		面._波们.append({
 			"位置": -0.8 + float(i) * 0.3,
 			"音量": 0.6,
+			"档": 声音表.档_很大,
 			"剩余": 0.8,
 			"频率": 3.4,
 			"种子": float(i),

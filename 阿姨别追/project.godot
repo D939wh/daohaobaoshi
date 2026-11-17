@@ -55,6 +55,7 @@ folder_colors={
 "res://数据/正式/": "amber",
 "res://数据/测试/": "gray",
 "res://界面/": "pink",
+"res://界面/结算/": "pink",
 "res://界面/读条/": "pink",
 "res://界面/调试面板/": "gray",
 "res://界面/道具格/": "pink",
@@ -150,6 +151,7 @@ self_rescue={
 2d_physics/layer_3="瘫痪"
 2d_physics/layer_4="梯子"
 2d_physics/layer_5="交互物"
+2d_physics/layer_6="角色"
 
 [physics]
 

@@ -38,11 +38,11 @@ func _ready() -> void:
 	r["击退"] = "学生被推开 %.0fpx（应 ≈70，朝右）/ 硬直已结束=%s" % [
 		s.global_position.x - 960.0, s._击退剩余 <= 0.0]
 
-	# —— 等 CD（1.2 秒）再挥：应 0 格 + 瘫痪 + 变色 ——
+	# —— 等 CD 再挥：应 0 格 + 瘫痪 + 变色 ——
 	# 这一棍之前要把学生摆回来：上一棍的击退把她推出去 70px，
 	# 已经出了 67px 的棍长（手控的宿管不会自己追）。相当于「她追上去补一棍」。
 	# 直接搬人必须手动抹掉击退余速，否则下一帧冲量又把她推走。
-	await _wait(1.0)
+	await _等冷却(k)
 	s.velocity.x = 0.0
 	s._击退剩余 = 0.0
 	s.global_position = Vector2(960, 208)
@@ -54,10 +54,14 @@ func _ready() -> void:
 		s.get_node("AnimatedSprite2D").modulate.g8,
 		s.get_node("AnimatedSprite2D").modulate.b8,
 		s.get_node("AnimatedSprite2D").modulate.a8]
+	# 【2026-11-15 新口径】瘫了不等于输：这张图上有两个学生（student + student2），
+	# 楼里还有人，所以账本上不该记他死、也不该宣布终局。
+	r["瘫了不判负"] = "账本记死=%s（应 false）/ 终局=%s（应 false）/ 场上学生 %d 人" % [
+		Match.is_dead(s), Match.对局结束, Match.在场学生().size()]
 
 	# —— 瘫痪的学生走不动（控制权在宿管手上，学生本来就不吃键盘；
 	#    这里推一把学生的速度，看她自己会不会恢复移动 —— 不该恢复）——
-	# 观察窗口要短于后摇（0.55 秒）：这一棍按下 F 后 0.55 秒才判完，后摇还在走。
+	# 观察窗口要短于后摇（2026-11-15 起 1.0 秒）：这一棍按下 F 后 0.49 秒才判完，后摇还在走。
 	var 学生原位 := s.global_position.x
 	Input.action_press("right")
 	await _wait(0.3)
@@ -124,7 +128,7 @@ func _ready() -> void:
 
 
 	# —— 朝向验证：宿管先向左走（面朝左），学生对齐到她左侧，按 F 应朝左命中 ——
-	await _wait(1.3)   # 等挥击 CD
+	await _等冷却(k)
 	s.拉起()           # 学生恢复，重摆位置再打
 	await get_tree().physics_frame
 	Input.action_press("left")
@@ -151,7 +155,7 @@ func _ready() -> void:
 
 	# —— 前摇：按 F 后 0.2 秒还在抬手，学生不该掉血，棍子已经抬到头顶 ——
 	# 老实现在这一帧就掉血了；现在判定被推到 0.35 秒之后，这一条会替主人盯住「别又变回瞬发」。
-	await _wait(0.9)                 # 等上一棍的后摇走完
+	await _等冷却(k)                 # 等上一棍的后摇 + 出棍间隔走完
 	s.拉起()
 	k.global_position = Vector2(940, 208)
 	s.global_position = Vector2(1000, 208)
@@ -168,7 +172,7 @@ func _ready() -> void:
 
 	# —— 超出棍长：学生站 260px 外（远大于 67 的棍长），这一棍扫不到，血量不该变 ——
 	# 判定框就是那根棍子，不是「圈内必中」。
-	await _wait(1.3)                 # 这一棍走完 + 过 CD
+	await _等冷却(k)                 # 这一棍走完 + 出棍间隔走完
 	s.global_position = Vector2(k.global_position.x - 260.0, 208)
 	await _wait(0.1)
 	var 打前血: int = s.血量
@@ -290,6 +294,16 @@ func _ready() -> void:
 
 func _wait(t: float) -> void:
 	await get_tree().create_timer(t).timeout
+
+
+## 等她这一棍的冷却走完再动手。
+## 【2026-11-15 加】冷却改成「前摇 + 判定 + 后摇 1 秒 + 出棍间隔 1 秒」≈2.49 秒后，
+## 测试里原来写死的 1.0 / 1.3 秒全都不够（第二棍按下去会被冷却吃掉，读数看着像「没打中」）。
+## 所以不再写死秒数，直接问她这一套节奏有多长 —— 以后主人再调节奏，这份自测不用跟着改。
+## 为什么不写「while cd > 0」：她若在 AI 手里会自己一棍接一棍，冷却刚归零就被她自己
+## 重新点满，那个循环永远退不出来（切人卡死诊断就这么挂死过一次）。等一个固定时长最稳。
+func _等冷却(谁) -> void:
+	await _wait(谁.SWING_CD + 0.1)
 
 
 ## 这个人头顶有没有挂着一根正在显示的读条

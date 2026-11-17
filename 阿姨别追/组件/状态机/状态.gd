@@ -30,3 +30,13 @@ func 每帧(_delta: float) -> void:
 ## `_下个` 是下一个状态名，可以用来区分「自己走完」和「被别的状态抢走」。
 func 离开(_下个: String = "") -> void:
 	pass
+
+
+## 通用重力：脚下有地就站住（竖直速度清零），没地就往下掉。
+## 以前六个状态各抄一遍这段，改手感要改六处 —— 收口到这里，改一处全场生效。
+## 「正常」状态的快速下落是变体（有加成倍率），它自己写，不套这个。
+func 通用重力(h, delta: float) -> void:
+	if not h.is_on_floor():
+		h.velocity.y += h.GRAVITY * delta
+	else:
+		h.velocity.y = 0.0

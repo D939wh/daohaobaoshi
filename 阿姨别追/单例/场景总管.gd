@@ -2,14 +2,6 @@ extends Node
 ## 场景总管 —— 全工程的中枢：登记物件编号、转发交互与上报。
 ## 只干三件：登记（register_thing）、上报（report）、按编号转发（交互）。
 
-## 门被按了。编号=哪扇门，by=谁按的。由物件 emit，本文件不用，故忽略未使用警告
-@warning_ignore("unused_signal")
-signal door_pressed(编号: String, by: Node)
-
-## 门开完了或关完了。is_open=true 表示现在敞开着
-@warning_ignore("unused_signal")
-signal door_finished(编号: String, is_open: bool)
-
 # ============================================================
 # 编号账本
 # ------------------------------------------------------------
@@ -46,11 +38,6 @@ func thing(编号: String) -> Node:
 		_things.erase(键)
 		return null
 	return 物
-
-
-## 现在登记了多少件东西（调试/自测用）
-func thing_count() -> int:
-	return _things.size()
 
 
 ## 角色按键时走这里。传进来的是**感应区**（一堆 Area2D），编号由这里解析，
@@ -113,11 +100,6 @@ func report(编号: String, event: String, data: Dictionary = {}) -> bool:
 	if 物.has_method("on_report"):
 		物.on_report(event, data)
 	return true
-
-
-## 调试用：把当前登记了哪些编号打出来
-func dump() -> void:
-	print("[总管] 当前登记的物件：", _things.keys())
 
 
 # ============================================================

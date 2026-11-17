@@ -112,8 +112,17 @@ const CLIMB_OFF_JUMP: float = -180.0
 const SWING_RANGE: float = 200.0 / 3.0  # 棍长 = 攻击距离（像素）。原 200，现三分之一
 const SWING_WINDUP: float = 0.35        # 前摇：抬手用时，期间站定、不判定
 const SWING_SWEEP: float = 0.14         # 判定期：棍子从抬到位扫到底的用时
-const SWING_RECOVER: float = 0.55       # 后摇：收棍用时，期间站定、不能再挥
-const SWING_CD: float = 1.2             # 冷却：从起手算，隔这秒才能再挥
+## 后摇：收棍用时，期间站定、不能再挥。
+## 【2026-11-15 主人定：0.55 → 1.0】收棍要慢，一棍挥完得「喘一口」，不能甩完就甩下一棍。
+const SWING_RECOVER: float = 1.0
+## 【2026-11-15 主人定：新增「出棍间隔」1 秒】
+## 一棍收完之后**再站 1 秒**才抬手下一棍。原来只有 1.2 秒冷却，
+## 前摇 + 扫 + 后摇 ≈ 1.04 秒，冷却没走完就该下一棍了 —— 看着就是「一直攻击一直攻击」。
+## 现在四下相加才是两棍之间的总间隔（≈2.49 秒），节奏明显慢下来。
+const 出棍间隔: float = 1.0
+## 冷却：**从起手算**，走完「前摇 + 判定 + 后摇 + 出棍间隔」才能再挥。
+## 别单独写死一个数 —— 拆开写，改上面四段里任何一段都不会和冷却脱节。
+const SWING_CD: float = SWING_WINDUP + SWING_SWEEP + SWING_RECOVER + 出棍间隔
 const SWING_ARC: float = 120.0          # 扫过的扇形角度（度）
 const SWING_START_ANGLE: float = -SWING_ARC * 0.5   # 抬手角度（相对面朝方向，负数=往上抬）
 const SWING_END_ANGLE: float = SWING_ARC * 0.5      # 扫到底的角度
@@ -205,13 +214,15 @@ var _fast_fall: bool = false
 func _ready() -> void:
 	# ── 碰撞层照规则表设一遍 ──────
 	# 真源是 数据/通用规则.gd，.tscn 里的数字只当备份
-	collision_layer = 规则.层_地板
+	# 【2026-11-15】身体搬到了「角色」层（第 6 层），不再占地板层 ——
+	# 她和学生的 mask 都只认地形，所以两人**互相不挡路**（穿过去，不是顶住）。
+	collision_layer = 规则.层_角色
 	collision_mask = 规则.人站的地面
 	$ClimbZone.collision_mask = 规则.层_梯子
-	# 感应区认三层：站着的人（地板层）+ 瘫倒的人（瘫痪层）+ 可搬的东西（交互物层）
-	$PickupZone.collision_mask = 规则.层_地板 | 规则.层_瘫痪 | 规则.层_交互物
+	# 感应区认三层：站着的人（角色层）+ 瘫倒的人（瘫痪层）+ 可搬的东西（交互物层）
+	$PickupZone.collision_mask = 规则.场上有个人 | 规则.层_交互物
 	# 察觉圈只认人：站着的人 + 瘫倒的人。箱子门板那些不该让她「看见」。
-	$DetectZone.collision_mask = 规则.层_地板 | 规则.层_瘫痪
+	$DetectZone.collision_mask = 规则.场上有个人
 	# 门靠这个组认出「推门的是宿管」，开门时长由门照清单决定
 	add_to_group("keeper")
 	$AnimatedSprite2D.play("待机")   # 生图只有一张朝右的姿态，朝左用水平翻转
@@ -367,8 +378,10 @@ func _看得见这一个(谁: Node, 到: Vector2, 距离: float) -> bool:
 
 
 ## 从胸口打到对方胸口，中间有没有东西挡着。
-## 只认 `层_地板`（墙、地板、门板都在这一层），并排除自己和对方 ——
-## **人和人都站在地板层**，不排掉的话射线一出膛就撞在自己身上（静默错误）。
+## 只认 `层_地板`（墙、地板、门板都在这一层）—— 她要看的是「有没有墙」，
+## 不是「有没有人」：队友站在中间不该替别人挡视线。
+## 【2026-11-15】人已经搬去「角色」层（第 6 层），这条射线本来就不会再打到人身上；
+## `exclude` 那两行留着当保险（将来自测 / 别的图里把人放回地板层也不会误判）。
 func _视线通(谁: Node) -> bool:
 	var 起 := global_position + Vector2(0.0, -26.0)
 	var 终: Vector2 = 谁.global_position + Vector2(0.0, -26.0)
@@ -472,22 +485,6 @@ func decide() -> String:
 		return 状态名.巡逻
 	return 状态名.追击
 
-
-## 朝某个横坐标走一步。返回值 = 这一步走顺了吗（真撞墙 / 太深的落差为 false）。
-##
-## 【2026-11-12 改，主人说「前面只有一颗小石子她也站住不动」】
-## 老写法只有两条探针：膝高（22px）探到东西就算墙、脚前 10px 下探不到地面就算崖。
-## 于是 **16px 的一格台阶**（膝高探针从它头顶上掠过去 → 不算墙）她照样过不去，
-## 而 **往下走一格** 会被当成崖边 → 直接站住。她不跳、也不绕，就杵在那儿推。
-## 现在按顺序问三件事：
-##   ① 前面有坎吗？多高？
-##        ≤ 能跨高度（70）→ **边往前走边起跳**，跳过去；
-##        更高           → 真墙，站住（跳也白跳）。
-##   ② 前面是崖吗？多深？
-##        不深（≤96）              → 直接走下去；
-##        深、但人在下面（≤200）    → 跟着跳下去，追人本来就该追下楼；
-##        深、人也不在下面          → 站住，别从三楼跳下去。
-## 两条探针都要 exclude 自己：她站在地板层上，不排除会先量到自己（静默错误）。
 func _朝目标走(目标横坐标: float, 速度: float, delta: float, 目标在下方: bool = false) -> bool:
 	var 方向 := signf(目标横坐标 - global_position.x)
 	if 方向 == 0.0:
@@ -539,13 +536,6 @@ func _面朝(方向: float) -> void:
 func _前方一段有墙(方向: float, 高度: float) -> bool:
 	return _前方死物(方向, 高度, 18.0) != null
 
-
-## 正前方 `长度` 内挡着的**死物**（地形或门板），没有就 null。
-## 探墙那一族函数共用这一条射线，判断只写一次：
-##   ① 只认 `层_地板` —— 可穿过的薄板挡不住横着走的人，不该算成墙。
-##   ② **只认死的东西**（TileMapLayer / StaticBody2D）。学生本体也在层1
-##      （人和人互相挡路就靠这个），不排掉的话，站在她前面的学生会变成「一级台阶」，
-##      她会对着人原地起跳 —— 2026-11-12 实测出来的。
 func _前方死物(方向: float, 高度: float, 长度: float) -> Node:
 	var 起 := global_position + Vector2(0.0, -高度)
 	var 查询 := PhysicsRayQueryParameters2D.create(
@@ -560,13 +550,6 @@ func _前方死物(方向: float, 高度: float, 长度: float) -> Node:
 		return 物
 	return null
 
-
-## 正前方挡着一扇**关着的、推得开的**门吗？有就返回那扇门，没有返回 null。
-##
-## 认门的办法是「挡路的那个 StaticBody2D 的爹会 `求开()`」——不去问组名、
-## 不去 `Director` 里翻，门长什么样都能认出来（以后加铁门、双开门不用改这里）。
-## 26px 比探墙的 18px 长一点：她走到门前会先「看见门」，站定再推，
-## 不会一路贴到门板上才反应过来。
 func _挡路的门(方向: float) -> Node2D:
 	if 方向 == 0.0:
 		return null
@@ -613,11 +596,6 @@ func _前方障碍高(方向: float) -> float:
 			return 档
 	return 0.0
 
-
-## 脚前那块地往下有多少落差（像素）。0 ≈ 平的；999 = 深不见底。
-## 原来是「往下 10px 探不到地面就算崖」，于是**往下走一格小台阶也会被判成崖边**，
-## 她就站在原地不动 —— 这是「她卡住」的第二个来源。
-## 同样只认地形：不然站在崖边的人会被当成「这儿有地」。
 func _前方落差(方向: float) -> float:
 	var 起步 := global_position + Vector2(14.0 * 方向, -2.0)
 	var 查询 := PhysicsRayQueryParameters2D.create(
@@ -642,10 +620,6 @@ func _上报交互(键: String) -> void:
 func _开门() -> void:
 	_上报交互("open_door")
 
-
-# ============================================================
-# 挥击 / 抓捕 / 扛人。数值全部在文件顶部的常量里。
-# ============================================================
 
 ## 每帧更新朝向：按住方向键时更新，未按时保持上一次朝向。
 ## 朝右为默认贴图，朝左时水平翻转。
@@ -728,7 +702,7 @@ func 棍子打一记(角: float) -> void:
 	var 查询 := PhysicsShapeQueryParameters2D.new()
 	查询.shape = 形
 	查询.transform = Transform2D(朝向.angle(), 手 + 朝向 * (SWING_RANGE * 0.5))
-	查询.collision_mask = 规则.层_地板 | 规则.层_瘫痪
+	查询.collision_mask = 规则.场上有个人
 	查询.collide_with_areas = false
 	查询.exclude = [get_rid()]
 	for 结果 in get_world_2d().direct_space_state.intersect_shape(查询, 16):

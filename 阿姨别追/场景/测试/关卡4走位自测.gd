@@ -71,16 +71,25 @@ func _测A_走通() -> void:
 		else:
 			卡住 += 1.0 / 60.0
 			if 卡住 > 0.35:
-				# 撞到东西了：先按一下 E（可能是关着的门），再跳一下（可能是 16px 的小台阶）。
-				# 两个都试，因为这一步只想知道「路能不能走通」，不想区分是哪种障碍。
-				Input.action_press("open_door")
-				await get_tree().physics_frame
-				Input.action_release("open_door")
-				Input.action_press("jump")
-				await _等(30)      # 按够 0.5 秒才是满跳（松手早了会被 JUMP_CUT 削成小跳）
-				Input.action_release("jump")
-				开了几次 += 1
+				# 撞到东西了：先分清撞的是门还是台阶 ——
+				# 门：只按一次 E，然后**原地等它开到能过**，绝不跳
+				#   （以前盲跳会一头扎进门楣，半空卡死；循环再按 E 又把门关上，把人推回起点）
+				# 台阶（多半 16px 小坎）：跳一下。
 				卡住 = 0.0
+				var 门 := _门口的门()
+				if 门 != null:
+					Input.action_press("open_door")
+					await get_tree().physics_frame
+					Input.action_release("open_door")
+					开了几次 += 1
+					for i in 60:          # 最多等 1 秒，门开到位（挡路体撤了）就继续走
+						await get_tree().physics_frame
+						if 门._amount > 0.95:
+							break
+				else:
+					Input.action_press("jump")
+					await _等(30)      # 按够 0.5 秒才是满跳（松手早了会被 JUMP_CUT 削成小跳）
+					Input.action_release("jump")
 				await get_tree().physics_frame
 		if x > 2300.0 or 生.已逃出:
 			break
@@ -91,6 +100,21 @@ func _测A_走通() -> void:
 		起x, 生.global_position.x, 秒, 开了几次]
 	r["A 结论"] = "整条路走得通=%s（应 true：走到 2300 以后 / 已触发逃出）" % (
 		生.global_position.x > 2300.0 or 生.已逃出)
+
+
+## 卡住时判断撞的是不是门：90px 内有一扇「推得开、还没开」的门才算。
+## 锁着的门4、已经被钥匙弹开的门都不算 —— 撞它们不是按 E 能解决的，该跳就跳。
+func _门口的门() -> Node:
+	var x: float = 生.global_position.x
+	for 门名 in ["Door", "Door2", "Door3", "Door5"]:
+		var 门 = 图.get_node_or_null(门名)
+		if 门 == null or not 门.能推开():
+			continue          # 锁着 / 已解锁弹开的：不是 E 能开的，不算
+		if 门._amount > 0.5:
+			continue          # 门本来就开着还撞住 = 不是门的锅，别把它关回去
+		if absf(x - 门.global_position.x) < 90.0:
+			return 门
+	return null
 
 
 # ── B. 扛着钥匙爬梯子：应该爬不上去 ─────────────────────────

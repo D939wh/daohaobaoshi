@@ -2,11 +2,7 @@
 
 [ext_resource type="Script" uid="uid://jsrsy436jrhg" path="res://角色/学生/student.gd" id="1_77438"]
 [ext_resource type="Texture2D" uid="uid://bskir84bihvkp" path="res://素材/角色参考/355d4aca7d49ebbdcdae245fd3338a31.png" id="2_ncbn4"]
-[ext_resource type="Texture2D" uid="uid://7p18hww5a7qg" path="res://素材/角色参考/1.png" id="3_k57qt"]
-[ext_resource type="Texture2D" uid="uid://be7fvwsakwa" path="res://素材/角色参考/2.png" id="4_qlx4k"]
-[ext_resource type="Texture2D" uid="uid://be6lq0yd0kct4" path="res://素材/角色参考/3.png" id="5_j1er0"]
-[ext_resource type="Texture2D" uid="uid://bfpjjkkf5i66q" path="res://素材/角色参考/4.png" id="6_qfjkx"]
-[ext_resource type="Texture2D" uid="uid://dvux007f2bblg" path="res://素材/角色参考/5.png" id="7_4j0k3"]
+[ext_resource type="Texture2D" uid="uid://crggqo5xdw7c3" path="res://素材/角色参考/3.png" id="5_j1er0"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_37git"]
 animations = [{
@@ -44,20 +40,8 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 0.5,
-"texture": ExtResource("3_k57qt")
-}, {
-"duration": 0.5,
-"texture": ExtResource("4_qlx4k")
-}, {
-"duration": 0.5,
+"duration": 1.0,
 "texture": ExtResource("5_j1er0")
-}, {
-"duration": 0.5,
-"texture": ExtResource("7_4j0k3")
-}, {
-"duration": 0.5,
-"texture": ExtResource("6_qfjkx")
 }],
 "loop": 1,
 "name": &"跑",
@@ -88,7 +72,7 @@ metadata/_edit_vertical_guides_ = [-11.0, 11.0]
 position = Vector2(0, -21)
 sprite_frames = SubResource("SpriteFrames_37git")
 animation = &"跑"
-frame_progress = 0.8925978
+frame_progress = 0.40685675
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=161101283]
 position = Vector2(0, -32)

@@ -13,8 +13,7 @@ func 每帧(delta: float) -> void:
 	var h = host
 
 	# 正被扔在空中：这一帧只推进抛物线，别的都不管
-	if h._抛投.在飞:
-		h._飞(delta)
+	if h.抛投推进(delta):
 		return
 
 	# ── 被队友拖着走时按跳：挣开 ──────────────────────────

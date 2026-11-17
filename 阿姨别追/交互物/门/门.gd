@@ -209,7 +209,6 @@ func 求开(who: Node) -> void:
 		return          # 已经在开了 / 已经开着：不重复发令
 	_user = who
 	_target = 1.0
-	Director.door_pressed.emit(编号, who)
 
 
 ## 有人按了 E（求生者）或要开关门（宿管）。谁按，谁接管。
@@ -220,7 +219,6 @@ func press(who: Node) -> void:
 		return
 	_user = who
 	_target = 0.0 if _target > 0.5 else 1.0
-	Director.door_pressed.emit(编号, who)
 
 
 ## 按键进来：只认「开门」这一个键，其余不归我管（返回 false，让别人接着问）
@@ -244,12 +242,13 @@ func on_report(event: String, data: Dictionary) -> void:
 
 ## 被解锁：三个锁孔插满时，总管按编号把话递到这里（不走 press()，直接弹开）
 func 被解锁() -> void:
+	if _已解锁:
+		return   # 已经弹开过的门不重复记账、不重复发声：重复的解锁通知到这就截住
 	_user = null
 	_amount = 1.0
 	_target = 1.0
 	_已解锁 = true
 	_apply()                                   # 门板藏掉、碰撞体撤掉，人能过
-	Director.door_finished.emit(编号, true)
 	Match.register_unlock(编号)                # 账本只认这一条：真正的解锁
 	Events.发声(global_position, 声音表.档_极大, 声音表.来源_门)   # 弹开比推开更响，同样 4 档
 	print("[门] %s 被解锁，弹开了" % 编号)
@@ -262,7 +261,6 @@ func _process(delta: float) -> void:
 	_apply()
 	if is_equal_approx(_amount, _target):
 		var is_open := _target > 0.5
-		Director.door_finished.emit(编号, is_open)
 		# 4 档：开关门是「非常大」的声音（主人定）—— 门一动，半层楼都知道。
 		# 发在「走完」这一刻：推的过程没有反馈，门板到位的声响最容易被听懂。
 		Events.发声(global_position, 声音表.档_极大, 声音表.来源_门)

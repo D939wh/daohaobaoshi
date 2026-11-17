@@ -24,13 +24,14 @@ func _ready() -> void:
 
 	# 打两下 → 瘫痪
 	await _tap("interaction")
-	await _w(1.3)
+	await _等冷却(k)
 	await _tap("interaction")
 	await _w(0.2)
-	r["1_打瘫"] = "血量 %d / 瘫痪 %s / 碰撞层 %d（应 4 = 第 3 层「瘫痪」）" % [s.血量, s.瘫痪, s.collision_layer]
+	r["1_打瘫"] = "血量 %d / 瘫痪 %s / 碰撞层 %d（应 %d = 角色层32 + 瘫痪层4）" % [
+		s.血量, s.瘫痪, s.collision_layer, s.瘫痪碰撞层]
 
 	# 先验证「瘫痪不挡路」：等挥击后摇过去，宿管从 900 往右走 0.5 秒应越过 960
-	await _w(0.9)   # 后摇 0.8 秒，等它走完
+	await _等冷却(k)   # 后摇 1 秒 + 出棍间隔 1 秒，等它整段走完
 	var x0: float = k.global_position.x
 	Input.action_press("right")
 	await _w(0.5)
@@ -60,7 +61,7 @@ func _ready() -> void:
 	Input.action_release("right")
 	r["5_切回能走"] = "位移 %.0f（应 >60，扛人 222 速）" % (k.global_position.x - x1)
 
-	# 放下 → 学生落回地面、还瘫着、碰撞层仍是第 3 层「瘫痪」（位掩码 4）
+	# 放下 → 学生落回地面、还瘫着、碰撞层仍是「角色层 + 瘫痪层」（位掩码 36）
 	await _tap("grab")
 	await _w(0.4)
 	r["6_放下"] = "空肩=%s / 还瘫痪=%s / 父节点=%s / 层 %d" % [
@@ -82,3 +83,10 @@ func _tap(action: String) -> void:
 	await get_tree().physics_frame
 	Input.action_release(action)
 	await _w(0.1)
+
+
+## 等她这一棍冷却走完（前摇+判定+后摇+出棍间隔）。不写死秒数，节奏一改不会假失败。
+## 别写成「while cd > 0」：她在 AI 手里会自己一棍接一棍，冷却刚归零就被自己点满，
+## 那个循环永远退不出来（本自测第一次改这里就挂死过一次）。
+func _等冷却(谁) -> void:
+	await _w(谁.SWING_CD + 0.1)

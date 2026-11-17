@@ -43,7 +43,13 @@ func _ready() -> void:
 ## 由物件代理照清单调用：中心 x、地面 y（= 盖板**上表面**的 y）、宽度
 func setup(中心x: float, 地面y: float, 宽: float) -> void:
 	position = Vector2(中心x, 地面y)
-	name = "检修口_%d_%d" % [int(中心x), int(地面y)]
+	var 新名 := "检修口_%d_%d" % [int(中心x), int(地面y)]
+	# 节点名在同级里必须唯一：两块检修口坐标一样（清单配错）就会重名，
+	# 引擎会悄悄给后到的加 @ 后缀 —— 总管按名字找东西时就对不上了。当场报出来。
+	var 撞名的 = get_parent().get_node_or_null(新名) if get_parent() != null else null
+	if 撞名的 != null and 撞名的 != self:
+		push_error("[检修口] 同级里已经有叫「%s」的节点 —— 两块检修口坐标撞了，查一下清单" % 新名)
+	name = 新名
 	半宽 = 宽 * 0.5
 	_改宽度(宽)
 

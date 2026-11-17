@@ -54,7 +54,7 @@ func _测1_判定区本身() -> void:
 		(判定区.get_node("CollisionShape2D").shape.size if 判定区 != null else Vector2.ZERO)]
 	结果["① 游戏里看不见"] = "框 visible=%s（应 false）" % [
 		框.visible if 框 != null else "没有框节点"]
-	结果["① 不挡路"] = "collision_layer=%d（应 0）｜mask=%d（应 5 = 地板层1 + 瘫痪层4）｜monitorable=%s（应 false）" % [
+	结果["① 不挡路"] = "collision_layer=%d（应 0）｜mask=%d（应 36 = 角色层32 + 瘫痪层4）｜monitorable=%s（应 false）" % [
 		判定区.collision_layer, 判定区.collision_mask, 判定区.monitorable]
 
 

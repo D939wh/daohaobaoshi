@@ -10,8 +10,5 @@ func 每帧(delta: float) -> void:
 	var h = host
 	# 不吃键盘、不能跳、不能爬；但重力照常 —— 脚下的地要是没了，该掉还是得掉
 	h.velocity.x = 0.0
-	if not h.is_on_floor():
-		h.velocity.y += h.GRAVITY * delta
-	else:
-		h.velocity.y = 0.0
+	通用重力(h, delta)
 	h.move_and_slide()
