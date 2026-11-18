@@ -21,6 +21,12 @@ func 每帧(delta: float) -> void:
 			return
 		print("[学生] 身边没有瘫倒的队友")
 
+	# ── X：束缚（防身技能，2026-11-18 主人定）─────────────────
+	# 蓄力中不接（同 H 的理由）：掂量扔多远的那几秒不该被别的动作搅局。
+	# 瘫痪 / 旁观等状态不接这个键 —— 只有站着能按，跟 E / F 一个待遇。
+	if not h.蓄力中() and Input.is_action_just_pressed("subdue_monster"):
+		h.按X束缚()
+
 	# ── E / F / Q / R / S ─────────────────────────────────
 	_处理按键(h, delta)
 
@@ -57,6 +63,7 @@ func 每帧(delta: float) -> void:
 ##   Q use_item     使用道具
 ##   R insert_key   把手上的东西插进锁口
 ##   S down         从脚下可穿过的地板落下
+##   X subdue_monster 束缚：把够得着的追捕者定住 2 秒（防身技能，2026-11-18 加）
 func _处理按键(h, delta: float) -> void:
 	# 扛着的箱子 / 队友跟着人走（箱子按档位挂胸前或脚边，队友拖在脚边）
 	h.同步搬运跟随()
