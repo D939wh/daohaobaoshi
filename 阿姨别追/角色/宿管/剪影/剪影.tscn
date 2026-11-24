@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://角色/宿管/剪影/剪影.gd" id="1_剪影"]
+[ext_resource type="Texture2D" path="res://素材/生图/宿管_姿态.png" id="2_图"]
+
+[node name="剪影" type="Node2D"]
+script = ExtResource("1_剪影")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+modulate = Color(0.34, 0.39, 0.5, 1)
+position = Vector2(0, -24)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_图")
