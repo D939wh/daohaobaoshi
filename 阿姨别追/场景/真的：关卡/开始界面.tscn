@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://3nterxoiwmn0"]
+
+[ext_resource type="Script" uid="uid://cg3mugvso6h6k" path="res://场景/真的：关卡/开始界面.gd" id="1_start"]
+[ext_resource type="Texture2D" uid="uid://bry0o6076xuxn" path="res://场景/正式关卡/DI.png" id="2_di"]
+[ext_resource type="Texture2D" uid="uid://c7wybmflibl8b" path="res://素材/场景/美术/暗角.png" id="7_vignette"]
+[ext_resource type="Texture2D" uid="uid://ds7x2a8wa73yd" path="res://素材/界面/标题.png" id="9_title"]
+[ext_resource type="PackedScene" path="res://角色/学生/主角外观.tscn" id="10_appearance"]
+[ext_resource type="FontFile" path="res://素材/字体/ZCOOLKuaiLe.ttf" id="11_font"]
+[ext_resource type="Texture2D" path="res://素材/界面/木板.png" id="13_plank"]
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.3, 0.3, 0.33, 1, 0.24, 0.24, 0.27, 1, 0.16, 0.16, 0.18, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+width = 1280
+height = 720
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_shadow"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0, 0, 0, 0.5, 0, 0, 0, 0.22, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_shadow"]
+gradient = SubResource("Gradient_shadow")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_钮常态"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_钮悬停"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_钮按下"]
+
+[node name="开始界面" type="Node2D" unique_id=219740097]
+script = ExtResource("1_start")
+
+[node name="背景层" type="CanvasLayer" parent="." unique_id=164898498]
+layer = -100
+
+[node name="灰底" type="TextureRect" parent="背景层" unique_id=2032206498]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_bg")
+
+[node name="地砖1" type="Sprite2D" parent="背景层" unique_id=255929053]
+texture_repeat = 2
+position = Vector2(640, 700)
+texture = ExtResource("2_di")
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 240)
+
+[node name="地砖2" type="Sprite2D" parent="背景层" unique_id=972285638]
+texture_repeat = 2
+position = Vector2(1920, 700)
+texture = ExtResource("2_di")
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 240)
+
+[node name="落地影" type="Sprite2D" parent="." unique_id=1014839883]
+position = Vector2(980, 584)
+scale = Vector2(0.62, 0.13)
+texture = SubResource("GradientTexture2D_shadow")
+
+[node name="主角" type="Node2D" parent="." unique_id=1536978993]
+position = Vector2(980, 580)
+scale = Vector2(4, 4)
+
+[node name="显示" parent="主角" unique_id=1791084765 instance=ExtResource("10_appearance")]
+"调试力度" = 1.0
+
+[node name="氛围层" type="CanvasLayer" parent="." unique_id=1089670751]
+layer = 5
+
+[node name="暗角" type="TextureRect" parent="氛围层" unique_id=1213829013]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("7_vignette")
+expand_mode = 1
+
+[node name="标题层" type="CanvasLayer" parent="." unique_id=1674664098]
+layer = 10
+
+[node name="标题组" type="Control" parent="标题层" unique_id=2000929994]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 0
+offset_left = 90.0
+offset_top = 115.0
+offset_right = 550.0
+offset_bottom = 420.0
+mouse_filter = 2
+
+[node name="标题图" type="TextureRect" parent="标题层/标题组" unique_id=357501622]
+texture_filter = 2
+layout_mode = 0
+offset_right = 460.0
+offset_bottom = 305.0
+mouse_filter = 2
+texture = ExtResource("9_title")
+expand_mode = 1
+
+[node name="悬吊" type="Node2D" parent="标题层"]
+position = Vector2(305, 95)
+
+[node name="木板" type="Sprite2D" parent="标题层/悬吊"]
+texture_filter = 2
+position = Vector2(-106, 337)
+scale = Vector2(0.5, 0.5)
+centered = false
+texture = ExtResource("13_plank")
+
+[node name="菜单组" type="Control" parent="标题层/悬吊"]
+offset_left = -73.0
+offset_top = 366.0
+offset_right = 117.0
+offset_bottom = 514.0
+mouse_filter = 2
+
+[node name="开始" type="Button" parent="标题层/悬吊/菜单组"]
+offset_right = 190.0
+offset_bottom = 44.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.68, 1)
+theme_override_colors/font_hover_color = Color(1, 0.79, 0.25, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.3, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.05, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("11_font")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBox_钮常态")
+theme_override_styles/hover = SubResource("StyleBox_钮悬停")
+theme_override_styles/pressed = SubResource("StyleBox_钮按下")
+theme_override_styles/focus = SubResource("StyleBox_钮常态")
+text = "开始"
+
+[node name="设置" type="Button" parent="标题层/悬吊/菜单组"]
+offset_top = 52.0
+offset_right = 190.0
+offset_bottom = 96.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.68, 1)
+theme_override_colors/font_hover_color = Color(1, 0.79, 0.25, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.3, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.05, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("11_font")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBox_钮常态")
+theme_override_styles/hover = SubResource("StyleBox_钮悬停")
+theme_override_styles/pressed = SubResource("StyleBox_钮按下")
+theme_override_styles/focus = SubResource("StyleBox_钮常态")
+text = "设置"
+
+[node name="退出" type="Button" parent="标题层/悬吊/菜单组"]
+offset_top = 104.0
+offset_right = 190.0
+offset_bottom = 148.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.68, 1)
+theme_override_colors/font_hover_color = Color(1, 0.79, 0.25, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.3, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.05, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("11_font")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBox_钮常态")
+theme_override_styles/hover = SubResource("StyleBox_钮悬停")
+theme_override_styles/pressed = SubResource("StyleBox_钮按下")
+theme_override_styles/focus = SubResource("StyleBox_钮常态")
+text = "退出"

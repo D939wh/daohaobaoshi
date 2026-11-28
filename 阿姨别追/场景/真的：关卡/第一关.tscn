@@ -1,0 +1,112 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://场景/真的：关卡/第一关.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://角色/学生/主角外观.tscn" id="2_look"]
+[ext_resource type="Texture2D" path="res://场景/正式关卡/DI.png" id="3_di"]
+[ext_resource type="Texture2D" path="res://素材/场景/美术/暗角.png" id="4_vig"]
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.3, 0.3, 0.33, 1, 0.24, 0.24, 0.27, 1, 0.16, 0.16, 0.18, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+width = 1280
+height = 720
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_shadow"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0, 0, 0, 0.5, 0, 0, 0, 0.22, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_shadow"]
+gradient = SubResource("Gradient_shadow")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(7800, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(20, 44)
+
+[node name="第一关" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="背景层" type="CanvasLayer" parent="."]
+layer = -100
+
+[node name="灰底" type="TextureRect" parent="背景层"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_bg")
+
+[node name="地砖1" type="Sprite2D" parent="."]
+z_index = -1
+texture_repeat = 2
+position = Vector2(640, 700)
+texture = ExtResource("3_di")
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 240)
+
+[node name="地砖2" type="Sprite2D" parent="."]
+z_index = -1
+texture_repeat = 2
+position = Vector2(1920, 700)
+texture = ExtResource("3_di")
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 240)
+
+[node name="地面" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="形状" type="CollisionShape2D" parent="地面"]
+position = Vector2(3380, 650)
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="落地影" type="Sprite2D" parent="."]
+position = Vector2(980, 584)
+scale = Vector2(0.62, 0.13)
+texture = SubResource("GradientTexture2D_shadow")
+
+[node name="学生" type="CharacterBody2D" parent="."]
+position = Vector2(980, 580)
+scale = Vector2(4, 4)
+collision_layer = 32
+collision_mask = 3
+
+[node name="形状" type="CollisionShape2D" parent="学生"]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="主角外观" parent="学生" instance=ExtResource("2_look")]
+
+[node name="镜头" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="氛围层" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="暗角" type="TextureRect" parent="氛围层"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("4_vig")
+expand_mode = 1
+
+[node name="教程层" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="教程组" type="Control" parent="教程层"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -52,6 +52,8 @@ position = Vector2(64, 320)
 position = Vector2(208, 152)
 target_scene = "res://场景/流程/A5_结尾.tscn"
 grant_key = "跳一跳通关"
+complete_stage = "1-4"
+fade_time = 0.7
 
 
 [node name="光柱" type="Polygon2D" parent="."]

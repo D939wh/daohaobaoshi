@@ -29,8 +29,10 @@ const 规则 := preload("res://数据/通用规则.gd")
 @export var required_key: String = ""
 ## 非空时，切走前记一笔这个进度。
 @export var grant_key: String = ""
-## 淡出用时（秒）。
-@export var fade_time: float = 0.35
+## 非空时，切走前把这一关记为通关（填关卡编号，如 "1-2"）。由 `Levels` 记解锁进度。
+@export var complete_stage: String = ""
+## 淡出用时（秒）。策划案 §2.2：通关淡出 0.6~0.8 秒。
+@export var fade_time: float = 0.7
 ## 是否必须站在里面按 F 才进（小游戏入口用）。false = 旧的「碰到就切」。
 @export var need_press: bool = false
 ## 是否在入口处生成立柱光标记，把「这里能进」画出来。
@@ -100,6 +102,8 @@ func _尝试切(body: Node) -> void:
 	_已切 = true
 	if grant_key != "":
 		Story.记进度(grant_key)
+	if complete_stage != "":
+		Levels.完成关卡(complete_stage)
 	_切()
 
 
@@ -149,18 +153,30 @@ func _做标记() -> void:
 	_标记 = 根
 
 
+## 真正换场交给「地图管理」—— 本组件只当场景里的一个薄壳：
+## 判定（钥匙 / 记进度）留在这里，换场动作、黑幕、防半成品统一归 MapManager。
 func _切() -> void:
-	var 层 := CanvasLayer.new()
-	层.layer = 100
-	add_child(层)
-	var 黑 := ColorRect.new()
-	黑.color = Color(0, 0, 0, 0)
-	黑.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	黑.position = Vector2.ZERO
-	黑.size = get_viewport().get_visible_rect().size
-	层.add_child(黑)
-	var tw := create_tween()
-	tw.tween_property(黑, "color", Color(0, 0, 0, 1), maxf(fade_time, 0.05))
-	await tw.finished
-	if target_scene != "":
-		get_tree().change_scene_to_file(target_scene)
+	if target_scene == "":
+		return
+	MapManager.切到路径(target_scene, fade_time)
+
+
+## 程序主动换场：选关页点格子、暂停菜单「重开本关 / 回关卡选择」、结局返回都走这里。
+## 黑幕现在挂在「地图管理」身上，由它统一揭开 / 收掉，不会在 root 上留一层永久黑幕。
+func 切到(路径: String, 淡出秒: float = 0.7) -> void:
+	if _已切 or 路径 == "":
+		return
+	_已切 = true
+	target_scene = 路径
+	fade_time = 淡出秒
+	_切()
+
+
+## 无缝直切：两张图自己已经把画面接好（同样的背景、地砖、站位）时用这个 ——
+## 不盖黑幕、不淡出，直接换场景。开始界面点「开始」现在直接走 MapManager.切到("第一关")；
+## 这个方法留给以后别的「画面接得上」的两张图。
+func 直切(路径: String) -> void:
+	if _已切 or 路径 == "":
+		return
+	_已切 = true
+	MapManager.切到路径(路径, 0.0)

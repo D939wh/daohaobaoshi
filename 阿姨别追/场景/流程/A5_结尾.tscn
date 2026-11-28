@@ -158,8 +158,9 @@ position = Vector2(64, 192)
 
 [node name="出口" parent="." instance=ExtResource("s4")]
 position = Vector2(600, 152)
-target_scene = "res://场景/学校.tscn"
-fade_time = 0.5
+target_scene = "res://界面/结局/结局.tscn"
+complete_stage = "1-5"
+fade_time = 0.7
 
 [node name="氛围层" type="CanvasLayer" parent="."]
 

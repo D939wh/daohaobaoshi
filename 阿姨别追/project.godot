@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="阿姨别追"
-run/main_scene="res://场景/学校.tscn"
+run/main_scene="res://场景/真的：关卡/开始界面.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://素材/角色参考/icon.svg"
 
@@ -22,13 +22,15 @@ Match="*res://单例/对局数据.gd"
 Events="*res://单例/事件中枢.gd"
 Summon="*res://单例/召唤.gd"
 Story="*res://单例/剧情.gd"
+Levels="*res://单例/关卡进度.gd"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+MapManager="*res://单例/地图管理.gd"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
@@ -55,11 +57,13 @@ folder_colors={
 "res://数据/正式/": "amber",
 "res://数据/测试/": "gray",
 "res://界面/": "pink",
+"res://界面/开始界面/": "pink",
 "res://界面/结算/": "pink",
 "res://界面/读条/": "pink",
 "res://界面/调试面板/": "gray",
 "res://界面/道具格/": "pink",
 "res://素材/": "red",
+"res://素材/界面/": "red",
 "res://组件/": "green",
 "res://组件/抛投/": "green",
 "res://组件/状态机/": "green",

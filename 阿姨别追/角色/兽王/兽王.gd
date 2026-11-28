@@ -37,6 +37,7 @@ const 爪位 := Vector2(-95.0, -84.0)
 var _目标: Node2D = null
 var _已追: float = 0.0
 var _淡出中: bool = false
+var _失败中: bool = false
 var _撞冷却: float = 0.0
 var _吼计时: float = 0.0
 var _方向: float = 1.0
@@ -46,7 +47,7 @@ var _已定位: bool = false
 
 
 func _physics_process(delta: float) -> void:
-	if _淡出中:
+	if _淡出中 or _失败中:
 		return
 	if not _已定位:
 		_定位()
@@ -71,6 +72,7 @@ func _physics_process(delta: float) -> void:
 			_撞冷却 = 1.0
 			if 撞到就伤人 and _目标.has_method("被兽王撞"):
 				_目标.被兽王撞(_方向)
+				_失败回本关()
 
 	# 低频脚步声：让画面外的大东西一直有动静
 	_吼计时 -= delta
@@ -127,3 +129,14 @@ func _开始淡出() -> void:
 	tw.tween_property(self, "modulate:a", 0.0, 淡出时长)
 	tw.tween_callback(queue_free)
 	print("[兽王] 追满 %.1f 秒，淡出消失" % 追多久)
+
+
+## 撞到玩家：先让学生倒地，再淡出回到本关开头。
+## 策划案 §2.4：1-1 的兽王碰到即倒下，回到本关开头，不退回上一关。
+func _失败回本关() -> void:
+	if _失败中:
+		return
+	_失败中 = true
+	await get_tree().create_timer(0.9).timeout
+	if is_instance_valid(self):
+		Levels.重开本关()

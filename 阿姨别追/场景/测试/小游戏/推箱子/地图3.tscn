@@ -72,6 +72,8 @@ needs_key = true
 position = Vector2(592, 280)
 target_scene = "res://场景/流程/A3_书房.tscn"
 grant_key = "推箱子通关"
+complete_stage = "1-2"
+fade_time = 0.7
 
 
 [node name="光柱" type="Polygon2D" parent="."]

@@ -230,7 +230,8 @@ route_name = "过道_兽王"
 [node name="进楼" parent="." instance=ExtResource("s4")]
 position = Vector2(1118, 170)
 target_scene = "res://场景/流程/A1_校门.tscn"
-fade_time = 0.5
+complete_stage = "1-1"
+fade_time = 0.7
 
 [node name="氛围层" type="CanvasLayer" parent="."]
 

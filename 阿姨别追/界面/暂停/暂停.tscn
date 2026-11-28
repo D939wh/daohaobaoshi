@@ -50,9 +50,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -300.0
-offset_top = -160.0
+offset_top = -240.0
 offset_right = 300.0
-offset_bottom = 160.0
+offset_bottom = 240.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -61,9 +61,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 [node name="标题" type="Label" parent="根/面板"]
 layout_mode = 0
 offset_left = 0.0
-offset_top = 26.0
+offset_top = 20.0
 offset_right = 600.0
-offset_bottom = 84.0
+offset_bottom = 78.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
 theme_override_fonts/font = SubResource("SystemFont_cn")
@@ -72,12 +72,60 @@ text = "暂停"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="继续" type="Button" parent="根/面板"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 92.0
+offset_right = 530.0
+offset_bottom = 148.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_pressed_color = Color(0.95, 0.78, 0.47, 1)
+theme_override_fonts/font = SubResource("SystemFont_cn")
+theme_override_font_sizes/font_size = 26
+flat = true
+text = "继续"
+
+[node name="重开本关" type="Button" parent="根/面板"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 154.0
+offset_right = 530.0
+offset_bottom = 210.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_pressed_color = Color(0.95, 0.78, 0.47, 1)
+theme_override_fonts/font = SubResource("SystemFont_cn")
+theme_override_font_sizes/font_size = 26
+flat = true
+text = "重开本关"
+
+[node name="回关卡选择" type="Button" parent="根/面板"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 216.0
+offset_right = 530.0
+offset_bottom = 272.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_pressed_color = Color(0.95, 0.78, 0.47, 1)
+theme_override_fonts/font = SubResource("SystemFont_cn")
+theme_override_font_sizes/font_size = 26
+flat = true
+text = "回关卡选择"
+
 [node name="垂直同步" type="Button" parent="根/面板"]
 layout_mode = 0
 offset_left = 70.0
-offset_top = 106.0
+offset_top = 278.0
 offset_right = 530.0
-offset_bottom = 170.0
+offset_bottom = 334.0
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
 theme_override_colors/font_hover_color = Color(1, 0.95, 0.7, 1)
@@ -91,9 +139,9 @@ text = "垂直同步：开"
 [node name="说明" type="Label" parent="根/面板"]
 layout_mode = 0
 offset_left = 50.0
-offset_top = 182.0
+offset_top = 346.0
 offset_right = 550.0
-offset_bottom = 268.0
+offset_bottom = 432.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.70, 0.68, 0.64, 1)
 theme_override_fonts/font = SubResource("SystemFont_cn")

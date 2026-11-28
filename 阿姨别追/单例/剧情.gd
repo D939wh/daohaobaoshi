@@ -216,6 +216,15 @@ func 记进度(键: String) -> void:
 	进度.emit(k)
 
 
+## 清掉一个进度键。重玩某一关时用：不让上次的通关记录把这关的出口直接打开。
+func 清进度(键: String) -> void:
+	var k := 键.strip_edges()
+	if k == "":
+		return
+	已有.erase(k)
+	print("[剧情] 清一笔：%s" % k)
+
+
 ## 重开一局时清空章节进度（现在没有地方调，留给以后「回主菜单」用）
 func 清空进度() -> void:
 	已有.clear()

@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://角色/学生/主角骨架.gd" id="1_rig"]
+[ext_resource type="Texture2D" path="res://素材/角色/主角/身体.png" id="2_body"]
+[ext_resource type="Texture2D" path="res://素材/角色/主角/领角.png" id="3_collar"]
+[ext_resource type="Texture2D" path="res://素材/角色/主角/头.png" id="4_head"]
+
+[node name="显示" type="Node2D"]
+scale = Vector2(0.333333, 0.333333)
+physics_interpolation_mode = 2
+script = ExtResource("1_rig")
+
+[node name="骨架" type="Node2D" parent="."]
+
+[node name="髋" type="Node2D" parent="骨架"]
+position = Vector2(0, -30)
+
+[node name="身体" type="Sprite2D" parent="骨架/髋"]
+z_index = 2
+texture_filter = 1
+position = Vector2(1.9, -4.5)
+texture = ExtResource("2_body")
+
+[node name="领角" type="Sprite2D" parent="骨架/髋"]
+texture_filter = 1
+position = Vector2(-10.7, -29.3)
+texture = ExtResource("3_collar")
+
+[node name="脖子" type="Node2D" parent="骨架/髋"]
+position = Vector2(0, -30)
+
+[node name="头" type="Sprite2D" parent="骨架/髋/脖子"]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, -34.5)
+texture = ExtResource("4_head")

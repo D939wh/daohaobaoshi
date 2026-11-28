@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://角色/怪物一号/怪物一号.gd" id="1_mon"]
+[ext_resource type="Script" path="res://角色/宿管/黑液怪/黑液怪.gd" id="2_skin"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(30, 86)
+
+[node name="怪物一号" type="CharacterBody2D"]
+z_index = 10
+scale = Vector2(3.6, 3.6)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_mon")
+
+[node name="形状" type="CollisionShape2D" parent="."]
+position = Vector2(0, -43)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="皮" type="Node2D" parent="."]
+script = ExtResource("2_skin")

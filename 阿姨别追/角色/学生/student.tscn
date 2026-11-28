@@ -1,11 +1,8 @@
 [gd_scene format=3 uid="uid://dabl1bbaqf7bx"]
 
 [ext_resource type="Script" uid="uid://jsrsy436jrhg" path="res://角色/学生/student.gd" id="1_77438"]
-[ext_resource type="Script" uid="uid://biuve3cnl4gl1" path="res://角色/学生/主角骨架.gd" id="4_k57qt"]
-[ext_resource type="Texture2D" uid="uid://cv3fi4g0eeeg5" path="res://素材/角色/主角/身体.png" id="5_qlx4k"]
-[ext_resource type="Texture2D" uid="uid://duln5jmxfbq07" path="res://素材/角色/主角/领角.png" id="6_j1er0"]
-[ext_resource type="Texture2D" uid="uid://cgsdbs6hgmsvm" path="res://素材/角色/主角/头.png" id="7_qfjkx"]
 [ext_resource type="Script" path="res://角色/学生/受击表现.gd" id="8_sj"]
+[ext_resource type="PackedScene" path="res://角色/学生/主角外观.tscn" id="9_appearance"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_37git"]
 animations = [{
@@ -103,36 +100,8 @@ collision_mask = 20
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickupZone" unique_id=439939627]
 shape = SubResource("RectangleShape2D_77438")
 
-[node name="显示" type="Node2D" parent="." unique_id=1884929138]
-scale = Vector2(0.333333, 0.333333)
-physics_interpolation_mode = 2
-script = ExtResource("4_k57qt")
+[node name="显示" parent="." instance=ExtResource("9_appearance")]
 "呼吸幅度" = 0.05
-
-[node name="骨架" type="Node2D" parent="显示" unique_id=1655047460]
-
-[node name="髋" type="Node2D" parent="显示/骨架" unique_id=551759947]
-position = Vector2(0, -30)
-
-[node name="身体" type="Sprite2D" parent="显示/骨架/髋" unique_id=378497937]
-z_index = 2
-texture_filter = 1
-position = Vector2(1.9, -4.5)
-texture = ExtResource("5_qlx4k")
-
-[node name="领角" type="Sprite2D" parent="显示/骨架/髋" unique_id=823743947]
-texture_filter = 1
-position = Vector2(-10.7, -29.3)
-texture = ExtResource("6_j1er0")
-
-[node name="脖子" type="Node2D" parent="显示/骨架/髋" unique_id=14031378]
-position = Vector2(0, -30)
-
-[node name="头" type="Sprite2D" parent="显示/骨架/髋/脖子" unique_id=281048106]
-z_index = 1
-texture_filter = 1
-position = Vector2(0, -34.5)
-texture = ExtResource("7_qfjkx")
 
 [node name="受击表现" type="Node" parent="." unique_id=1520394417]
 script = ExtResource("8_sj")

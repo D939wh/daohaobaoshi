@@ -50,4 +50,9 @@ func _unhandled_input(event: InputEvent) -> void:
 ## autoload 不跟着场景重载，必须先清账，不然新的一局背着上一局的死人和终局旗。
 func 重开() -> void:
 	Match.reset_match()
-	get_tree().reload_current_scene()
+	# 换场统一走「地图管理」；拿不到场景路径时退回引擎自带的重载。
+	var 场景 := get_tree().current_scene
+	if 场景 != null and 场景.scene_file_path != "":
+		MapManager.切到路径(场景.scene_file_path, 0.0)
+	else:
+		get_tree().reload_current_scene()
