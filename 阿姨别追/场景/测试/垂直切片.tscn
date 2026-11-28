@@ -1,0 +1,639 @@
+[gd_scene format=3 uid="uid://c7mhiscs78khp"]
+
+[ext_resource type="Script" uid="uid://bv88lenuct5bq" path="res://场景/场景状态.gd" id="1_状态"]
+[ext_resource type="Script" uid="uid://80ia4y25tu2a" path="res://场景/灯组.gd" id="2_灯组"]
+[ext_resource type="Script" uid="uid://f4y17qn03a7p" path="res://场景/按状态显隐.gd" id="3_显隐"]
+[ext_resource type="Script" uid="uid://c060shmjbkkqc" path="res://场景/物件代理/物件代理.gd" id="4_代理"]
+[ext_resource type="PackedScene" uid="uid://dabl1bbaqf7bx" path="res://角色/学生/student.tscn" id="5_学生"]
+[ext_resource type="PackedScene" path="res://角色/宿管/剪影/剪影.tscn" id="6_剪影"]
+[ext_resource type="PackedScene" path="res://界面/声纹/声纹.tscn" id="7_声纹"]
+[ext_resource type="PackedScene" path="res://界面/日记字幕/日记字幕.tscn" id="8_字幕"]
+[ext_resource type="PackedScene" path="res://界面/结算/结算.tscn" id="9_结算"]
+[ext_resource type="Texture2D" uid="uid://b0jkclvoe3co6" path="res://素材/场景/背景/迷雾群山像素全景.png" id="10_远山"]
+[ext_resource type="PackedScene" path="res://界面/暂停/暂停.tscn" id="11_暂停"]
+[ext_resource type="Texture2D" uid="uid://cb48bgkfi7ujj" path="res://素材/场景/背景/背景_后3_雾中校园远景.png" id="12_后3"]
+[ext_resource type="Texture2D" uid="uid://dpdyx7qjmijqf" path="res://素材/场景/背景/背景_中2_后墙窗光柱.png" id="13_中2"]
+[ext_resource type="Texture2D" uid="uid://btxv00ycfy4gs" path="res://素材/场景/背景/背景_前1_管线柜子.png" id="14_前1"]
+[ext_resource type="Texture2D" uid="uid://cbh2p81cc318q" path="res://素材/场景/美术/中景A_校外走廊.png" id="20_artA"]
+[ext_resource type="Texture2D" uid="uid://ckq10lf8uigmn" path="res://素材/场景/美术/中景B_走廊教室.png" id="20_artB"]
+[ext_resource type="Texture2D" uid="uid://ccwinb8dtpd4d" path="res://素材/场景/美术/中景C_教室.png" id="20_artC"]
+[ext_resource type="Texture2D" uid="uid://c7wybmflibl8b" path="res://素材/场景/美术/暗角.png" id="33_暗角"]
+
+[sub_resource type="RectangleShape2D" id="R1"]
+size = Vector2(1174, 24)
+
+[sub_resource type="RectangleShape2D" id="R3"]
+size = Vector2(1400, 24)
+
+[sub_resource type="RectangleShape2D" id="R5"]
+size = Vector2(60, 24)
+
+[sub_resource type="RectangleShape2D" id="R7"]
+size = Vector2(60, 24)
+
+[sub_resource type="RectangleShape2D" id="R9"]
+size = Vector2(60, 24)
+
+[sub_resource type="RectangleShape2D" id="R11"]
+size = Vector2(980, 24)
+
+[sub_resource type="RectangleShape2D" id="R13"]
+size = Vector2(16, 244)
+
+[sub_resource type="RectangleShape2D" id="R15"]
+size = Vector2(16, 264)
+
+[sub_resource type="RectangleShape2D" id="R17"]
+size = Vector2(16, 184)
+
+[sub_resource type="RectangleShape2D" id="R19"]
+size = Vector2(16, 54)
+
+[sub_resource type="RectangleShape2D" id="R21"]
+size = Vector2(16, 204)
+
+[node name="垂直切片" type="Node2D" unique_id=682307620]
+script = ExtResource("1_状态")
+
+[node name="光照" type="CanvasModulate" parent="." unique_id=1789387868]
+color = Color(1, 0.99, 0.95, 1)
+
+[node name="地图后3" type="Parallax2D" parent="." unique_id=1512935846]
+z_index = -20
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(1280, 0)
+
+[node name="远山" type="Sprite2D" parent="地图后3" unique_id=962233771]
+visible = false
+modulate = Color(0.66, 0.7, 0.78, 1)
+z_index = -25
+position = Vector2(300, 212)
+scale = Vector2(1, 0.55)
+texture = ExtResource("10_远山")
+
+[node name="远景图" type="Sprite2D" parent="地图后3" unique_id=1953465549]
+visible = false
+z_index = -25
+position = Vector2(0, -320)
+texture = ExtResource("12_后3")
+centered = false
+
+[node name="地图中2" type="Parallax2D" parent="." unique_id=1473951590]
+z_index = -10
+
+[node name="美术A_校外" type="Sprite2D" parent="地图中2" unique_id=1223059185]
+texture_filter = 2
+position = Vector2(-420, 40)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("20_artA")
+centered = false
+
+[node name="美术B_走廊" type="Sprite2D" parent="地图中2" unique_id=749523003]
+texture_filter = 2
+position = Vector2(600, 40)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("20_artB")
+centered = false
+
+[node name="美术C_教室" type="Sprite2D" parent="地图中2" unique_id=512936296]
+texture_filter = 2
+position = Vector2(1620, 40)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("20_artC")
+centered = false
+
+[node name="中2图" type="Sprite2D" parent="地图中2" unique_id=392669968]
+visible = false
+position = Vector2(-56, 168)
+texture = ExtResource("13_中2")
+centered = false
+
+[node name="后墙1" type="Polygon2D" parent="地图中2" unique_id=742685588]
+visible = false
+position = Vector2(1420, 244)
+color = Color(0.17, 0.18, 0.215, 1)
+polygon = PackedVector2Array(-920, -76, 920, -76, 920, 76, -920, 76)
+
+[node name="后墙2" type="Polygon2D" parent="地图中2" unique_id=1363791658]
+visible = false
+position = Vector2(450, 440)
+color = Color(0.17, 0.18, 0.215, 1)
+polygon = PackedVector2Array(-506, -120, 506, -120, 506, 120, -506, 120)
+
+[node name="窗1" type="Polygon2D" parent="地图中2" unique_id=536158712]
+visible = false
+position = Vector2(741, 245)
+color = Color(0.62, 0.68, 0.78, 0.9)
+polygon = PackedVector2Array(-41, -45, 41, -45, 41, 45, -41, 45)
+
+[node name="光柱1" type="Polygon2D" parent="地图中2" unique_id=264914665]
+visible = false
+position = Vector2(781, 250)
+color = Color(0.9, 0.86, 0.72, 0.1)
+polygon = PackedVector2Array(-65, -50, -15, -50, 45, 80, -5, 80)
+
+[node name="窗2" type="Polygon2D" parent="地图中2" unique_id=768518075]
+visible = false
+position = Vector2(1081, 245)
+color = Color(0.62, 0.68, 0.78, 0.9)
+polygon = PackedVector2Array(-41, -45, 41, -45, 41, 45, -41, 45)
+
+[node name="光柱2" type="Polygon2D" parent="地图中2" unique_id=370829237]
+visible = false
+position = Vector2(1121, 250)
+color = Color(0.9, 0.86, 0.72, 0.1)
+polygon = PackedVector2Array(-65, -50, -15, -50, 45, 80, -5, 80)
+
+[node name="窗3" type="Polygon2D" parent="地图中2" unique_id=141676334]
+visible = false
+position = Vector2(1421, 245)
+color = Color(0.62, 0.68, 0.78, 0.9)
+polygon = PackedVector2Array(-41, -45, 41, -45, 41, 45, -41, 45)
+
+[node name="光柱3" type="Polygon2D" parent="地图中2" unique_id=717957627]
+visible = false
+position = Vector2(1461, 250)
+color = Color(0.9, 0.86, 0.72, 0.1)
+polygon = PackedVector2Array(-65, -50, -15, -50, 45, 80, -5, 80)
+
+[node name="教室墙" type="Polygon2D" parent="地图中2" unique_id=398783484]
+visible = false
+position = Vector2(1970, 244)
+color = Color(0.195, 0.19, 0.2, 1)
+polygon = PackedVector2Array(-370, -76, 370, -76, 370, 76, -370, 76)
+
+[node name="踢脚线" type="Line2D" parent="地图中2" unique_id=588978666]
+visible = false
+position = Vector2(1420, 316)
+points = PackedVector2Array(-920, 0, 920, 0)
+width = 2.0
+default_color = Color(0.3, 0.31, 0.35, 1)
+
+[node name="夜窗1" type="Polygon2D" parent="地图中2" unique_id=342711491]
+z_index = -8
+z_as_relative = false
+position = Vector2(741, 245)
+color = Color(0.14, 0.18, 0.28, 0.9)
+polygon = PackedVector2Array(-36, -46, 36, -46, 36, 46, -36, 46)
+script = ExtResource("3_显隐")
+only_in = "黑夜"
+mode = "transparent"
+fade_time = 0.8
+
+[node name="夜窗2" type="Polygon2D" parent="地图中2" unique_id=781960077]
+z_index = -8
+z_as_relative = false
+position = Vector2(1081, 245)
+color = Color(0.14, 0.18, 0.28, 0.9)
+polygon = PackedVector2Array(-36, -46, 36, -46, 36, 46, -36, 46)
+script = ExtResource("3_显隐")
+only_in = "黑夜"
+mode = "transparent"
+fade_time = 0.8
+
+[node name="夜窗3" type="Polygon2D" parent="地图中2" unique_id=1883877540]
+z_index = -8
+z_as_relative = false
+position = Vector2(1421, 245)
+color = Color(0.14, 0.18, 0.28, 0.9)
+polygon = PackedVector2Array(-36, -46, 36, -46, 36, 46, -36, 46)
+script = ExtResource("3_显隐")
+only_in = "黑夜"
+mode = "transparent"
+fade_time = 0.8
+
+[node name="灯组" type="Node2D" parent="地图中2" unique_id=333296355]
+z_index = -8
+z_as_relative = false
+script = ExtResource("2_灯组")
+
+[node name="灯1" type="Node2D" parent="地图中2/灯组" unique_id=694731515]
+position = Vector2(620, 142)
+
+[node name="晕" type="Polygon2D" parent="地图中2/灯组/灯1" unique_id=814974534]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="地图中2/灯组/灯1" unique_id=2072594510]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="地图中2/灯组/灯1" unique_id=1773577959]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 172, 90, 172, 60, 202, -60, 202)
+
+[node name="灯2" type="Node2D" parent="地图中2/灯组" unique_id=1234904793]
+position = Vector2(860, 142)
+
+[node name="晕" type="Polygon2D" parent="地图中2/灯组/灯2" unique_id=975754551]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="地图中2/灯组/灯2" unique_id=222452497]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="地图中2/灯组/灯2" unique_id=2129645623]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 172, 90, 172, 60, 202, -60, 202)
+
+[node name="灯3" type="Node2D" parent="地图中2/灯组" unique_id=2027830058]
+position = Vector2(1100, 142)
+
+[node name="晕" type="Polygon2D" parent="地图中2/灯组/灯3" unique_id=666154027]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="地图中2/灯组/灯3" unique_id=604625172]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="地图中2/灯组/灯3" unique_id=530090014]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 172, 90, 172, 60, 202, -60, 202)
+
+[node name="灯4" type="Node2D" parent="地图中2/灯组" unique_id=1398528254]
+position = Vector2(1340, 142)
+
+[node name="晕" type="Polygon2D" parent="地图中2/灯组/灯4" unique_id=470515686]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="地图中2/灯组/灯4" unique_id=1355858089]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="地图中2/灯组/灯4" unique_id=1933429491]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 172, 90, 172, 60, 202, -60, 202)
+
+[node name="灯5" type="Node2D" parent="地图中2/灯组" unique_id=1001650489]
+position = Vector2(1580, 142)
+
+[node name="晕" type="Polygon2D" parent="地图中2/灯组/灯5" unique_id=1788734546]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="地图中2/灯组/灯5" unique_id=1254197619]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="地图中2/灯组/灯5" unique_id=522855768]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 172, 90, 172, 60, 202, -60, 202)
+
+[node name="灯6" type="Node2D" parent="地图中2/灯组" unique_id=437093215]
+position = Vector2(1820, 142)
+
+[node name="晕" type="Polygon2D" parent="地图中2/灯组/灯6" unique_id=942425451]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="地图中2/灯组/灯6" unique_id=1303675583]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="地图中2/灯组/灯6" unique_id=811617541]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 172, 90, 172, 60, 202, -60, 202)
+
+[node name="灯7" type="Node2D" parent="地图中2/灯组" unique_id=1924408657]
+position = Vector2(2060, 142)
+
+[node name="晕" type="Polygon2D" parent="地图中2/灯组/灯7" unique_id=251435463]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="地图中2/灯组/灯7" unique_id=1090698208]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="地图中2/灯组/灯7" unique_id=1772631647]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 172, 90, 172, 60, 202, -60, 202)
+
+[node name="地图前1" type="Parallax2D" parent="." unique_id=1293125428]
+z_index = 6
+
+[node name="前1图" type="Sprite2D" parent="地图前1" unique_id=1368832854]
+visible = false
+position = Vector2(430, 185)
+texture = ExtResource("14_前1")
+centered = false
+
+[node name="管线" type="Polygon2D" parent="地图前1" unique_id=1663972408]
+visible = false
+position = Vector2(1180, 190)
+color = Color(0.1, 0.11, 0.13, 1)
+polygon = PackedVector2Array(-750, -5, 750, -5, 750, 5, -750, 5)
+
+[node name="柜子" type="Polygon2D" parent="地图前1" unique_id=1416293600]
+visible = false
+position = Vector2(1250, 264)
+color = Color(0.155, 0.16, 0.19, 1)
+polygon = PackedVector2Array(-44, -56, 44, -56, 44, 56, -44, 56)
+
+[node name="地图0" type="Node2D" parent="." unique_id=305940814]
+
+[node name="天" type="Polygon2D" parent="地图0" unique_id=1361856772]
+visible = false
+z_index = -50
+position = Vector2(1020, 220)
+color = Color(0.17, 0.2, 0.26, 1)
+polygon = PackedVector2Array(-1440, -600, 1440, -600, 1440, 180, -1440, 180)
+
+[node name="地下土石" type="Polygon2D" parent="地图0" unique_id=1836635773]
+visible = false
+z_index = -38
+position = Vector2(1020, 482)
+color = Color(0.1, 0.108, 0.12, 1)
+polygon = PackedVector2Array(-1440, -138, 1440, -138, 1440, 600, -1440, 600)
+
+[node name="实体" type="StaticBody2D" parent="地图0" unique_id=858782469]
+collision_mask = 0
+
+[node name="形1" type="CollisionShape2D" parent="地图0/实体" unique_id=1719007760]
+position = Vector2(173, 332)
+shape = SubResource("R1")
+
+[node name="形2" type="CollisionShape2D" parent="地图0/实体" unique_id=1526253167]
+position = Vector2(1640, 332)
+shape = SubResource("R3")
+
+[node name="形3" type="CollisionShape2D" parent="地图0/实体" unique_id=847860723]
+position = Vector2(910, 392)
+shape = SubResource("R5")
+
+[node name="形4" type="CollisionShape2D" parent="地图0/实体" unique_id=149557402]
+position = Vector2(850, 452)
+shape = SubResource("R7")
+
+[node name="形5" type="CollisionShape2D" parent="地图0/实体" unique_id=324650939]
+position = Vector2(790, 512)
+shape = SubResource("R9")
+
+[node name="形6" type="CollisionShape2D" parent="地图0/实体" unique_id=67544867]
+position = Vector2(450, 572)
+shape = SubResource("R11")
+
+[node name="形7" type="CollisionShape2D" parent="地图0/实体" unique_id=1089307987]
+position = Vector2(-413, 220)
+shape = SubResource("R13")
+
+[node name="形8" type="CollisionShape2D" parent="地图0/实体" unique_id=1702935976]
+position = Vector2(-48, 452)
+shape = SubResource("R15")
+
+[node name="形9" type="CollisionShape2D" parent="地图0/实体" unique_id=63421101]
+position = Vector2(2348, 252)
+shape = SubResource("R17")
+
+[node name="形10" type="CollisionShape2D" parent="地图0/实体" unique_id=52818081]
+position = Vector2(1600, 187)
+shape = SubResource("R19")
+
+[node name="形11" type="CollisionShape2D" parent="地图0/实体" unique_id=1087307019]
+position = Vector2(948, 482)
+shape = SubResource("R21")
+
+[node name="面" type="Node2D" parent="地图0" unique_id=553745273]
+visible = false
+
+[node name="板1" type="Polygon2D" parent="地图0/面" unique_id=1086404346]
+position = Vector2(230, 332)
+color = Color(0.235, 0.245, 0.28, 1)
+polygon = PackedVector2Array(-530, -12, 530, -12, 530, 12, -530, 12)
+
+[node name="板2" type="Polygon2D" parent="地图0/面" unique_id=544793174]
+position = Vector2(1640, 332)
+color = Color(0.235, 0.245, 0.28, 1)
+polygon = PackedVector2Array(-700, -12, 700, -12, 700, 12, -700, 12)
+
+[node name="板3" type="Polygon2D" parent="地图0/面" unique_id=154452524]
+position = Vector2(910, 392)
+color = Color(0.235, 0.245, 0.28, 1)
+polygon = PackedVector2Array(-30, -12, 30, -12, 30, 12, -30, 12)
+
+[node name="板4" type="Polygon2D" parent="地图0/面" unique_id=525020781]
+position = Vector2(850, 452)
+color = Color(0.235, 0.245, 0.28, 1)
+polygon = PackedVector2Array(-30, -12, 30, -12, 30, 12, -30, 12)
+
+[node name="板5" type="Polygon2D" parent="地图0/面" unique_id=557632445]
+position = Vector2(790, 512)
+color = Color(0.235, 0.245, 0.28, 1)
+polygon = PackedVector2Array(-30, -12, 30, -12, 30, 12, -30, 12)
+
+[node name="板6" type="Polygon2D" parent="地图0/面" unique_id=905323501]
+position = Vector2(450, 572)
+color = Color(0.235, 0.245, 0.28, 1)
+polygon = PackedVector2Array(-490, -12, 490, -12, 490, 12, -490, 12)
+
+[node name="墙1" type="Polygon2D" parent="地图0/面" unique_id=1866575295]
+position = Vector2(-308, 222)
+color = Color(0.2, 0.21, 0.245, 1)
+polygon = PackedVector2Array(-8, -122, 8, -122, 8, 122, -8, 122)
+
+[node name="墙2" type="Polygon2D" parent="地图0/面" unique_id=1228901330]
+position = Vector2(-48, 452)
+color = Color(0.2, 0.21, 0.245, 1)
+polygon = PackedVector2Array(-8, -132, 8, -132, 8, 132, -8, 132)
+
+[node name="墙3" type="Polygon2D" parent="地图0/面" unique_id=1619619585]
+position = Vector2(2348, 252)
+color = Color(0.2, 0.21, 0.245, 1)
+polygon = PackedVector2Array(-8, -92, 8, -92, 8, 92, -8, 92)
+
+[node name="墙4" type="Polygon2D" parent="地图0/面" unique_id=2005815993]
+position = Vector2(1600, 187)
+color = Color(0.2, 0.21, 0.245, 1)
+polygon = PackedVector2Array(-8, -27, 8, -27, 8, 27, -8, 27)
+
+[node name="墙5" type="Polygon2D" parent="地图0/面" unique_id=1237059811]
+position = Vector2(948, 482)
+color = Color(0.2, 0.21, 0.245, 1)
+polygon = PackedVector2Array(-8, -102, 8, -102, 8, 102, -8, 102)
+
+[node name="边" type="Node2D" parent="地图0" unique_id=1784656715]
+visible = false
+
+[node name="沿1" type="Line2D" parent="地图0/边" unique_id=1638374400]
+position = Vector2(230, 320)
+points = PackedVector2Array(-530, 0, 530, 0)
+width = 3.0
+default_color = Color(0.58, 0.63, 0.7, 1)
+
+[node name="沿2" type="Line2D" parent="地图0/边" unique_id=1061261949]
+position = Vector2(1640, 320)
+points = PackedVector2Array(-700, 0, 700, 0)
+width = 3.0
+default_color = Color(0.58, 0.63, 0.7, 1)
+
+[node name="沿3" type="Line2D" parent="地图0/边" unique_id=1785591524]
+position = Vector2(910, 380)
+points = PackedVector2Array(-30, 0, 30, 0)
+width = 3.0
+default_color = Color(0.58, 0.63, 0.7, 1)
+
+[node name="沿4" type="Line2D" parent="地图0/边" unique_id=1748741303]
+position = Vector2(850, 440)
+points = PackedVector2Array(-30, 0, 30, 0)
+width = 3.0
+default_color = Color(0.58, 0.63, 0.7, 1)
+
+[node name="沿5" type="Line2D" parent="地图0/边" unique_id=352017679]
+position = Vector2(790, 500)
+points = PackedVector2Array(-30, 0, 30, 0)
+width = 3.0
+default_color = Color(0.58, 0.63, 0.7, 1)
+
+[node name="沿6" type="Line2D" parent="地图0/边" unique_id=1820648399]
+position = Vector2(450, 560)
+points = PackedVector2Array(-490, 0, 490, 0)
+width = 3.0
+default_color = Color(0.58, 0.63, 0.7, 1)
+
+[node name="装饰" type="Node2D" parent="." unique_id=224435930]
+z_index = -1
+
+[node name="桌1" type="Node2D" parent="装饰" unique_id=2132309204]
+position = Vector2(1760, 320)
+
+[node name="面" type="Polygon2D" parent="装饰/桌1" unique_id=703888454]
+visible = false
+position = Vector2(0, -32)
+color = Color(0.4, 0.34, 0.28, 1)
+polygon = PackedVector2Array(-34, 26, 34, 26, 34, 38, -34, 38)
+
+[node name="腿" type="Polygon2D" parent="装饰/桌1" unique_id=1485464152]
+position = Vector2(0, -14)
+color = Color(0.33, 0.28, 0.24, 1)
+polygon = PackedVector2Array(-26, -4, -20, -4, -20, 28, -26, 28)
+
+[node name="桌2" type="Node2D" parent="装饰" unique_id=1884217613]
+position = Vector2(1920, 320)
+
+[node name="面" type="Polygon2D" parent="装饰/桌2" unique_id=1090365688]
+visible = false
+position = Vector2(0, -32)
+color = Color(0.4, 0.34, 0.28, 1)
+polygon = PackedVector2Array(-34, 26, 34, 26, 34, 38, -34, 38)
+
+[node name="腿" type="Polygon2D" parent="装饰/桌2" unique_id=598191241]
+position = Vector2(0, -14)
+color = Color(0.33, 0.28, 0.24, 1)
+polygon = PackedVector2Array(-26, -4, -20, -4, -20, 28, -26, 28)
+
+[node name="桌3" type="Node2D" parent="装饰" unique_id=722999159]
+position = Vector2(2080, 320)
+
+[node name="面" type="Polygon2D" parent="装饰/桌3" unique_id=1847985739]
+visible = false
+position = Vector2(0, -32)
+color = Color(0.4, 0.34, 0.28, 1)
+polygon = PackedVector2Array(-34, 26, 34, 26, 34, 38, -34, 38)
+
+[node name="腿" type="Polygon2D" parent="装饰/桌3" unique_id=22631172]
+position = Vector2(0, -14)
+color = Color(0.33, 0.28, 0.24, 1)
+polygon = PackedVector2Array(-26, -4, -20, -4, -20, 28, -26, 28)
+
+[node name="黑板" type="Polygon2D" parent="装饰" unique_id=642354063]
+visible = false
+position = Vector2(2020, 238)
+color = Color(0.1, 0.13, 0.12, 1)
+polygon = PackedVector2Array(-120, -48, 120, -48, 120, 48, -120, 48)
+
+[node name="黑板边" type="Line2D" parent="装饰" unique_id=892416253]
+visible = false
+position = Vector2(2020, 286)
+points = PackedVector2Array(-120, 0, 120, 0)
+width = 3.0
+default_color = Color(0.42, 0.36, 0.28, 1)
+
+[node name="黑板字" type="Label" parent="装饰" unique_id=1673264427]
+offset_left = 1908.0
+offset_top = 208.0
+offset_right = 2132.0
+offset_bottom = 262.0
+theme_override_colors/font_color = Color(0.66, 0.92, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "三班 · 靠窗第三排"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_显隐")
+only_in = "黑夜"
+mode = "fade"
+fade_time = 0.9
+
+[node name="门牌" type="Label" parent="装饰" unique_id=1245139026]
+offset_left = 452.0
+offset_top = 174.0
+offset_right = 588.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(0.6, 0.58, 0.52, 1)
+theme_override_font_sizes/font_size = 14
+text = "校 门"
+horizontal_alignment = 1
+
+[node name="地下窗光" type="Polygon2D" parent="装饰" unique_id=1021859839]
+visible = false
+position = Vector2(620, 500)
+color = Color(0.9, 0.86, 0.72, 0.1)
+polygon = PackedVector2Array(-68, -60, 68, -60, 68, 60, -68, 60)
+
+[node name="装饰2" type="Node2D" parent="." unique_id=1751402774]
+visible = false
+z_index = 20
+
+[node name="氛围层" type="CanvasLayer" parent="." unique_id=849053730]
+
+[node name="暗角" type="TextureRect" parent="氛围层" unique_id=275694122]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("33_暗角")
+expand_mode = 1
+
+[node name="提示层" type="CanvasLayer" parent="." unique_id=996694185]
+layer = 5
+
+[node name="战斗提示" type="Label" parent="提示层" unique_id=84452315]
+offset_left = 40.0
+offset_top = 32.0
+offset_right = 1000.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.88, 0.66, 0.58, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/font_size = 24
+text = "X 束缚：贴身 90 像素内定住她 2 秒（冷却 8 秒）"
+script = ExtResource("3_显隐")
+only_in = "黑夜战争"
+mode = "transparent"
+fade_time = 0.8
+
+[node name="剪影" parent="." unique_id=1733093905 instance=ExtResource("6_剪影")]
+position = Vector2(1450, 320)
+start_offset = 260.0
+end_offset = -430.0
+walk_time = 3.6
+
+[node name="student" parent="." unique_id=1871036874 instance=ExtResource("5_学生")]
+position = Vector2(40, 320)
+
+[node name="物件代理" type="Node2D" parent="." unique_id=1640253770]
+script = ExtResource("4_代理")
+list_path = "res://数据/正式/物件清单_垂直切片.gd"
+
+[node name="声纹" parent="." unique_id=1118353739 instance=ExtResource("7_声纹")]
+
+[node name="日记字幕" parent="." unique_id=563539913 instance=ExtResource("8_字幕")]
+
+[node name="结算" parent="." unique_id=1481737213 instance=ExtResource("9_结算")]
+
+[node name="暂停" parent="." unique_id=1050565718 instance=ExtResource("11_暂停")]

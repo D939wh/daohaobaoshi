@@ -1,0 +1,221 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://场景/测试/场景状态.gd" id="s1"]
+[ext_resource type="PackedScene" path="res://角色/学生/student.tscn" id="s2"]
+[ext_resource type="PackedScene" path="res://界面/暂停/暂停.tscn" id="s3"]
+[ext_resource type="PackedScene" path="res://交互物/场景切换/场景切换.tscn" id="s4"]
+[ext_resource type="Texture2D" path="res://素材/场景/美术/暗角.png" id="s5"]
+[ext_resource type="TileSet" path="res://素材/场景/t.tres" id="s6"]
+[ext_resource type="Texture2D" path="res://素材/场景/美术/切块/地板条_200x24.png" id="art0"]
+[ext_resource type="Texture2D" path="res://素材/场景/美术/切块/墙裙板_200x58.png" id="art1"]
+[ext_resource type="Texture2D" path="res://素材/场景/美术/切块/墙面_200x100.png" id="art2"]
+[ext_resource type="Texture2D" path="res://素材/场景/美术/切块/窗_84x108.png" id="art3"]
+
+[node name="A3_书房" type="Node2D"]
+script = ExtResource("s1")
+start_time = "白天"
+start_memory = "和平"
+camera_bounds = Rect2(0, 0, 640, 240)
+
+[node name="光照" type="CanvasModulate" parent="."]
+color = Color(1, 0.99, 0.95, 1)
+
+[node name="天花" type="Polygon2D" parent="."]
+z_index = -16
+color = Color(0.86, 0.84, 0.79, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 38, 0, 38)
+
+[node name="天花线" type="Polygon2D" parent="."]
+z_index = -15
+color = Color(0.55, 0.50, 0.43, 1)
+polygon = PackedVector2Array(0, 38, 640, 38, 640, 41, 0, 41)
+
+[node name="踢脚" type="Polygon2D" parent="."]
+z_index = -16
+color = Color(0.30, 0.20, 0.13, 1)
+polygon = PackedVector2Array(0, 216, 640, 216, 640, 240, 0, 240)
+
+[node name="左墙柱" type="Polygon2D" parent="."]
+z_index = -15
+color = Color(0.86, 0.84, 0.79, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 240, 0, 240)
+
+[node name="右墙柱" type="Polygon2D" parent="."]
+z_index = -15
+color = Color(0.86, 0.84, 0.79, 1)
+polygon = PackedVector2Array(624, 0, 640, 0, 640, 240, 624, 240)
+
+[node name="背景" type="TileMapLayer" parent="."]
+z_index = -40
+tile_set = ExtResource("s6")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAA=")
+
+[node name="地形" type="TileMapLayer" parent="."]
+z_index = -20
+tile_set = ExtResource("s6")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA0AAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAwAAAAAAAAAAAABAA0AAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAwAAAAAAAAAAAACAA0AAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAwAAAAAAAAAAAADAA0AAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAwAAAAAAAAAAAAEAA0AAAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAwAAAAAAAAAAAAFAA0AAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAwAAAAAAAAAAAAGAA0AAAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAwAAAAAAAAAAAAHAA0AAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAwAAAAAAAAAAAAIAA0AAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAwAAAAAAAAAAAAJAA0AAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAwAAAAAAAAAAAAKAA0AAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAwAAAAAAAAAAAALAA0AAAAAAAAAAAAMAAAAAAAAAAAAAAAMAAEAAAAAAAAAAAAMAAwAAAAAAAAAAAAMAA0AAAAAAAAAAAANAAAAAAAAAAAAAAANAAEAAAAAAAAAAAANAAwAAAAAAAAAAAANAA0AAAAAAAAAAAAOAAAAAAAAAAAAAAAOAAEAAAAAAAAAAAAOAAwAAAAAAAAAAAAOAA0AAAAAAAAAAAAPAAAAAAAAAAAAAAAPAAEAAAAAAAAAAAAPAAwAAAAAAAAAAAAPAA0AAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAEAAAAAAAAAAAAQAAwAAAAAAAAAAAAQAA0AAAAAAAAAAAARAAAAAAAAAAAAAAARAAEAAAAAAAAAAAARAAwAAAAAAAAAAAARAA0AAAAAAAAAAAASAAAAAAAAAAAAAAASAAEAAAAAAAAAAAASAAwAAAAAAAAAAAASAA0AAAAAAAAAAAATAAAAAAAAAAAAAAATAAEAAAAAAAAAAAATAAwAAAAAAAAAAAATAA0AAAAAAAAAAAAUAAAAAAAAAAAAAAAUAAEAAAAAAAAAAAAUAAwAAAAAAAAAAAAUAA0AAAAAAAAAAAAVAAAAAAAAAAAAAAAVAAEAAAAAAAAAAAAVAAwAAAAAAAAAAAAVAA0AAAAAAAAAAAAWAAAAAAAAAAAAAAAWAAEAAAAAAAAAAAAWAAwAAAAAAAAAAAAWAA0AAAAAAAAAAAAXAAAAAAAAAAAAAAAXAAEAAAAAAAAAAAAXAAwAAAAAAAAAAAAXAA0AAAAAAAAAAAAYAAAAAAAAAAAAAAAYAAEAAAAAAAAAAAAYAAwAAAAAAAAAAAAYAA0AAAAAAAAAAAAZAAAAAAAAAAAAAAAZAAEAAAAAAAAAAAAZAAwAAAAAAAAAAAAZAA0AAAAAAAAAAAAaAAAAAAAAAAAAAAAaAAEAAAAAAAAAAAAaAAwAAAAAAAAAAAAaAA0AAAAAAAAAAAAbAAAAAAAAAAAAAAAbAAEAAAAAAAAAAAAbAAwAAAAAAAAAAAAbAA0AAAAAAAAAAAAcAAAAAAAAAAAAAAAcAAEAAAAAAAAAAAAcAAwAAAAAAAAAAAAcAA0AAAAAAAAAAAAdAAAAAAAAAAAAAAAdAAEAAAAAAAAAAAAdAAwAAAAAAAAAAAAdAA0AAAAAAAAAAAAeAAAAAAAAAAAAAAAeAAEAAAAAAAAAAAAeAAwAAAAAAAAAAAAeAA0AAAAAAAAAAAAfAAAAAAAAAAAAAAAfAAEAAAAAAAAAAAAfAAwAAAAAAAAAAAAfAA0AAAAAAAAAAAAgAAAAAAAAAAAAAAAgAAEAAAAAAAAAAAAgAAwAAAAAAAAAAAAgAA0AAAAAAAAAAAAhAAAAAAAAAAAAAAAhAAEAAAAAAAAAAAAhAAwAAAAAAAAAAAAhAA0AAAAAAAAAAAAiAAAAAAAAAAAAAAAiAAEAAAAAAAAAAAAiAAwAAAAAAAAAAAAiAA0AAAAAAAAAAAAjAAAAAAAAAAAAAAAjAAEAAAAAAAAAAAAjAAwAAAAAAAAAAAAjAA0AAAAAAAAAAAAkAAAAAAAAAAAAAAAkAAEAAAAAAAAAAAAkAAwAAAAAAAAAAAAkAA0AAAAAAAAAAAAlAAAAAAAAAAAAAAAlAAEAAAAAAAAAAAAlAAwAAAAAAAAAAAAlAA0AAAAAAAAAAAAmAAAAAAAAAAAAAAAmAAEAAAAAAAAAAAAmAAwAAAAAAAAAAAAmAA0AAAAAAAAAAAAnAAAAAAAAAAAAAAAnAAEAAAAAAAAAAAAnAAIAAAAAAAAAAAAnAAMAAAAAAAAAAAAnAAQAAAAAAAAAAAAnAAUAAAAAAAAAAAAnAAYAAAAAAAAAAAAnAAcAAAAAAAAAAAAnAAgAAAAAAAAAAAAnAAkAAAAAAAAAAAAnAAoAAAAAAAAAAAAnAAsAAAAAAAAAAAAnAAwAAAAAAAAAAAAnAA0AAAAAAAAAAAA=")
+
+[node name="平台" type="TileMapLayer" parent="."]
+z_index = -14
+tile_set = ExtResource("s6")
+tile_map_data = PackedByteArray("AAAMAAkAAAADAAAAAAANAAkAAAADAAAAAAAOAAkAAAADAAAAAAAPAAkAAAADAAAAAAAQAAkAAAADAAAAAAARAAkAAAADAAAAAAASAAkAAAADAAAAAAATAAkAAAADAAAAAAAUAAkAAAADAAAAAAA=")
+
+[node name="装饰" type="TileMapLayer" parent="."]
+z_index = -10
+tile_set = ExtResource("s6")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAA=")
+
+[node name="美术" type="Node2D" parent="."]
+z_index = -15
+
+[node name="美术000_地板条" type="Sprite2D" parent="美术"]
+centered = false
+position = Vector2(0, 192)
+scale = Vector2(0.3333333333333333, 0.3333333333333333)
+texture = ExtResource("art0")
+
+[node name="美术001_地板条" type="Sprite2D" parent="美术"]
+centered = false
+position = Vector2(200, 192)
+scale = Vector2(0.3333333333333333, 0.3333333333333333)
+texture = ExtResource("art0")
+
+[node name="美术002_地板条" type="Sprite2D" parent="美术"]
+centered = false
+position = Vector2(400, 192)
+scale = Vector2(0.3333333333333333, 0.3333333333333333)
+texture = ExtResource("art0")
+
+[node name="美术003_地板条" type="Sprite2D" parent="美术"]
+centered = false
+position = Vector2(600, 192)
+scale = Vector2(0.06666666666666667, 0.3333333333333333)
+texture = ExtResource("art0")
+
+[node name="美术004_墙裙板" type="Sprite2D" parent="美术"]
+centered = false
+position = Vector2(0, 134)
+scale = Vector2(0.3333333333333333, 0.3333333333333333)
+texture = ExtResource("art1")
+
+[node name="美术005_墙裙板" type="Sprite2D" parent="美术"]
+centered = false
+position = Vector2(200, 134)
+scale = Vector2(0.3333333333333333, 0.3333333333333333)
+texture = ExtResource("art1")
+
+[node name="美术006_墙裙板" type="Sprite2D" parent="美术"]
+centered = false
+position = Vector2(400, 134)
+scale = Vector2(0.3333333333333333, 0.3333333333333333)
+texture = ExtResource("art1")
+
+[node name="美术007_墙裙板" type="Sprite2D" parent="美术"]
+centered = false
+position = Vector2(600, 134)
+scale = Vector2(0.06666666666666667, 0.3333333333333333)
+texture = ExtResource("art1")
+
+[node name="美术008_墙面" type="Sprite2D" parent="美术"]
+centered = false
+position = Vector2(0, 40)
+scale = Vector2(0.3333333333333333, 0.31333333333333335)
+texture = ExtResource("art2")
+
+[node name="美术009_墙面" type="Sprite2D" parent="美术"]
+centered = false
+position = Vector2(200, 40)
+scale = Vector2(0.3333333333333333, 0.31333333333333335)
+texture = ExtResource("art2")
+
+[node name="美术010_墙面" type="Sprite2D" parent="美术"]
+centered = false
+position = Vector2(400, 40)
+scale = Vector2(0.3333333333333333, 0.31333333333333335)
+texture = ExtResource("art2")
+
+[node name="美术011_墙面" type="Sprite2D" parent="美术"]
+centered = false
+position = Vector2(600, 40)
+scale = Vector2(0.06666666666666667, 0.31333333333333335)
+texture = ExtResource("art2")
+
+[node name="美术012_窗" type="Sprite2D" parent="美术"]
+centered = false
+position = Vector2(163.44444444444446, 40.0)
+scale = Vector2(0.29012345679012347, 0.29012345679012347)
+texture = ExtResource("art3")
+
+[node name="美术013_窗" type="Sprite2D" parent="美术"]
+centered = false
+position = Vector2(363.44444444444446, 40.0)
+scale = Vector2(0.29012345679012347, 0.29012345679012347)
+texture = ExtResource("art3")
+
+[node name="阁楼台面" type="Polygon2D" parent="."]
+z_index = -13
+color = Color(0.55, 0.42, 0.26, 1)
+polygon = PackedVector2Array(192, 144, 336, 144, 336, 152, 192, 152)
+
+[node name="阁楼沿" type="Polygon2D" parent="."]
+z_index = -13
+color = Color(0.33, 0.23, 0.14, 1)
+polygon = PackedVector2Array(192, 152, 336, 152, 336, 160, 192, 160)
+
+[node name="阁楼撑202" type="Polygon2D" parent="."]
+z_index = -13
+color = Color(0.33, 0.23, 0.14, 1)
+polygon = PackedVector2Array(202, 160, 210, 160, 210, 192, 202, 192)
+
+[node name="阁楼撑318" type="Polygon2D" parent="."]
+z_index = -13
+color = Color(0.33, 0.23, 0.14, 1)
+polygon = PackedVector2Array(318, 160, 326, 160, 326, 192, 318, 192)
+
+[node name="谜题门" type="Node2D" parent="."]
+
+[node name="门板" type="Polygon2D" parent="谜题门"]
+position = Vector2(480, 0)
+color = Color(0.24, 0.15, 0.09, 1)
+polygon = PackedVector2Array(0, 96, 64, 96, 64, 192, 0, 192)
+
+[node name="门框" type="Polygon2D" parent="谜题门"]
+position = Vector2(474, 0)
+color = Color(0.36, 0.26, 0.17, 1)
+polygon = PackedVector2Array(0, 88, 76, 88, 76, 96, 0, 96)
+
+[node name="门光" type="Polygon2D" parent="谜题门"]
+position = Vector2(480, 0)
+z_index = -9
+color = Color(1, 0.92, 0.6, 0.10)
+polygon = PackedVector2Array(0, 192, 64, 192, 80, 90, -16, 80)
+
+[node name="student" parent="." instance=ExtResource("s2")]
+position = Vector2(64, 192)
+
+[node name="出口" parent="." instance=ExtResource("s4")]
+position = Vector2(600, 152)
+target_scene = "res://场景/流程/A4_门厅.tscn"
+required_key = "搬东西通关"
+fade_time = 0.5
+
+[node name="谜题入口" parent="." instance=ExtResource("s4")]
+position = Vector2(512, 152)
+target_scene = "res://场景/测试/小游戏/搬东西/地图1.tscn"
+fade_time = 0.5
+
+[node name="氛围层" type="CanvasLayer" parent="."]
+
+[node name="暗角" type="TextureRect" parent="氛围层"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("s5")
+expand_mode = 1
+
+[node name="暂停" parent="." instance=ExtResource("s3")]

@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://dabl1bbaqf7bx"]
+
+[ext_resource type="Script" uid="uid://jsrsy436jrhg" path="res://角色/学生/student.gd" id="1_77438"]
+[ext_resource type="Script" uid="uid://biuve3cnl4gl1" path="res://角色/学生/主角骨架.gd" id="4_k57qt"]
+[ext_resource type="Texture2D" uid="uid://cv3fi4g0eeeg5" path="res://素材/角色/主角/身体.png" id="5_qlx4k"]
+[ext_resource type="Texture2D" uid="uid://duln5jmxfbq07" path="res://素材/角色/主角/领角.png" id="6_j1er0"]
+[ext_resource type="Texture2D" uid="uid://cgsdbs6hgmsvm" path="res://素材/角色/主角/头.png" id="7_qfjkx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_37git"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"受击",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"帮助",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"待机",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"投掷",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"瘫痪",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"自救",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"跑",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"跳",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(20, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_climb"]
+size = Vector2(16, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_77438"]
+size = Vector2(96, 96)
+
+[node name="student" type="CharacterBody2D" unique_id=1178503731]
+collision_mask = 3
+script = ExtResource("1_77438")
+metadata/_edit_horizontal_guides_ = [-42.0, 0.0, -42.0]
+metadata/_edit_vertical_guides_ = [-11.0, 11.0]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2035504585]
+visible = false
+position = Vector2(0, -21)
+sprite_frames = SubResource("SpriteFrames_37git")
+animation = &"跑"
+frame_progress = 0.40685675
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=161101283]
+position = Vector2(0, -32)
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+rotation_smoothing_enabled = true
+drag_left_margin = 0.18
+drag_top_margin = 0.06
+drag_right_margin = 0.18
+drag_bottom_margin = 0.06
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1683095647]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="ClimbZone" type="Area2D" parent="." unique_id=1740422596]
+position = Vector2(0, -24)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClimbZone" unique_id=1882481678]
+shape = SubResource("RectangleShape2D_climb")
+
+[node name="PickupZone" type="Area2D" parent="." unique_id=1619083970]
+position = Vector2(0, -22)
+collision_layer = 0
+collision_mask = 20
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupZone" unique_id=439939627]
+shape = SubResource("RectangleShape2D_77438")
+
+[node name="显示" type="Node2D" parent="." unique_id=1884929138]
+scale = Vector2(0.33333, 0.33333)
+script = ExtResource("4_k57qt")
+
+[node name="骨架" type="Node2D" parent="显示" unique_id=1655047460]
+
+[node name="骨盆" type="Bone2D" parent="显示/骨架" unique_id=551759947]
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="身体" type="Sprite2D" parent="显示/骨架/骨盆" unique_id=378497937]
+z_index = 2
+texture_filter = 4
+position = Vector2(1.9, -34.5)
+texture = ExtResource("5_qlx4k")
+
+[node name="领角" type="Sprite2D" parent="显示/骨架/骨盆" unique_id=823743947]
+texture_filter = 4
+position = Vector2(-10.7, -59.3)
+texture = ExtResource("6_j1er0")
+
+[node name="脖子" type="Bone2D" parent="显示/骨架/骨盆" unique_id=14031378]
+position = Vector2(0, -60)
+auto_calculate_length_and_angle = false
+length = 16.0
+bone_angle = 0.0
+
+[node name="头" type="Sprite2D" parent="显示/骨架/骨盆/脖子" unique_id=281048106]
+z_index = 1
+texture_filter = 4
+position = Vector2(0, -34.5)
+texture = ExtResource("7_qfjkx")

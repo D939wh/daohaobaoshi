@@ -18,7 +18,7 @@ var 结果: Dictionary = {}
 
 
 func _ready() -> void:
-	主场景 = load("res://场景/主场景.tscn").instantiate()
+	主场景 = load("res://场景/测试/主场景.tscn").instantiate()
 	add_child(主场景)
 	await _等(0.2)
 

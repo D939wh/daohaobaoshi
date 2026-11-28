@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://角色/兽王/兽王.gd" id="1_脚本"]
+[ext_resource type="Texture2D" path="res://素材/角色参考/兽爪兽王/抠图/兽头_侧面张嘴_平涂.png" id="2_头"]
+[ext_resource type="Texture2D" path="res://素材/角色参考/兽爪兽王/抠图/熊掌_侧面_平涂.png" id="3_爪"]
+
+[node name="兽王" type="Node2D"]
+z_index = 20
+script = ExtResource("1_脚本")
+
+[node name="爪" type="Sprite2D" parent="."]
+position = Vector2(-95, -84)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_爪")
+
+[node name="头" type="Sprite2D" parent="."]
+position = Vector2(18, -96)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_头")

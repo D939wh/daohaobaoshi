@@ -1,18 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://角色/宿管/宿管.gd" id="1_keeper"]
-[ext_resource type="Texture2D" path="res://素材/生图/宿管_姿态.png" id="2_pose"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_keeper"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_pose")
-}],
-"loop": 1,
-"name": &"待机",
-"speed": 5.0
-}]
+[ext_resource type="Script" path="res://角色/宿管/黑液怪/黑液怪.gd" id="2_liquid"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(24, 48)
@@ -30,15 +19,12 @@ radius = 360.0
 collision_mask = 3
 script = ExtResource("1_keeper")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -24)
-scale = Vector2(0.05, 0.05)
-sprite_frames = SubResource("SpriteFrames_keeper")
-animation = &"待机"
+[node name="AnimatedSprite2D" type="Node2D" parent="."]
+script = ExtResource("2_liquid")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(0, -32)
-zoom = Vector2(1.5, 1.5)
+zoom = Vector2(3, 3)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 rotation_smoothing_enabled = true

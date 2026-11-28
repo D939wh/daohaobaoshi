@@ -26,7 +26,7 @@ const 状态名 = preload("res://角色/学生/状态/状态名.gd")
 
 
 func _ready() -> void:
-	var packed: PackedScene = load("res://场景/主场景.tscn")
+	var packed: PackedScene = load("res://场景/测试/主场景.tscn")
 	var scene := packed.instantiate()
 	get_parent().add_child.call_deferred(scene)
 	await get_tree().process_frame

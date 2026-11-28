@@ -15,7 +15,7 @@ extends Node
 ##
 ## 用法：Godot --headless --path . res://场景/测试/失败结算自测.tscn
 
-const 关卡 := "res://场景/主场景4.tscn"
+const 关卡 := "res://场景/测试/主场景4.tscn"
 
 static var r: Dictionary = {}
 static var 通过数: int = 0

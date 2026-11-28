@@ -15,7 +15,7 @@ var _收到: Array = []      # 最近收到的发声事件：{位置, 半径, �
 
 
 func _ready() -> void:
-	var packed: PackedScene = load("res://场景/主场景.tscn")
+	var packed: PackedScene = load("res://场景/测试/主场景.tscn")
 	var scene := packed.instantiate()
 	get_parent().add_child.call_deferred(scene)
 	await get_tree().process_frame

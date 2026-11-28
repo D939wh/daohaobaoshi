@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dg1gfiyntqx5l"]
+
+[ext_resource type="Script" uid="uid://cd4oxniwqn6hp" path="res://小游戏/台座/台座.gd" id="1_pad"]
+[ext_resource type="Texture2D" uid="uid://cgsdbs6hgmsvm" path="res://素材/角色/主角/头.png" id="2_head"]
+
+[sub_resource type="RectangleShape2D" id="Rect_zone"]
+size = Vector2(34, 18)
+
+[node name="台座" type="Area2D" unique_id=370464013]
+z_index = -1
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_pad")
+
+[node name="座" type="Polygon2D" parent="." unique_id=504650770]
+color = Color(0.14, 0.13, 0.12, 1)
+polygon = PackedVector2Array(-24, 0, 24, 0, 20, -7, -20, -7)
+
+[node name="面" type="Polygon2D" parent="." unique_id=811620028]
+color = Color(0.86, 0.62, 0.24, 1)
+polygon = PackedVector2Array(-18, -7, 18, -7, 15, -13, -15, -13)
+
+[node name="光" type="Polygon2D" parent="." unique_id=2127420408]
+modulate = Color(1, 1, 1, 0.07)
+color = Color(0.55, 0.98, 0.62, 1)
+polygon = PackedVector2Array(-13, -13, 13, -13, 13, -68, -13, -68)
+
+[node name="人形" type="Sprite2D" parent="." unique_id=1795991593]
+visible = false
+modulate = Color(1, 0.96, 0.82, 0.85)
+position = Vector2(0, -70)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("2_head")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=396620401]
+position = Vector2(0, -9)
+shape = SubResource("Rect_zone")

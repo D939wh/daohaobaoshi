@@ -60,6 +60,15 @@ var 编号: String:
 		if is_node_ready():
 			_改外形()
 
+## 贴图缩放：图可以画得比门大（比如 3 倍像素画的，进游戏 1/3 显示才清楚）。
+## 1 = 图像素 = 世界像素（默认，老行为不变）；0.3333 = 三倍图，门只有图的 1/3 大。
+## 有贴图时，门的实际尺寸 = 贴图像素 × 这个数。
+@export var texture_scale: float = 1.0:
+	set(值):
+		texture_scale = maxf(值, 0.01)
+		if is_node_ready():
+			_改外形()
+
 ## 中文别名：代码里统一用「宽 / 高 / 贴图」读写
 var 宽: float:
 	get:
@@ -159,12 +168,13 @@ func _改外形() -> void:
 	var 高 := height
 	if texture != null:
 		# 有图就听图的：像素尺寸是美术画的时候定好的，别拿数值去拧它
-		宽 = float(texture.get_width())
-		高 = float(texture.get_height())
+		宽 = float(texture.get_width()) * texture_scale
+		高 = float(texture.get_height()) * texture_scale
 
 	# 门板：有图显示图，没图显示色块
 	if _art != null:
 		_art.texture = texture
+		_art.scale = Vector2(texture_scale, texture_scale)
 		_art.position = Vector2(0.0, -高 * 0.5)     # 图底边贴在原点（地面线）
 	if _panel != null:
 		_panel.polygon = PackedVector2Array([

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://场景/测试/黑液怪预览.gd" id="1_prev"]
+[ext_resource type="PackedScene" path="res://角色/宿管/宿管.tscn" id="2_keeper"]
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(1600, 40)
+
+[node name="黑液怪预览" type="Node2D"]
+script = ExtResource("1_prev")
+
+[node name="地板" type="StaticBody2D" parent="."]
+collision_layer = 1
+
+[node name="形状" type="CollisionShape2D" parent="地板"]
+position = Vector2(0, 20)
+shape = SubResource("floor_shape")
+
+[node name="宿管" parent="." instance=ExtResource("2_keeper")]

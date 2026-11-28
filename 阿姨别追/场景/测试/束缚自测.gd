@@ -26,7 +26,7 @@ var scene: Node
 
 func _ready() -> void:
 	# 主场景4 整个实例化进来：autoload（Director / Match / Events）照常跑
-	var packed: PackedScene = load("res://场景/主场景4.tscn")
+	var packed: PackedScene = load("res://场景/测试/主场景4.tscn")
 	scene = packed.instantiate()
 	get_parent().add_child.call_deferred(scene)
 	await get_tree().process_frame

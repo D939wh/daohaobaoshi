@@ -1,0 +1,103 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://界面/暂停/暂停.gd" id="1_pause"]
+
+[sub_resource type="SystemFont" id="SystemFont_cn"]
+font_names = PackedStringArray("Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "sans-serif")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.09, 0.11, 0.13, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.78, 0.47, 0.75)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="暂停" type="CanvasLayer"]
+layer = 80
+process_mode = 3
+script = ExtResource("1_pause")
+
+[node name="根" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="遮罩" type="ColorRect" parent="根"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="面板" type="Panel" parent="根"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -160.0
+offset_right = 300.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="标题" type="Label" parent="根/面板"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 26.0
+offset_right = 600.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+theme_override_fonts/font = SubResource("SystemFont_cn")
+theme_override_font_sizes/font_size = 34
+text = "暂停"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="垂直同步" type="Button" parent="根/面板"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 106.0
+offset_right = 530.0
+offset_bottom = 170.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.7, 1)
+theme_override_colors/font_pressed_color = Color(0.95, 0.78, 0.47, 1)
+theme_override_fonts/font = SubResource("SystemFont_cn")
+theme_override_font_sizes/font_size = 26
+flat = true
+text = "垂直同步：开"
+
+[node name="说明" type="Label" parent="根/面板"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 182.0
+offset_right = 550.0
+offset_bottom = 268.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.70, 0.68, 0.64, 1)
+theme_override_fonts/font = SubResource("SystemFont_cn")
+theme_override_font_sizes/font_size = 15
+text = "开：画面跟着显示器刷新率走，不撕裂。\n关：帧率放开，延迟更低，但快速移动时可能出现横向撕裂。\n再按 Esc 返回游戏。"
+horizontal_alignment = 1
+autowrap_mode = 2

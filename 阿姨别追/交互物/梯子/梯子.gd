@@ -42,5 +42,20 @@ func setup(中心: Vector2, 高: float, 宽: float = 32.0, 显示贴图: bool = 
 			图.visible = false
 		else:
 			var 原尺寸: Vector2 = 图.texture.get_size()
-			图.scale = Vector2(宽 / 原尺寸.x, 高 / 原尺寸.y)
-			图.position = Vector2.ZERO
+			# 一张梯子图最高按 208 摆：再高就会把横档拉成一块块「架子」。
+			# 竖井这种长梯子拆成几段上下接起来。
+			for 旧 in get_children():
+				if 旧 is Sprite2D and String(旧.name).begins_with("梯子段"):
+					remove_child(旧)
+					旧.queue_free()
+			var 段高: float = minf(高, 208.0)
+			var 段数: int = maxi(1, int(ceil(高 / 段高)))
+			var 每段: float = 高 / float(段数)
+			图.visible = false
+			for i in 段数:
+				var 段 := Sprite2D.new()
+				段.name = "梯子段%d" % i
+				段.texture = 图.texture
+				段.scale = Vector2(宽 / 原尺寸.x, 每段 / 原尺寸.y)
+				段.position = Vector2(0, -高 * 0.5 + 每段 * (float(i) + 0.5))
+				add_child(段)

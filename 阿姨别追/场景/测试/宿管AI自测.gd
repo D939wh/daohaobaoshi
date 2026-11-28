@@ -15,7 +15,7 @@ var _脚步: Array = []
 
 
 func _ready() -> void:
-	var packed: PackedScene = load("res://场景/主场景3.tscn")
+	var packed: PackedScene = load("res://场景/测试/主场景3.tscn")
 	var scene := packed.instantiate()
 	get_parent().add_child.call_deferred(scene)
 	await get_tree().process_frame

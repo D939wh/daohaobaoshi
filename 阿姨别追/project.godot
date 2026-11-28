@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="阿姨别追"
-run/main_scene="res://场景/垂直切片.tscn"
+run/main_scene="res://场景/学校.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://素材/角色参考/icon.svg"
 
@@ -26,8 +26,8 @@ _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 [display]
 
-window/size/viewport_width=640
-window/size/viewport_height=360
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/stretch/mode="viewport"
 
 [editor_plugins]
@@ -161,6 +161,7 @@ subdue_monster={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 

@@ -1,5 +1,5 @@
 extends Node
-## 声纹性能自测 —— 量「算一帧 360 列波形」要多久。超过 2ms 就得减少列数。
+## 声纹性能自测 —— 量「算一帧 720 列波形」要多久。超过 4ms 就得减少列数。
 ## 用法：Godot --headless 场景/测试/声纹性能自测.tscn
 ##
 ## 【为什么不做成 -s 探针】`-s` 跑的脚本里 autoload 名字编译期不可见
@@ -15,10 +15,10 @@ var _败: int = 0
 func _ready() -> void:
 	var 面: Control = Control.new()
 	面.set_script(load("res://界面/声纹/声纹.gd"))
-	面.size = Vector2(640.0, 360.0)
+	面.size = Vector2(1280.0, 720.0)
 
 	var 空: float = _量(面)
-	断言("1 静息一帧 < 1ms", 空 < 1.0, "360 列 ≈ %.2f ms" % 空)
+	断言("1 静息一帧 < 2ms", 空 < 2.0, "720 列 ≈ %.2f ms" % 空)
 
 	for i in range(6):
 		面._波们.append({
@@ -30,7 +30,7 @@ func _ready() -> void:
 			"种子": float(i),
 		})
 	var 满: float = _量(面)
-	断言("2 六道波一帧 < 2ms", 满 < 2.0, "360 列 ≈ %.2f ms（最挤的情况）" % 满)
+	断言("2 六道波一帧 < 4ms", 满 < 4.0, "720 列 ≈ %.2f ms（最挤的情况）" % 满)
 
 	print("")
 	print("=== 声纹性能自测：%d 过 / %d 败 ===" % [_过, _败])
@@ -38,9 +38,9 @@ func _ready() -> void:
 	get_tree().quit(0 if _败 == 0 else 1)
 
 
-## 返回「算完整 360 列」平均要多少毫秒
+## 返回「算完整 720 列」平均要多少毫秒
 func _量(面: Control) -> float:
-	var 列: int = 360
+	var 列: int = 720
 	var 轮: int = 200
 	var t0: int = Time.get_ticks_usec()
 	for r in range(轮):

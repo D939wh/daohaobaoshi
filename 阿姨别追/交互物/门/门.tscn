@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d2dj5pgblphtr"]
 
 [ext_resource type="Script" uid="uid://ckok3fbdble77" path="res://交互物/门/门.gd" id="1_door"]
+[ext_resource type="Texture2D" path="res://素材/场景/美术/切块/门_美术_64x96.png" id="2_door_art"]
 
 [sub_resource type="RectangleShape2D" id="Rect_blocker"]
 size = Vector2(30, 83)
@@ -10,6 +11,8 @@ size = Vector2(54, 107)
 
 [node name="Door" type="Node2D" unique_id=2115662641]
 script = ExtResource("1_door")
+texture = ExtResource("2_door_art")
+texture_scale = 0.333333
 
 [node name="Panel" type="Polygon2D" parent="." unique_id=1387171051]
 color = Color(0.42, 0.31, 0.22, 1)

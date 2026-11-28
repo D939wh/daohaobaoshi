@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://素材/小游戏/箱_中.png" id="1_tex"]
+[ext_resource type="Script" path="res://小游戏/搬箱/搬箱.gd" id="2_box"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_box"]
+size = Vector2(18, 18)
+
+[node name="箱_中" type="Area2D" groups=["carryable"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("2_box")
+weight_kg = 35.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("1_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_box")

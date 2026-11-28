@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://交互物/场景切换/场景切换.gd" id="1_切换"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+resource_local_to_scene = true
+size = Vector2(32, 80)
+
+[node name="场景切换" type="Area2D"]
+collision_layer = 0
+collision_mask = 36
+monitorable = false
+script = ExtResource("1_切换")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")

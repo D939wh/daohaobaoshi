@@ -15,7 +15,7 @@ var 钥匙
 
 
 func _ready() -> void:
-	图 = load("res://场景/主场景4.tscn").instantiate()
+	图 = load("res://场景/测试/主场景4.tscn").instantiate()
 	add_child(图)
 	await _等(3)
 	生 = 图.get_node("student")

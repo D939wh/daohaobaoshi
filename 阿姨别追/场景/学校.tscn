@@ -1,0 +1,102 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://场景/学校.gd" id="s1"]
+[ext_resource type="Texture2D" path="res://场景/正式关卡/图层 0.png" id="s2"]
+[ext_resource type="Texture2D" path="res://场景/正式关卡/学校.png" id="s3"]
+[ext_resource type="Texture2D" path="res://场景/正式关卡/围.png" id="s4"]
+[ext_resource type="Texture2D" path="res://场景/正式关卡/门.png" id="s5"]
+[ext_resource type="Texture2D" path="res://场景/正式关卡/DI.png" id="s6"]
+[ext_resource type="PackedScene" path="res://角色/学生/student.tscn" id="s7"]
+[ext_resource type="PackedScene" path="res://交互物/场景切换/场景切换.tscn" id="s8"]
+[ext_resource type="Texture2D" path="res://素材/场景/美术/暗角.png" id="s9"]
+[ext_resource type="PackedScene" path="res://界面/暂停/暂停.tscn" id="s10"]
+
+[sub_resource type="RectangleShape2D" id="rect_floor"]
+size = Vector2(1280, 80)
+
+[sub_resource type="RectangleShape2D" id="rect_air"]
+size = Vector2(16, 900)
+
+[node name="学校" type="Node2D"]
+script = ExtResource("s1")
+
+[node name="远山" type="Sprite2D" parent="."]
+z_index = -50
+position = Vector2(640, 360)
+scale = Vector2(1.25, 1.139)
+texture = ExtResource("s2")
+
+[node name="教学楼" type="Sprite2D" parent="."]
+z_index = -20
+position = Vector2(640, 423.5)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("s3")
+
+[node name="围墙左" type="Sprite2D" parent="."]
+z_index = -18
+position = Vector2(214, 539)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("s4")
+
+[node name="围墙右" type="Sprite2D" parent="."]
+z_index = -18
+position = Vector2(1066, 539)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("s4")
+
+[node name="校门" type="Sprite2D" parent="."]
+z_index = -12
+position = Vector2(640, 531)
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("s5")
+
+[node name="地砖" type="Sprite2D" parent="."]
+z_index = -10
+texture_repeat = 2
+position = Vector2(640, 740)
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 240)
+texture = ExtResource("s6")
+
+[node name="地面" type="StaticBody2D" parent="."]
+position = Vector2(640, 660)
+
+[node name="碰撞" type="CollisionShape2D" parent="地面"]
+shape = SubResource("rect_floor")
+
+[node name="左空气墙" type="StaticBody2D" parent="."]
+position = Vector2(-8, 360)
+
+[node name="碰撞" type="CollisionShape2D" parent="左空气墙"]
+shape = SubResource("rect_air")
+
+[node name="右空气墙" type="StaticBody2D" parent="."]
+position = Vector2(1288, 360)
+
+[node name="碰撞" type="CollisionShape2D" parent="右空气墙"]
+shape = SubResource("rect_air")
+
+[node name="student" parent="." instance=ExtResource("s7")]
+position = Vector2(340, 620)
+
+[node name="进门" parent="." instance=ExtResource("s8")]
+position = Vector2(640, 570)
+target_scene = "res://场景/过道.tscn"
+fade_time = 0.5
+
+[node name="镜头" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="氛围层" type="CanvasLayer" parent="."]
+
+[node name="暗角" type="TextureRect" parent="氛围层"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("s9")
+expand_mode = 1
+
+[node name="暂停" parent="." instance=ExtResource("s10")]

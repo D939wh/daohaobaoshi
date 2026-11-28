@@ -11,7 +11,7 @@ extends Node
 ## 用法：Godot --headless --path . res://场景/测试/出口判赢自测.tscn
 
 ## 当前主场景（关卡4）。出口在 (2365, 354)，判定区 120×96 覆盖 x 2305~2425、y 258~354
-const 关卡 := "res://场景/主场景4.tscn"
+const 关卡 := "res://场景/测试/主场景4.tscn"
 const 学生场景 := preload("res://角色/学生/student.tscn")
 const 规则 := preload("res://数据/通用规则.gd")
 

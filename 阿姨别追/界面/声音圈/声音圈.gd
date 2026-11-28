@@ -13,7 +13,7 @@ extends Control
 #
 # 【钉死在视口正中】
 # 本节点住在场景自带的 CanvasLayer 里，不受相机影响；
-# 视口 stretch 是 viewport 模式，逻辑分辨率固定 640×360。
+# 视口 stretch 是 viewport 模式，逻辑分辨率固定 1280×720。
 #
 # 【怎么用】把 声音圈.tscn 实例挂进场景即可（主场景2 已挂）。
 # 听者 = Director.当前控制：F1 换人后，下一道波自动跟新听者算；
@@ -23,19 +23,19 @@ extends Control
 const 声音表 := preload("res://数据/声音表.gd")
 
 # —— 画法参数：全在这一处，别去别处找第二份 ——
-const 环半径: float = 70.0             # 底环多大（屏幕像素）
-const 底环粗: float = 1.0               # 细线低调：常驻但不抢画面
+const 环半径: float = 140.0            # 底环多大（屏幕像素）
+const 底环粗: float = 2.0               # 细线低调：常驻但不抢画面
 const 底环色 := Color(0.85, 0.83, 0.75, 0.16)
 const 波色 := Color(1.0, 0.88, 0.52)    # 淡暖黄做强调色
 const 弧宽最窄: float = 0.35            # 弧度：刚过阈值的轻响
 const 弧宽最宽: float = 1.7              # 弧度：贴脸巨响
 const 亮度下限: float = 0.22
 const 亮度上限: float = 1.0
-const 线宽下限: float = 2.0
-const 线宽上限: float = 5.0
+const 线宽下限: float = 4.0
+const 线宽上限: float = 10.0
 const 波寿命: float = 1.0                # 一道波荡开、淡完用多久（规格 0.8~1.2s，取中）
-const 荡开距离: float = 18.0             # 生成后往外扩多远，做「一圈圈荡开」的感觉
-const 脚下距离: float = 4.0              # 声源离听者这么近 = 自己弄出的动静，不显示
+const 荡开距离: float = 36.0             # 生成后往外扩多远，做「一圈圈荡开」的感觉
+const 脚下距离: float = 8.0              # 声源离听者这么近 = 自己弄出的动静，不显示
 
 # —— 可读状态（自测直接读它，不数像素）——
 var _波们: Array = []     # 每道波：{方向(弧度), 音量, 剩余(秒)}

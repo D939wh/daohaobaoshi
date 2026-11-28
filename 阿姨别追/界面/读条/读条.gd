@@ -21,9 +21,9 @@ extends CanvasLayer
 
 const 场景路径 := "res://界面/读条/读条.tscn"
 
-const 条宽: float = 64.0        # 条的外框宽（屏幕像素，640×360 的坐标系）
-const 条高: float = 6.0         # 条的外框高
-const 描边: float = 1.0         # 填充比外框小一圈，才有「框住」的样子
+const 条宽: float = 128.0       # 条的外框宽（屏幕像素，1280×720 的坐标系）
+const 条高: float = 12.0        # 条的外框高
+const 描边: float = 2.0         # 填充比外框小一圈，才有「框住」的样子
 
 var _跟谁: Node2D = null        # 这根条挂在谁头顶（null = 没在跟人）
 var _要是跟人的: bool = false    # 这一次「说好了要跟一个人」吗？
@@ -120,8 +120,9 @@ func _刷新() -> void:
 ## 所以相机怎么缩放、怎么跟随，条都自动对上，不用在这里乘 1.5。
 func _跟位置() -> void:
 	if _跟谁 == null or not is_instance_valid(_跟谁):
-		# 不跟人 = 固定在屏幕下方正中（640×360 的一半再往下一截）
-		_框.position = (Vector2(320.0, 268.0) - Vector2(条宽 * 0.5, 条高 * 0.5)).round()
+		# 不跟人 = 固定在屏幕下方正中（视口的水平中线，约 3/4 高处）
+		var 屏: Vector2 = get_viewport().get_visible_rect().size
+		_框.position = (Vector2(屏.x * 0.5, 屏.y * 0.744) - Vector2(条宽 * 0.5, 条高 * 0.5)).round()
 		return
 	var 屏幕点: Vector2 = get_viewport().get_canvas_transform() * (
 		_跟谁.global_position + Vector2(0.0, _头顶偏移))

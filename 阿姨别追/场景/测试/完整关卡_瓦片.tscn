@@ -1,0 +1,2745 @@
+[gd_scene format=3 uid="uid://cf35nrnqiwcb0"]
+
+[ext_resource type="Script" uid="uid://bv88lenuct5bq" path="res://场景/场景状态.gd" id="1_状态"]
+[ext_resource type="Script" uid="uid://80ia4y25tu2a" path="res://场景/灯组.gd" id="2_灯组"]
+[ext_resource type="Script" uid="uid://f4y17qn03a7p" path="res://场景/按状态显隐.gd" id="3_显隐"]
+[ext_resource type="Script" uid="uid://c060shmjbkkqc" path="res://场景/物件代理/物件代理.gd" id="4_代理"]
+[ext_resource type="PackedScene" uid="uid://dabl1bbaqf7bx" path="res://角色/学生/student.tscn" id="5_学生"]
+[ext_resource type="PackedScene" path="res://角色/宿管/剪影/剪影.tscn" id="6_剪影"]
+[ext_resource type="PackedScene" path="res://界面/声纹/声纹.tscn" id="7_声纹"]
+[ext_resource type="PackedScene" path="res://界面/日记字幕/日记字幕.tscn" id="8_字幕"]
+[ext_resource type="PackedScene" path="res://界面/结算/结算.tscn" id="9_结算"]
+[ext_resource type="PackedScene" path="res://界面/暂停/暂停.tscn" id="11_暂停"]
+[ext_resource type="Texture2D" uid="uid://c7wybmflibl8b" path="res://素材/场景/美术/暗角.png" id="33_暗角"]
+[ext_resource type="Texture2D" uid="uid://cbh2p81cc318q" path="res://素材/场景/美术/中景A_校外走廊.png" id="ART_A"]
+[ext_resource type="Texture2D" uid="uid://badtk2whvw8fu" path="res://素材/场景/美术/切块/公告板_90x74.png" id="T_公告"]
+[ext_resource type="Texture2D" uid="uid://cb037e7bl5u66" path="res://素材/场景/美术/切块/地板条_200x24.png" id="T_地"]
+[ext_resource type="Texture2D" uid="uid://dgjcmaw32b0vi" path="res://素材/场景/美术/切块/墙面_200x100.png" id="T_墙"]
+[ext_resource type="Texture2D" uid="uid://c7xjgnypwfun" path="res://素材/场景/美术/切块/课桌_68x36.png" id="T_桌"]
+[ext_resource type="Texture2D" uid="uid://m2tl8ew7g2rt" path="res://素材/场景/美术/切块/楼梯级_60x84.png" id="T_楼梯"]
+[ext_resource type="Texture2D" uid="uid://mvwcd1wdhbgo" path="res://素材/场景/美术/切块/灭火器箱_40x54.png" id="T_灭"]
+[ext_resource type="Texture2D" uid="uid://canw4buhpi1g2" path="res://素材/场景/美术/切块/窗_84x108.png" id="T_窗"]
+[ext_resource type="Texture2D" uid="uid://bbgmfcpkb3irf" path="res://素材/场景/美术/切块/墙裙板_200x58.png" id="T_裙"]
+[ext_resource type="Texture2D" uid="uid://cjfgs0iu8rywn" path="res://素材/场景/美术/切块/挂钟_42x42.png" id="T_钟"]
+
+[sub_resource type="RectangleShape2D" id="Shape1"]
+size = Vector2(5500, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape2"]
+size = Vector2(40, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape3"]
+size = Vector2(40, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape4"]
+size = Vector2(40, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape5"]
+size = Vector2(60, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape6"]
+size = Vector2(40, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape7"]
+size = Vector2(40, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape8"]
+size = Vector2(40, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape9"]
+size = Vector2(1100, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape10"]
+size = Vector2(2800, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape11"]
+size = Vector2(30, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape12"]
+size = Vector2(30, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape13"]
+size = Vector2(30, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape14"]
+size = Vector2(910, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape15"]
+size = Vector2(16, 340)
+
+[sub_resource type="RectangleShape2D" id="Shape16"]
+size = Vector2(16, 300)
+
+[sub_resource type="RectangleShape2D" id="Shape17"]
+size = Vector2(16, 240)
+
+[node name="完整关卡_瓦片" type="Node2D" unique_id=1642646489]
+script = ExtResource("1_状态")
+
+[node name="光照" type="CanvasModulate" parent="." unique_id=1943334324]
+color = Color(1, 0.99, 0.95, 1)
+
+[node name="地图0" type="Node2D" parent="." unique_id=941575028]
+
+[node name="天" type="Polygon2D" parent="地图0" unique_id=495112915]
+z_index = -50
+color = Color(0.4, 0.45, 0.52, 1)
+polygon = PackedVector2Array(-950, -700, 10000, -700, 10000, 900, -950, 900)
+
+[node name="地下土石" type="Polygon2D" parent="地图0" unique_id=2114221507]
+z_index = -45
+color = Color(0.09, 0.09, 0.1, 1)
+polygon = PackedVector2Array(4400, 560, 6200, 560, 6200, 900, 4400, 900)
+
+[node name="美术馆_校外" type="Sprite2D" parent="地图0" unique_id=1929104557]
+z_index = -35
+texture_filter = 2
+position = Vector2(-420, 40)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("ART_A")
+centered = false
+
+[node name="美术馆_前庭_900" type="Sprite2D" parent="地图0" unique_id=1443269749]
+z_index = -35
+texture_filter = 2
+position = Vector2(900, 40)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("ART_A")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1050, 1680)
+
+[node name="美术馆_前庭_1250" type="Sprite2D" parent="地图0" unique_id=1387424989]
+z_index = -35
+texture_filter = 2
+position = Vector2(1250, 40)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("ART_A")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1050, 1680)
+
+[node name="边缘左" type="Polygon2D" parent="地图0" unique_id=1756267582]
+z_index = -37
+color = Color(0.12, 0.12, 0.14, 1)
+polygon = PackedVector2Array(-1100, -200, -832, -200, -832, 1000, -1100, 1000)
+
+[node name="边缘右" type="Polygon2D" parent="地图0" unique_id=712570323]
+z_index = -37
+color = Color(0.12, 0.12, 0.14, 1)
+polygon = PackedVector2Array(9900, -200, 10150, -200, 10150, 1000, 9900, 1000)
+
+[node name="房间底" type="Node2D" parent="地图0" unique_id=326851358]
+z_index = -30
+
+[node name="底_书房" type="Polygon2D" parent="地图0/房间底" unique_id=1757368952]
+color = Color(0.23, 0.2, 0.17, 1)
+polygon = PackedVector2Array(-800, 120, -100, 120, -100, 360, -800, 360)
+
+[node name="底_过道" type="Polygon2D" parent="地图0/房间底" unique_id=1324038868]
+color = Color(0.19, 0.19, 0.2, 1)
+polygon = PackedVector2Array(640, 152, 900, 152, 900, 360, 640, 360)
+
+[node name="底_走廊" type="Polygon2D" parent="地图0/房间底" unique_id=1400333937]
+color = Color(0.16, 0.17, 0.2, 1)
+polygon = PackedVector2Array(1600, 152, 3200, 152, 3200, 360, 1600, 360)
+
+[node name="底_教室" type="Polygon2D" parent="地图0/房间底" unique_id=210153478]
+color = Color(0.2, 0.19, 0.18, 1)
+polygon = PackedVector2Array(3200, 80, 4400, 80, 4400, 360, 3200, 360)
+
+[node name="底_楼梯间" type="Polygon2D" parent="地图0/房间底" unique_id=333316579]
+color = Color(0.14, 0.15, 0.17, 1)
+polygon = PackedVector2Array(4400, 80, 4900, 80, 4900, 360, 4400, 360)
+
+[node name="底_锅炉房" type="Polygon2D" parent="地图0/房间底" unique_id=1002122562]
+color = Color(0.09, 0.09, 0.1, 1)
+polygon = PackedVector2Array(5000, 400, 6100, 400, 6100, 600, 5000, 600)
+
+[node name="底_连廊" type="Polygon2D" parent="地图0/房间底" unique_id=117910667]
+color = Color(0.18, 0.21, 0.25, 1)
+polygon = PackedVector2Array(6100, -8, 7300, -8, 7300, 200, 6100, 200)
+
+[node name="底_音乐教室" type="Polygon2D" parent="地图0/房间底" unique_id=1269549991]
+color = Color(0.21, 0.18, 0.19, 1)
+polygon = PackedVector2Array(7300, -40, 8300, -40, 8300, 200, 7300, 200)
+
+[node name="底_总控" type="Polygon2D" parent="地图0/房间底" unique_id=955933117]
+color = Color(0.16, 0.18, 0.16, 1)
+polygon = PackedVector2Array(8300, -8, 8900, -8, 8900, 200, 8300, 200)
+
+[node name="底_门厅" type="Polygon2D" parent="地图0/房间底" unique_id=937724490]
+color = Color(0.2, 0.19, 0.18, 1)
+polygon = PackedVector2Array(8990, 152, 9550, 152, 9550, 360, 8990, 360)
+
+[node name="底_白光" type="Polygon2D" parent="地图0/房间底" unique_id=210389066]
+polygon = PackedVector2Array(9550, 152, 9900, 152, 9900, 360, 9550, 360)
+
+[node name="地基_书房" type="Polygon2D" parent="地图0" unique_id=1981408171]
+z_index = -36
+color = Color(0.17, 0.14, 0.12, 1)
+polygon = PackedVector2Array(-800, 320, -100, 320, -100, 920, -800, 920)
+
+[node name="地基_校外" type="Polygon2D" parent="地图0" unique_id=1101247914]
+z_index = -36
+color = Color(0.2, 0.18, 0.15, 1)
+polygon = PackedVector2Array(-100, 320, 640, 320, 640, 920, -100, 920)
+
+[node name="地基土_校外" type="Polygon2D" parent="地图0" unique_id=1460948836]
+z_index = -34
+color = Color(0.23, 0.19, 0.15, 1)
+polygon = PackedVector2Array(-100, 320, 640, 320, 640, 920, -100, 920)
+
+[node name="地基_过道" type="Polygon2D" parent="地图0" unique_id=446298547]
+z_index = -36
+color = Color(0.17, 0.14, 0.12, 1)
+polygon = PackedVector2Array(640, 320, 900, 320, 900, 920, 640, 920)
+
+[node name="地基_前庭" type="Polygon2D" parent="地图0" unique_id=946921649]
+z_index = -36
+color = Color(0.2, 0.18, 0.15, 1)
+polygon = PackedVector2Array(900, 320, 1600, 320, 1600, 920, 900, 920)
+
+[node name="地基土_前庭" type="Polygon2D" parent="地图0" unique_id=642084667]
+z_index = -34
+color = Color(0.23, 0.19, 0.15, 1)
+polygon = PackedVector2Array(900, 320, 1600, 320, 1600, 920, 900, 920)
+
+[node name="地基_走廊" type="Polygon2D" parent="地图0" unique_id=1592295141]
+z_index = -36
+color = Color(0.17, 0.14, 0.12, 1)
+polygon = PackedVector2Array(1600, 320, 3200, 320, 3200, 920, 1600, 920)
+
+[node name="地基_教室" type="Polygon2D" parent="地图0" unique_id=308882133]
+z_index = -36
+color = Color(0.17, 0.14, 0.12, 1)
+polygon = PackedVector2Array(3200, 320, 4400, 320, 4400, 920, 3200, 920)
+
+[node name="地基_楼梯间" type="Polygon2D" parent="地图0" unique_id=1477757457]
+z_index = -36
+color = Color(0.17, 0.14, 0.12, 1)
+polygon = PackedVector2Array(4400, 320, 4900, 320, 4900, 920, 4400, 920)
+
+[node name="地基_锅炉房" type="Polygon2D" parent="地图0" unique_id=2117673200]
+z_index = -36
+color = Color(0.17, 0.14, 0.12, 1)
+polygon = PackedVector2Array(5000, 560, 6100, 560, 6100, 1160, 5000, 1160)
+
+[node name="地基_连廊" type="Polygon2D" parent="地图0" unique_id=454486366]
+z_index = -36
+color = Color(0.12, 0.12, 0.14, 1)
+polygon = PackedVector2Array(6100, 160, 7300, 160, 7300, 760, 6100, 760)
+
+[node name="地基_音乐教室" type="Polygon2D" parent="地图0" unique_id=824448023]
+z_index = -36
+color = Color(0.17, 0.14, 0.12, 1)
+polygon = PackedVector2Array(7300, 160, 8300, 160, 8300, 760, 7300, 760)
+
+[node name="地基_总控" type="Polygon2D" parent="地图0" unique_id=153228805]
+z_index = -36
+color = Color(0.17, 0.14, 0.12, 1)
+polygon = PackedVector2Array(8300, 160, 8900, 160, 8900, 760, 8300, 760)
+
+[node name="地基_门厅" type="Polygon2D" parent="地图0" unique_id=37352801]
+z_index = -36
+color = Color(0.17, 0.14, 0.12, 1)
+polygon = PackedVector2Array(8990, 320, 9550, 320, 9550, 920, 8990, 920)
+
+[node name="地基_白光" type="Polygon2D" parent="地图0" unique_id=1399569672]
+z_index = -36
+color = Color(0.82, 0.82, 0.82, 1)
+polygon = PackedVector2Array(9550, 320, 9900, 320, 9900, 920, 9550, 920)
+
+[node name="顶棚_书房" type="Polygon2D" parent="地图0" unique_id=766368176]
+z_index = -38
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(-800, 120, -100, 120, -100, -280, -800, -280)
+
+[node name="顶棚_过道" type="Polygon2D" parent="地图0" unique_id=1822270990]
+z_index = -38
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(640, 152, 900, 152, 900, -248, 640, -248)
+
+[node name="顶棚_走廊" type="Polygon2D" parent="地图0" unique_id=1656391429]
+z_index = -38
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(1600, 152, 3200, 152, 3200, -248, 1600, -248)
+
+[node name="顶棚_教室" type="Polygon2D" parent="地图0" unique_id=1601553636]
+z_index = -38
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(3200, 80, 4400, 80, 4400, -320, 3200, -320)
+
+[node name="顶棚_楼梯间" type="Polygon2D" parent="地图0" unique_id=395153376]
+z_index = -38
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(4400, 80, 4900, 80, 4900, -320, 4400, -320)
+
+[node name="顶棚_锅炉房" type="Polygon2D" parent="地图0" unique_id=811004568]
+z_index = -38
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(5000, 400, 6100, 400, 6100, 0, 5000, 0)
+
+[node name="顶棚_音乐教室" type="Polygon2D" parent="地图0" unique_id=64105981]
+z_index = -38
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(7300, -40, 8300, -40, 8300, -440, 7300, -440)
+
+[node name="顶棚_总控" type="Polygon2D" parent="地图0" unique_id=1912788732]
+z_index = -38
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(8300, -8, 8900, -8, 8900, -408, 8300, -408)
+
+[node name="顶棚_门厅" type="Polygon2D" parent="地图0" unique_id=197935775]
+z_index = -38
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(8990, 152, 9550, 152, 9550, -248, 8990, -248)
+
+[node name="地基_左端" type="Polygon2D" parent="地图0" unique_id=226397931]
+z_index = -36
+color = Color(0.17, 0.14, 0.12, 1)
+polygon = PackedVector2Array(-832, 320, -800, 320, -800, 920, -832, 920)
+
+[node name="梯身左" type="Polygon2D" parent="地图0" unique_id=1188302741]
+z_index = -35
+color = Color(0.16, 0.14, 0.13, 1)
+polygon = PackedVector2Array(4700, 360, 4740, 360, 4740, 400, 4780, 400, 4780, 440, 4880, 440, 4880, 480, 4920, 480, 4920, 520, 4960, 520, 4960, 560, 5000, 560, 5000, 960, 4700, 960)
+
+[node name="梯身右" type="Polygon2D" parent="地图0" unique_id=1526122360]
+z_index = -35
+color = Color(0.18, 0.16, 0.14, 1)
+polygon = PackedVector2Array(8900, 200, 8930, 200, 8930, 240, 8960, 240, 8960, 280, 8990, 280, 8990, 960, 8900, 960)
+
+[node name="楼梯背墙左" type="Polygon2D" parent="地图0" unique_id=517974718]
+z_index = -39
+color = Color(0.14, 0.13, 0.12, 1)
+polygon = PackedVector2Array(4900, 80, 5000, 80, 5000, 560, 4900, 560)
+
+[node name="楼梯背墙右" type="Polygon2D" parent="地图0" unique_id=333677415]
+z_index = -39
+color = Color(0.16, 0.15, 0.14, 1)
+polygon = PackedVector2Array(8900, -8, 8990, -8, 8990, 320, 8900, 320)
+
+[node name="实体" type="StaticBody2D" parent="地图0" unique_id=218907188]
+collision_mask = 0
+
+[node name="形1" type="CollisionShape2D" parent="地图0/实体" unique_id=1101010194]
+position = Vector2(1950, 332)
+shape = SubResource("Shape1")
+
+[node name="形2" type="CollisionShape2D" parent="地图0/实体" unique_id=623304794]
+position = Vector2(4720, 372)
+shape = SubResource("Shape2")
+
+[node name="形3" type="CollisionShape2D" parent="地图0/实体" unique_id=1100167390]
+position = Vector2(4760, 412)
+shape = SubResource("Shape3")
+
+[node name="形4" type="CollisionShape2D" parent="地图0/实体" unique_id=1236093122]
+position = Vector2(4800, 452)
+shape = SubResource("Shape4")
+
+[node name="形5" type="CollisionShape2D" parent="地图0/实体" unique_id=1029341345]
+position = Vector2(4850, 452)
+shape = SubResource("Shape5")
+
+[node name="形6" type="CollisionShape2D" parent="地图0/实体" unique_id=1043735631]
+position = Vector2(4900, 492)
+shape = SubResource("Shape6")
+
+[node name="形7" type="CollisionShape2D" parent="地图0/实体" unique_id=1761229176]
+position = Vector2(4940, 532)
+shape = SubResource("Shape7")
+
+[node name="形8" type="CollisionShape2D" parent="地图0/实体" unique_id=1008166723]
+position = Vector2(4980, 572)
+shape = SubResource("Shape8")
+
+[node name="形9" type="CollisionShape2D" parent="地图0/实体" unique_id=528964093]
+position = Vector2(5550, 572)
+shape = SubResource("Shape9")
+
+[node name="形10" type="CollisionShape2D" parent="地图0/实体" unique_id=1362478424]
+position = Vector2(7500, 172)
+shape = SubResource("Shape10")
+
+[node name="形11" type="CollisionShape2D" parent="地图0/实体" unique_id=216065856]
+position = Vector2(8915, 212)
+shape = SubResource("Shape11")
+
+[node name="形12" type="CollisionShape2D" parent="地图0/实体" unique_id=1026546806]
+position = Vector2(8945, 252)
+shape = SubResource("Shape12")
+
+[node name="形13" type="CollisionShape2D" parent="地图0/实体" unique_id=509501197]
+position = Vector2(8975, 292)
+shape = SubResource("Shape13")
+
+[node name="形14" type="CollisionShape2D" parent="地图0/实体" unique_id=1296417299]
+position = Vector2(9445, 332)
+shape = SubResource("Shape14")
+
+[node name="形15" type="CollisionShape2D" parent="地图0/实体" unique_id=1927273204]
+position = Vector2(-808, 270)
+shape = SubResource("Shape15")
+
+[node name="形16" type="CollisionShape2D" parent="地图0/实体" unique_id=827879974]
+position = Vector2(9908, 290)
+shape = SubResource("Shape16")
+
+[node name="形17" type="CollisionShape2D" parent="地图0/实体" unique_id=750752919]
+position = Vector2(6108, 520)
+shape = SubResource("Shape17")
+
+[node name="瓦片层" type="Node2D" parent="." unique_id=381147376]
+z_index = -20
+
+[node name="瓦片_1" type="Sprite2D" parent="瓦片层" unique_id=2100087873]
+modulate = Color(0.99, 0.94, 0.86, 1)
+texture_filter = 2
+position = Vector2(-800, 120)
+scale = Vector2(0.333333, 0.44)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_2" type="Sprite2D" parent="瓦片层" unique_id=441117857]
+modulate = Color(0.99, 0.94, 0.86, 1)
+texture_filter = 2
+position = Vector2(-600, 120)
+scale = Vector2(0.333333, 0.44)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_3" type="Sprite2D" parent="瓦片层" unique_id=239076317]
+modulate = Color(0.99, 0.94, 0.86, 1)
+texture_filter = 2
+position = Vector2(-400, 120)
+scale = Vector2(0.333333, 0.44)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_4" type="Sprite2D" parent="瓦片层" unique_id=1854861120]
+modulate = Color(0.99, 0.94, 0.86, 1)
+texture_filter = 2
+position = Vector2(-200, 120)
+scale = Vector2(0.333333, 0.44)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_5" type="Sprite2D" parent="瓦片层" unique_id=688226581]
+modulate = Color(0.99, 0.94, 0.86, 1)
+texture_filter = 2
+position = Vector2(-800, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_6" type="Sprite2D" parent="瓦片层" unique_id=1112155596]
+modulate = Color(0.99, 0.94, 0.86, 1)
+texture_filter = 2
+position = Vector2(-600, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_7" type="Sprite2D" parent="瓦片层" unique_id=1839777217]
+modulate = Color(0.99, 0.94, 0.86, 1)
+texture_filter = 2
+position = Vector2(-400, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_8" type="Sprite2D" parent="瓦片层" unique_id=268151121]
+modulate = Color(0.99, 0.94, 0.86, 1)
+texture_filter = 2
+position = Vector2(-200, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="踢脚_书房" type="Polygon2D" parent="瓦片层" unique_id=1750241705]
+color = Color(0.28, 0.26, 0.24, 1)
+polygon = PackedVector2Array(-800, 310, -100, 310, -100, 320, -800, 320)
+
+[node name="顶_书房" type="Polygon2D" parent="瓦片层" unique_id=1781223172]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(-800, 120, -100, 120, -100, 130, -800, 130)
+
+[node name="瓦片_9" type="Sprite2D" parent="瓦片层" unique_id=139503277]
+modulate = Color(0.94, 0.94, 0.91, 1)
+texture_filter = 2
+position = Vector2(640, 152)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_10" type="Sprite2D" parent="瓦片层" unique_id=1518550474]
+modulate = Color(0.94, 0.94, 0.91, 1)
+texture_filter = 2
+position = Vector2(840, 152)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_11" type="Sprite2D" parent="瓦片层" unique_id=286902865]
+modulate = Color(0.94, 0.94, 0.91, 1)
+texture_filter = 2
+position = Vector2(640, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_12" type="Sprite2D" parent="瓦片层" unique_id=1985992423]
+modulate = Color(0.94, 0.94, 0.91, 1)
+texture_filter = 2
+position = Vector2(840, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 180, 58)
+
+[node name="踢脚_过道" type="Polygon2D" parent="瓦片层" unique_id=756128815]
+color = Color(0.28, 0.26, 0.24, 1)
+polygon = PackedVector2Array(640, 310, 900, 310, 900, 320, 640, 320)
+
+[node name="顶_过道" type="Polygon2D" parent="瓦片层" unique_id=1697983493]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(640, 152, 900, 152, 900, 162, 640, 162)
+
+[node name="瓦片_13" type="Sprite2D" parent="瓦片层" unique_id=126154644]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(1600, 152)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_14" type="Sprite2D" parent="瓦片层" unique_id=103691598]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(1800, 152)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_15" type="Sprite2D" parent="瓦片层" unique_id=581958603]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(2000, 152)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_16" type="Sprite2D" parent="瓦片层" unique_id=46002801]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(2200, 152)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_17" type="Sprite2D" parent="瓦片层" unique_id=1662897165]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(2400, 152)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_18" type="Sprite2D" parent="瓦片层" unique_id=759447207]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(2600, 152)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_19" type="Sprite2D" parent="瓦片层" unique_id=1772270796]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(2800, 152)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_20" type="Sprite2D" parent="瓦片层" unique_id=2125373599]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(3000, 152)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_21" type="Sprite2D" parent="瓦片层" unique_id=853191738]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(1600, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_22" type="Sprite2D" parent="瓦片层" unique_id=563617325]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(1800, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_23" type="Sprite2D" parent="瓦片层" unique_id=2032591709]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(2000, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_24" type="Sprite2D" parent="瓦片层" unique_id=1311355411]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(2200, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_25" type="Sprite2D" parent="瓦片层" unique_id=1243784000]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(2400, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_26" type="Sprite2D" parent="瓦片层" unique_id=410652623]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(2600, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_27" type="Sprite2D" parent="瓦片层" unique_id=892571323]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(2800, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_28" type="Sprite2D" parent="瓦片层" unique_id=1018500742]
+modulate = Color(0.92, 0.94, 0.97, 1)
+texture_filter = 2
+position = Vector2(3000, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="踢脚_走廊" type="Polygon2D" parent="瓦片层" unique_id=927055773]
+color = Color(0.28, 0.26, 0.24, 1)
+polygon = PackedVector2Array(1600, 310, 3200, 310, 3200, 320, 1600, 320)
+
+[node name="顶_走廊" type="Polygon2D" parent="瓦片层" unique_id=1983163809]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(1600, 152, 3200, 152, 3200, 162, 1600, 162)
+
+[node name="瓦片_29" type="Sprite2D" parent="瓦片层" unique_id=1914805149]
+modulate = Color(1, 0.98, 0.9, 1)
+texture_filter = 2
+position = Vector2(3200, 80)
+scale = Vector2(0.333333, 0.5733)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_30" type="Sprite2D" parent="瓦片层" unique_id=1644183239]
+modulate = Color(1, 0.98, 0.9, 1)
+texture_filter = 2
+position = Vector2(3400, 80)
+scale = Vector2(0.333333, 0.5733)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_31" type="Sprite2D" parent="瓦片层" unique_id=2127144511]
+modulate = Color(1, 0.98, 0.9, 1)
+texture_filter = 2
+position = Vector2(3600, 80)
+scale = Vector2(0.333333, 0.5733)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_32" type="Sprite2D" parent="瓦片层" unique_id=1214706844]
+modulate = Color(1, 0.98, 0.9, 1)
+texture_filter = 2
+position = Vector2(3800, 80)
+scale = Vector2(0.333333, 0.5733)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_33" type="Sprite2D" parent="瓦片层" unique_id=1568915764]
+modulate = Color(1, 0.98, 0.9, 1)
+texture_filter = 2
+position = Vector2(4000, 80)
+scale = Vector2(0.333333, 0.5733)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_34" type="Sprite2D" parent="瓦片层" unique_id=1909988772]
+modulate = Color(1, 0.98, 0.9, 1)
+texture_filter = 2
+position = Vector2(4200, 80)
+scale = Vector2(0.333333, 0.5733)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_35" type="Sprite2D" parent="瓦片层" unique_id=1545862697]
+modulate = Color(1, 0.98, 0.9, 1)
+texture_filter = 2
+position = Vector2(3200, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_36" type="Sprite2D" parent="瓦片层" unique_id=1342593928]
+modulate = Color(1, 0.98, 0.9, 1)
+texture_filter = 2
+position = Vector2(3400, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_37" type="Sprite2D" parent="瓦片层" unique_id=1660335412]
+modulate = Color(1, 0.98, 0.9, 1)
+texture_filter = 2
+position = Vector2(3600, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_38" type="Sprite2D" parent="瓦片层" unique_id=335157668]
+modulate = Color(1, 0.98, 0.9, 1)
+texture_filter = 2
+position = Vector2(3800, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_39" type="Sprite2D" parent="瓦片层" unique_id=1391274962]
+modulate = Color(1, 0.98, 0.9, 1)
+texture_filter = 2
+position = Vector2(4000, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_40" type="Sprite2D" parent="瓦片层" unique_id=163564513]
+modulate = Color(1, 0.98, 0.9, 1)
+texture_filter = 2
+position = Vector2(4200, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="踢脚_教室" type="Polygon2D" parent="瓦片层" unique_id=1021342095]
+color = Color(0.28, 0.26, 0.24, 1)
+polygon = PackedVector2Array(3200, 310, 4400, 310, 4400, 320, 3200, 320)
+
+[node name="顶_教室" type="Polygon2D" parent="瓦片层" unique_id=1526618742]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(3200, 80, 4400, 80, 4400, 90, 3200, 90)
+
+[node name="瓦片_41" type="Sprite2D" parent="瓦片层" unique_id=2108662971]
+modulate = Color(0.86, 0.88, 0.9, 1)
+texture_filter = 2
+position = Vector2(4400, 80)
+scale = Vector2(0.333333, 0.5733)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_42" type="Sprite2D" parent="瓦片层" unique_id=656936062]
+modulate = Color(0.86, 0.88, 0.9, 1)
+texture_filter = 2
+position = Vector2(4600, 80)
+scale = Vector2(0.333333, 0.5733)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_43" type="Sprite2D" parent="瓦片层" unique_id=307481066]
+modulate = Color(0.86, 0.88, 0.9, 1)
+texture_filter = 2
+position = Vector2(4800, 80)
+scale = Vector2(0.333333, 0.5733)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_44" type="Sprite2D" parent="瓦片层" unique_id=935736614]
+modulate = Color(0.86, 0.88, 0.9, 1)
+texture_filter = 2
+position = Vector2(4400, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_45" type="Sprite2D" parent="瓦片层" unique_id=178231840]
+modulate = Color(0.86, 0.88, 0.9, 1)
+texture_filter = 2
+position = Vector2(4600, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_46" type="Sprite2D" parent="瓦片层" unique_id=95827604]
+modulate = Color(0.86, 0.88, 0.9, 1)
+texture_filter = 2
+position = Vector2(4800, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="踢脚_楼梯间" type="Polygon2D" parent="瓦片层" unique_id=62473479]
+color = Color(0.28, 0.26, 0.24, 1)
+polygon = PackedVector2Array(4400, 310, 4900, 310, 4900, 320, 4400, 320)
+
+[node name="顶_楼梯间" type="Polygon2D" parent="瓦片层" unique_id=1956677359]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(4400, 80, 4900, 80, 4900, 90, 4400, 90)
+
+[node name="瓦片_47" type="Sprite2D" parent="瓦片层" unique_id=1032292549]
+modulate = Color(0.56, 0.52, 0.49, 1)
+texture_filter = 2
+position = Vector2(5000, 400)
+scale = Vector2(0.333333, 0.3067)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_48" type="Sprite2D" parent="瓦片层" unique_id=617067889]
+modulate = Color(0.56, 0.52, 0.49, 1)
+texture_filter = 2
+position = Vector2(5200, 400)
+scale = Vector2(0.333333, 0.3067)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_49" type="Sprite2D" parent="瓦片层" unique_id=1168362303]
+modulate = Color(0.56, 0.52, 0.49, 1)
+texture_filter = 2
+position = Vector2(5400, 400)
+scale = Vector2(0.333333, 0.3067)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_50" type="Sprite2D" parent="瓦片层" unique_id=1141176787]
+modulate = Color(0.56, 0.52, 0.49, 1)
+texture_filter = 2
+position = Vector2(5600, 400)
+scale = Vector2(0.333333, 0.3067)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_51" type="Sprite2D" parent="瓦片层" unique_id=1770604601]
+modulate = Color(0.56, 0.52, 0.49, 1)
+texture_filter = 2
+position = Vector2(5800, 400)
+scale = Vector2(0.333333, 0.3067)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_52" type="Sprite2D" parent="瓦片层" unique_id=714928421]
+modulate = Color(0.56, 0.52, 0.49, 1)
+texture_filter = 2
+position = Vector2(6000, 400)
+scale = Vector2(0.333333, 0.3067)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_53" type="Sprite2D" parent="瓦片层" unique_id=2104325123]
+modulate = Color(0.56, 0.52, 0.49, 1)
+texture_filter = 2
+position = Vector2(5000, 492)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_54" type="Sprite2D" parent="瓦片层" unique_id=1647942233]
+modulate = Color(0.56, 0.52, 0.49, 1)
+texture_filter = 2
+position = Vector2(5200, 492)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_55" type="Sprite2D" parent="瓦片层" unique_id=1982609642]
+modulate = Color(0.56, 0.52, 0.49, 1)
+texture_filter = 2
+position = Vector2(5400, 492)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_56" type="Sprite2D" parent="瓦片层" unique_id=2123290824]
+modulate = Color(0.56, 0.52, 0.49, 1)
+texture_filter = 2
+position = Vector2(5600, 492)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_57" type="Sprite2D" parent="瓦片层" unique_id=82349842]
+modulate = Color(0.56, 0.52, 0.49, 1)
+texture_filter = 2
+position = Vector2(5800, 492)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_58" type="Sprite2D" parent="瓦片层" unique_id=354270236]
+modulate = Color(0.56, 0.52, 0.49, 1)
+texture_filter = 2
+position = Vector2(6000, 492)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="踢脚_锅炉房" type="Polygon2D" parent="瓦片层" unique_id=140282101]
+color = Color(0.28, 0.26, 0.24, 1)
+polygon = PackedVector2Array(5000, 550, 6100, 550, 6100, 560, 5000, 560)
+
+[node name="顶_锅炉房" type="Polygon2D" parent="瓦片层" unique_id=1085664710]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(5000, 400, 6100, 400, 6100, 410, 5000, 410)
+
+[node name="瓦片_59" type="Sprite2D" parent="瓦片层" unique_id=1137150306]
+modulate = Color(0.8, 0.86, 0.9, 1)
+texture_filter = 2
+position = Vector2(6100, -8)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_60" type="Sprite2D" parent="瓦片层" unique_id=781079948]
+modulate = Color(0.8, 0.86, 0.9, 1)
+texture_filter = 2
+position = Vector2(6300, -8)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_61" type="Sprite2D" parent="瓦片层" unique_id=33094093]
+modulate = Color(0.8, 0.86, 0.9, 1)
+texture_filter = 2
+position = Vector2(6500, -8)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_62" type="Sprite2D" parent="瓦片层" unique_id=1136887852]
+modulate = Color(0.8, 0.86, 0.9, 1)
+texture_filter = 2
+position = Vector2(6700, -8)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_63" type="Sprite2D" parent="瓦片层" unique_id=2053346559]
+modulate = Color(0.8, 0.86, 0.9, 1)
+texture_filter = 2
+position = Vector2(6900, -8)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_64" type="Sprite2D" parent="瓦片层" unique_id=802058765]
+modulate = Color(0.8, 0.86, 0.9, 1)
+texture_filter = 2
+position = Vector2(7100, -8)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_65" type="Sprite2D" parent="瓦片层" unique_id=902942810]
+modulate = Color(0.8, 0.86, 0.9, 1)
+texture_filter = 2
+position = Vector2(6100, 92)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_66" type="Sprite2D" parent="瓦片层" unique_id=691703821]
+modulate = Color(0.8, 0.86, 0.9, 1)
+texture_filter = 2
+position = Vector2(6300, 92)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_67" type="Sprite2D" parent="瓦片层" unique_id=1265173640]
+modulate = Color(0.8, 0.86, 0.9, 1)
+texture_filter = 2
+position = Vector2(6500, 92)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_68" type="Sprite2D" parent="瓦片层" unique_id=18863690]
+modulate = Color(0.8, 0.86, 0.9, 1)
+texture_filter = 2
+position = Vector2(6700, 92)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_69" type="Sprite2D" parent="瓦片层" unique_id=232221416]
+modulate = Color(0.8, 0.86, 0.9, 1)
+texture_filter = 2
+position = Vector2(6900, 92)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_70" type="Sprite2D" parent="瓦片层" unique_id=26733972]
+modulate = Color(0.8, 0.86, 0.9, 1)
+texture_filter = 2
+position = Vector2(7100, 92)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="踢脚_连廊" type="Polygon2D" parent="瓦片层" unique_id=2139660786]
+color = Color(0.28, 0.26, 0.24, 1)
+polygon = PackedVector2Array(6100, 150, 7300, 150, 7300, 160, 6100, 160)
+
+[node name="顶_连廊" type="Polygon2D" parent="瓦片层" unique_id=182675771]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(6100, -8, 7300, -8, 7300, 2, 6100, 2)
+
+[node name="瓦片_71" type="Sprite2D" parent="瓦片层" unique_id=1449862326]
+modulate = Color(0.98, 0.9, 0.88, 1)
+texture_filter = 2
+position = Vector2(7300, -40)
+scale = Vector2(0.333333, 0.44)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_72" type="Sprite2D" parent="瓦片层" unique_id=642963548]
+modulate = Color(0.98, 0.9, 0.88, 1)
+texture_filter = 2
+position = Vector2(7500, -40)
+scale = Vector2(0.333333, 0.44)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_73" type="Sprite2D" parent="瓦片层" unique_id=1403681947]
+modulate = Color(0.98, 0.9, 0.88, 1)
+texture_filter = 2
+position = Vector2(7700, -40)
+scale = Vector2(0.333333, 0.44)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_74" type="Sprite2D" parent="瓦片层" unique_id=126986546]
+modulate = Color(0.98, 0.9, 0.88, 1)
+texture_filter = 2
+position = Vector2(7900, -40)
+scale = Vector2(0.333333, 0.44)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_75" type="Sprite2D" parent="瓦片层" unique_id=1004225255]
+modulate = Color(0.98, 0.9, 0.88, 1)
+texture_filter = 2
+position = Vector2(8100, -40)
+scale = Vector2(0.333333, 0.44)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_76" type="Sprite2D" parent="瓦片层" unique_id=199020978]
+modulate = Color(0.98, 0.9, 0.88, 1)
+texture_filter = 2
+position = Vector2(7300, 92)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_77" type="Sprite2D" parent="瓦片层" unique_id=273884485]
+modulate = Color(0.98, 0.9, 0.88, 1)
+texture_filter = 2
+position = Vector2(7500, 92)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_78" type="Sprite2D" parent="瓦片层" unique_id=749439417]
+modulate = Color(0.98, 0.9, 0.88, 1)
+texture_filter = 2
+position = Vector2(7700, 92)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_79" type="Sprite2D" parent="瓦片层" unique_id=1259676704]
+modulate = Color(0.98, 0.9, 0.88, 1)
+texture_filter = 2
+position = Vector2(7900, 92)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_80" type="Sprite2D" parent="瓦片层" unique_id=747773015]
+modulate = Color(0.98, 0.9, 0.88, 1)
+texture_filter = 2
+position = Vector2(8100, 92)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="踢脚_音乐教室" type="Polygon2D" parent="瓦片层" unique_id=137926040]
+color = Color(0.28, 0.26, 0.24, 1)
+polygon = PackedVector2Array(7300, 150, 8300, 150, 8300, 160, 7300, 160)
+
+[node name="顶_音乐教室" type="Polygon2D" parent="瓦片层" unique_id=89360316]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(7300, -40, 8300, -40, 8300, -30, 7300, -30)
+
+[node name="瓦片_81" type="Sprite2D" parent="瓦片层" unique_id=1447622419]
+modulate = Color(0.88, 0.9, 0.86, 1)
+texture_filter = 2
+position = Vector2(8300, -8)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_82" type="Sprite2D" parent="瓦片层" unique_id=998259939]
+modulate = Color(0.88, 0.9, 0.86, 1)
+texture_filter = 2
+position = Vector2(8500, -8)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_83" type="Sprite2D" parent="瓦片层" unique_id=362845890]
+modulate = Color(0.88, 0.9, 0.86, 1)
+texture_filter = 2
+position = Vector2(8700, -8)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_84" type="Sprite2D" parent="瓦片层" unique_id=350938300]
+modulate = Color(0.88, 0.9, 0.86, 1)
+texture_filter = 2
+position = Vector2(8300, 92)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_85" type="Sprite2D" parent="瓦片层" unique_id=362503559]
+modulate = Color(0.88, 0.9, 0.86, 1)
+texture_filter = 2
+position = Vector2(8500, 92)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_86" type="Sprite2D" parent="瓦片层" unique_id=893644329]
+modulate = Color(0.88, 0.9, 0.86, 1)
+texture_filter = 2
+position = Vector2(8700, 92)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="踢脚_总控" type="Polygon2D" parent="瓦片层" unique_id=232613543]
+color = Color(0.28, 0.26, 0.24, 1)
+polygon = PackedVector2Array(8300, 150, 8900, 150, 8900, 160, 8300, 160)
+
+[node name="顶_总控" type="Polygon2D" parent="瓦片层" unique_id=438923407]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(8300, -8, 8900, -8, 8900, 2, 8300, 2)
+
+[node name="瓦片_87" type="Sprite2D" parent="瓦片层" unique_id=976258221]
+modulate = Color(1, 0.96, 0.88, 1)
+texture_filter = 2
+position = Vector2(8990, 152)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_88" type="Sprite2D" parent="瓦片层" unique_id=1002426470]
+modulate = Color(1, 0.96, 0.88, 1)
+texture_filter = 2
+position = Vector2(9190, 152)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_89" type="Sprite2D" parent="瓦片层" unique_id=1806752641]
+modulate = Color(1, 0.96, 0.88, 1)
+texture_filter = 2
+position = Vector2(9390, 152)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_墙")
+centered = false
+
+[node name="瓦片_90" type="Sprite2D" parent="瓦片层" unique_id=77791903]
+modulate = Color(1, 0.96, 0.88, 1)
+texture_filter = 2
+position = Vector2(8990, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_91" type="Sprite2D" parent="瓦片层" unique_id=134202784]
+modulate = Color(1, 0.96, 0.88, 1)
+texture_filter = 2
+position = Vector2(9190, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="瓦片_92" type="Sprite2D" parent="瓦片层" unique_id=1741853233]
+modulate = Color(1, 0.96, 0.88, 1)
+texture_filter = 2
+position = Vector2(9390, 252)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_裙")
+centered = false
+
+[node name="踢脚_门厅" type="Polygon2D" parent="瓦片层" unique_id=1925481643]
+color = Color(0.28, 0.26, 0.24, 1)
+polygon = PackedVector2Array(8990, 310, 9550, 310, 9550, 320, 8990, 320)
+
+[node name="顶_门厅" type="Polygon2D" parent="瓦片层" unique_id=1756399181]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(8990, 152, 9550, 152, 9550, 162, 8990, 162)
+
+[node name="瓦片_93" type="Sprite2D" parent="瓦片层" unique_id=426804482]
+modulate = Color(1, 0.9, 0.74, 1)
+texture_filter = 2
+position = Vector2(-800, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_94" type="Sprite2D" parent="瓦片层" unique_id=1203649312]
+modulate = Color(1, 0.9, 0.74, 1)
+texture_filter = 2
+position = Vector2(-600, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_95" type="Sprite2D" parent="瓦片层" unique_id=771090820]
+modulate = Color(1, 0.9, 0.74, 1)
+texture_filter = 2
+position = Vector2(-400, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_96" type="Sprite2D" parent="瓦片层" unique_id=781560660]
+modulate = Color(1, 0.9, 0.74, 1)
+texture_filter = 2
+position = Vector2(-200, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_97" type="Sprite2D" parent="瓦片层" unique_id=1252273722]
+modulate = Color(0.74, 0.77, 0.8, 1)
+texture_filter = 2
+position = Vector2(-100, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_98" type="Sprite2D" parent="瓦片层" unique_id=1395317026]
+modulate = Color(0.74, 0.77, 0.8, 1)
+texture_filter = 2
+position = Vector2(100, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_99" type="Sprite2D" parent="瓦片层" unique_id=1936832626]
+modulate = Color(0.74, 0.77, 0.8, 1)
+texture_filter = 2
+position = Vector2(300, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_100" type="Sprite2D" parent="瓦片层" unique_id=960032687]
+modulate = Color(0.74, 0.77, 0.8, 1)
+texture_filter = 2
+position = Vector2(500, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_101" type="Sprite2D" parent="瓦片层" unique_id=2104214266]
+modulate = Color(0.88, 0.86, 0.82, 1)
+texture_filter = 2
+position = Vector2(640, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_102" type="Sprite2D" parent="瓦片层" unique_id=268566161]
+modulate = Color(0.88, 0.86, 0.82, 1)
+texture_filter = 2
+position = Vector2(840, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 180, 24)
+
+[node name="瓦片_103" type="Sprite2D" parent="瓦片层" unique_id=1929583461]
+modulate = Color(0.72, 0.75, 0.78, 1)
+texture_filter = 2
+position = Vector2(900, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_104" type="Sprite2D" parent="瓦片层" unique_id=162573849]
+modulate = Color(0.72, 0.75, 0.78, 1)
+texture_filter = 2
+position = Vector2(1100, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_105" type="Sprite2D" parent="瓦片层" unique_id=1614252990]
+modulate = Color(0.72, 0.75, 0.78, 1)
+texture_filter = 2
+position = Vector2(1300, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_106" type="Sprite2D" parent="瓦片层" unique_id=88627900]
+modulate = Color(0.72, 0.75, 0.78, 1)
+texture_filter = 2
+position = Vector2(1500, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_107" type="Sprite2D" parent="瓦片层" unique_id=1714194447]
+modulate = Color(0.82, 0.85, 0.9, 1)
+texture_filter = 2
+position = Vector2(1600, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_108" type="Sprite2D" parent="瓦片层" unique_id=790164402]
+modulate = Color(0.82, 0.85, 0.9, 1)
+texture_filter = 2
+position = Vector2(1800, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_109" type="Sprite2D" parent="瓦片层" unique_id=446666429]
+modulate = Color(0.82, 0.85, 0.9, 1)
+texture_filter = 2
+position = Vector2(2000, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_110" type="Sprite2D" parent="瓦片层" unique_id=1554860074]
+modulate = Color(0.82, 0.85, 0.9, 1)
+texture_filter = 2
+position = Vector2(2200, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_111" type="Sprite2D" parent="瓦片层" unique_id=175123568]
+modulate = Color(0.82, 0.85, 0.9, 1)
+texture_filter = 2
+position = Vector2(2400, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_112" type="Sprite2D" parent="瓦片层" unique_id=1300509523]
+modulate = Color(0.82, 0.85, 0.9, 1)
+texture_filter = 2
+position = Vector2(2600, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_113" type="Sprite2D" parent="瓦片层" unique_id=852718117]
+modulate = Color(0.82, 0.85, 0.9, 1)
+texture_filter = 2
+position = Vector2(2800, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_114" type="Sprite2D" parent="瓦片层" unique_id=2059372649]
+modulate = Color(0.82, 0.85, 0.9, 1)
+texture_filter = 2
+position = Vector2(3000, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_115" type="Sprite2D" parent="瓦片层" unique_id=589076368]
+modulate = Color(1, 0.88, 0.7, 1)
+texture_filter = 2
+position = Vector2(3200, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_116" type="Sprite2D" parent="瓦片层" unique_id=2130032595]
+modulate = Color(1, 0.88, 0.7, 1)
+texture_filter = 2
+position = Vector2(3400, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_117" type="Sprite2D" parent="瓦片层" unique_id=356835514]
+modulate = Color(1, 0.88, 0.7, 1)
+texture_filter = 2
+position = Vector2(3600, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_118" type="Sprite2D" parent="瓦片层" unique_id=919555364]
+modulate = Color(1, 0.88, 0.7, 1)
+texture_filter = 2
+position = Vector2(3800, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_119" type="Sprite2D" parent="瓦片层" unique_id=2130802464]
+modulate = Color(1, 0.88, 0.7, 1)
+texture_filter = 2
+position = Vector2(4000, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_120" type="Sprite2D" parent="瓦片层" unique_id=951444662]
+modulate = Color(1, 0.88, 0.7, 1)
+texture_filter = 2
+position = Vector2(4200, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_121" type="Sprite2D" parent="瓦片层" unique_id=2004432841]
+modulate = Color(0.8, 0.8, 0.82, 1)
+texture_filter = 2
+position = Vector2(4400, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_122" type="Sprite2D" parent="瓦片层" unique_id=1301289893]
+modulate = Color(0.8, 0.8, 0.82, 1)
+texture_filter = 2
+position = Vector2(4600, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_123" type="Sprite2D" parent="瓦片层" unique_id=75992574]
+modulate = Color(0.5, 0.47, 0.44, 1)
+texture_filter = 2
+position = Vector2(5000, 560)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_124" type="Sprite2D" parent="瓦片层" unique_id=1086694136]
+modulate = Color(0.5, 0.47, 0.44, 1)
+texture_filter = 2
+position = Vector2(5200, 560)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_125" type="Sprite2D" parent="瓦片层" unique_id=1483071112]
+modulate = Color(0.5, 0.47, 0.44, 1)
+texture_filter = 2
+position = Vector2(5400, 560)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_126" type="Sprite2D" parent="瓦片层" unique_id=161854148]
+modulate = Color(0.5, 0.47, 0.44, 1)
+texture_filter = 2
+position = Vector2(5600, 560)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_127" type="Sprite2D" parent="瓦片层" unique_id=1783735138]
+modulate = Color(0.5, 0.47, 0.44, 1)
+texture_filter = 2
+position = Vector2(5800, 560)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_128" type="Sprite2D" parent="瓦片层" unique_id=1632576631]
+modulate = Color(0.5, 0.47, 0.44, 1)
+texture_filter = 2
+position = Vector2(6000, 560)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_129" type="Sprite2D" parent="瓦片层" unique_id=948220724]
+modulate = Color(0.75, 0.8, 0.85, 1)
+texture_filter = 2
+position = Vector2(6100, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_130" type="Sprite2D" parent="瓦片层" unique_id=731755]
+modulate = Color(0.75, 0.8, 0.85, 1)
+texture_filter = 2
+position = Vector2(6300, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_131" type="Sprite2D" parent="瓦片层" unique_id=365544335]
+modulate = Color(0.75, 0.8, 0.85, 1)
+texture_filter = 2
+position = Vector2(6500, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_132" type="Sprite2D" parent="瓦片层" unique_id=1680156129]
+modulate = Color(0.75, 0.8, 0.85, 1)
+texture_filter = 2
+position = Vector2(6700, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_133" type="Sprite2D" parent="瓦片层" unique_id=1436902662]
+modulate = Color(0.75, 0.8, 0.85, 1)
+texture_filter = 2
+position = Vector2(6900, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_134" type="Sprite2D" parent="瓦片层" unique_id=1988862109]
+modulate = Color(0.75, 0.8, 0.85, 1)
+texture_filter = 2
+position = Vector2(7100, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_135" type="Sprite2D" parent="瓦片层" unique_id=168993701]
+modulate = Color(0.95, 0.82, 0.7, 1)
+texture_filter = 2
+position = Vector2(7300, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_136" type="Sprite2D" parent="瓦片层" unique_id=1366457311]
+modulate = Color(0.95, 0.82, 0.7, 1)
+texture_filter = 2
+position = Vector2(7500, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_137" type="Sprite2D" parent="瓦片层" unique_id=1717248283]
+modulate = Color(0.95, 0.82, 0.7, 1)
+texture_filter = 2
+position = Vector2(7700, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_138" type="Sprite2D" parent="瓦片层" unique_id=1213111990]
+modulate = Color(0.95, 0.82, 0.7, 1)
+texture_filter = 2
+position = Vector2(7900, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_139" type="Sprite2D" parent="瓦片层" unique_id=901587055]
+modulate = Color(0.95, 0.82, 0.7, 1)
+texture_filter = 2
+position = Vector2(8100, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_140" type="Sprite2D" parent="瓦片层" unique_id=765800021]
+modulate = Color(0.8, 0.82, 0.78, 1)
+texture_filter = 2
+position = Vector2(8300, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_141" type="Sprite2D" parent="瓦片层" unique_id=1872872819]
+modulate = Color(0.8, 0.82, 0.78, 1)
+texture_filter = 2
+position = Vector2(8500, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_142" type="Sprite2D" parent="瓦片层" unique_id=605662750]
+modulate = Color(0.8, 0.82, 0.78, 1)
+texture_filter = 2
+position = Vector2(8700, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_143" type="Sprite2D" parent="瓦片层" unique_id=2034554740]
+modulate = Color(0.95, 0.88, 0.76, 1)
+texture_filter = 2
+position = Vector2(8990, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_144" type="Sprite2D" parent="瓦片层" unique_id=1050031572]
+modulate = Color(0.95, 0.88, 0.76, 1)
+texture_filter = 2
+position = Vector2(9190, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_145" type="Sprite2D" parent="瓦片层" unique_id=948265577]
+modulate = Color(0.95, 0.88, 0.76, 1)
+texture_filter = 2
+position = Vector2(9390, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_146" type="Sprite2D" parent="瓦片层" unique_id=306087721]
+texture_filter = 2
+position = Vector2(9550, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_147" type="Sprite2D" parent="瓦片层" unique_id=387151872]
+texture_filter = 2
+position = Vector2(9750, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="瓦片_148" type="Sprite2D" parent="瓦片层" unique_id=983153423]
+modulate = Color(0.8, 0.8, 0.82, 1)
+texture_filter = 2
+position = Vector2(4820, 440)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 180, 24)
+
+[node name="地面灰_校外" type="Polygon2D" parent="瓦片层" unique_id=1854449942]
+color = Color(0.52, 0.55, 0.58, 0.55)
+polygon = PackedVector2Array(-100, 320, 640, 320, 640, 344, -100, 344)
+
+[node name="地面灰_前庭" type="Polygon2D" parent="瓦片层" unique_id=1179511988]
+color = Color(0.52, 0.55, 0.58, 0.55)
+polygon = PackedVector2Array(900, 320, 1600, 320, 1600, 344, 900, 344)
+
+[node name="瓦片_149" type="Sprite2D" parent="瓦片层" unique_id=256972203]
+modulate = Color(1, 0.9, 0.74, 1)
+texture_filter = 2
+position = Vector2(-832, 320)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 24)
+
+[node name="左端墙" type="Polygon2D" parent="瓦片层" unique_id=1219118526]
+color = Color(0.16, 0.16, 0.19, 1)
+polygon = PackedVector2Array(-832, 100, -800, 100, -800, 344, -832, 344)
+
+[node name="踏步_150" type="Sprite2D" parent="瓦片层" unique_id=1269573802]
+modulate = Color(0.8, 0.8, 0.82, 1)
+texture_filter = 2
+position = Vector2(4700, 360)
+scale = Vector2(0.2222, 0.333333)
+texture = ExtResource("T_楼梯")
+centered = false
+
+[node name="踏步_151" type="Sprite2D" parent="瓦片层" unique_id=769290338]
+modulate = Color(0.8, 0.8, 0.82, 1)
+texture_filter = 2
+position = Vector2(4740, 400)
+scale = Vector2(0.2222, 0.333333)
+texture = ExtResource("T_楼梯")
+centered = false
+
+[node name="踏步_152" type="Sprite2D" parent="瓦片层" unique_id=1759715958]
+modulate = Color(0.8, 0.8, 0.82, 1)
+texture_filter = 2
+position = Vector2(4780, 440)
+scale = Vector2(0.2222, 0.333333)
+texture = ExtResource("T_楼梯")
+centered = false
+
+[node name="踏步_153" type="Sprite2D" parent="瓦片层" unique_id=511168028]
+modulate = Color(0.8, 0.8, 0.82, 1)
+texture_filter = 2
+position = Vector2(4880, 480)
+scale = Vector2(0.2222, 0.333333)
+texture = ExtResource("T_楼梯")
+centered = false
+
+[node name="踏步_154" type="Sprite2D" parent="瓦片层" unique_id=1976793520]
+modulate = Color(0.8, 0.8, 0.82, 1)
+texture_filter = 2
+position = Vector2(4920, 520)
+scale = Vector2(0.2222, 0.333333)
+texture = ExtResource("T_楼梯")
+centered = false
+
+[node name="踏步_155" type="Sprite2D" parent="瓦片层" unique_id=746596022]
+modulate = Color(0.8, 0.8, 0.82, 1)
+texture_filter = 2
+position = Vector2(4960, 560)
+scale = Vector2(0.2222, 0.333333)
+texture = ExtResource("T_楼梯")
+centered = false
+
+[node name="踏步_156" type="Sprite2D" parent="瓦片层" unique_id=865896192]
+modulate = Color(0.8, 0.8, 0.82, 1)
+texture_filter = 2
+position = Vector2(8900, 200)
+scale = Vector2(0.1667, 0.333333)
+texture = ExtResource("T_楼梯")
+centered = false
+
+[node name="踏步_157" type="Sprite2D" parent="瓦片层" unique_id=321787809]
+modulate = Color(0.8, 0.8, 0.82, 1)
+texture_filter = 2
+position = Vector2(8930, 240)
+scale = Vector2(0.1667, 0.333333)
+texture = ExtResource("T_楼梯")
+centered = false
+
+[node name="踏步_158" type="Sprite2D" parent="瓦片层" unique_id=188429328]
+modulate = Color(0.8, 0.8, 0.82, 1)
+texture_filter = 2
+position = Vector2(8960, 280)
+scale = Vector2(0.1667, 0.333333)
+texture = ExtResource("T_楼梯")
+centered = false
+
+[node name="门洞_-100" type="Polygon2D" parent="瓦片层" unique_id=257265798]
+color = Color(0.16, 0.16, 0.19, 1)
+polygon = PackedVector2Array(-112, 120, -88, 120, -88, 240, -112, 240)
+
+[node name="门洞_640" type="Polygon2D" parent="瓦片层" unique_id=537593311]
+color = Color(0.16, 0.16, 0.19, 1)
+polygon = PackedVector2Array(628, 152, 652, 152, 652, 240, 628, 240)
+
+[node name="门洞_900" type="Polygon2D" parent="瓦片层" unique_id=1607598093]
+color = Color(0.16, 0.16, 0.19, 1)
+polygon = PackedVector2Array(888, 152, 912, 152, 912, 240, 888, 240)
+
+[node name="门洞_1600" type="Polygon2D" parent="瓦片层" unique_id=694137370]
+color = Color(0.16, 0.16, 0.19, 1)
+polygon = PackedVector2Array(1588, 152, 1612, 152, 1612, 240, 1588, 240)
+
+[node name="门洞_3200" type="Polygon2D" parent="瓦片层" unique_id=923435394]
+color = Color(0.16, 0.16, 0.19, 1)
+polygon = PackedVector2Array(3188, 80, 3212, 80, 3212, 240, 3188, 240)
+
+[node name="门洞_4400" type="Polygon2D" parent="瓦片层" unique_id=971986076]
+color = Color(0.16, 0.16, 0.19, 1)
+polygon = PackedVector2Array(4388, 80, 4412, 80, 4412, 240, 4388, 240)
+
+[node name="门洞_7300" type="Polygon2D" parent="瓦片层" unique_id=1847714417]
+color = Color(0.16, 0.16, 0.19, 1)
+polygon = PackedVector2Array(7288, -40, 7312, -40, 7312, 80, 7288, 80)
+
+[node name="门洞_8300" type="Polygon2D" parent="瓦片层" unique_id=1494342867]
+color = Color(0.16, 0.16, 0.19, 1)
+polygon = PackedVector2Array(8288, -8, 8312, -8, 8312, 80, 8288, 80)
+
+[node name="窗_159" type="Sprite2D" parent="瓦片层" unique_id=1719681662]
+modulate = Color(0.86, 0.9, 0.96, 1)
+texture_filter = 2
+position = Vector2(-642, 144)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_160" type="Sprite2D" parent="瓦片层" unique_id=685880621]
+modulate = Color(0.86, 0.9, 0.96, 1)
+texture_filter = 2
+position = Vector2(-372, 144)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_161" type="Sprite2D" parent="瓦片层" unique_id=1756654884]
+modulate = Color(0.82, 0.88, 0.96, 1)
+texture_filter = 2
+position = Vector2(1708, 144)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_162" type="Sprite2D" parent="瓦片层" unique_id=1629870183]
+modulate = Color(0.82, 0.88, 0.96, 1)
+texture_filter = 2
+position = Vector2(2208, 144)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_163" type="Sprite2D" parent="瓦片层" unique_id=395875304]
+modulate = Color(0.82, 0.88, 0.96, 1)
+texture_filter = 2
+position = Vector2(2858, 144)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_164" type="Sprite2D" parent="瓦片层" unique_id=2054894546]
+modulate = Color(0.82, 0.88, 0.96, 1)
+texture_filter = 2
+position = Vector2(3058, 144)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_165" type="Sprite2D" parent="瓦片层" unique_id=195666242]
+modulate = Color(0.92, 0.92, 0.86, 1)
+texture_filter = 2
+position = Vector2(3558, 144)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_166" type="Sprite2D" parent="瓦片层" unique_id=1033039150]
+modulate = Color(0.92, 0.92, 0.86, 1)
+texture_filter = 2
+position = Vector2(3958, 144)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_167" type="Sprite2D" parent="瓦片层" unique_id=253991307]
+modulate = Color(0.92, 0.92, 0.86, 1)
+texture_filter = 2
+position = Vector2(4158, 144)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_168" type="Sprite2D" parent="瓦片层" unique_id=1272606196]
+modulate = Color(0.82, 0.88, 0.96, 1)
+texture_filter = 2
+position = Vector2(4808, 144)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_169" type="Sprite2D" parent="瓦片层" unique_id=1862087715]
+modulate = Color(0.78, 0.86, 0.96, 1)
+texture_filter = 2
+position = Vector2(6258, -16)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_170" type="Sprite2D" parent="瓦片层" unique_id=1076528124]
+modulate = Color(0.78, 0.86, 0.96, 1)
+texture_filter = 2
+position = Vector2(7058, -16)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_171" type="Sprite2D" parent="瓦片层" unique_id=1629941884]
+modulate = Color(0.92, 0.86, 0.88, 1)
+texture_filter = 2
+position = Vector2(7508, -16)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_172" type="Sprite2D" parent="瓦片层" unique_id=754227434]
+modulate = Color(0.92, 0.86, 0.88, 1)
+texture_filter = 2
+position = Vector2(8008, -16)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_173" type="Sprite2D" parent="瓦片层" unique_id=1213262288]
+modulate = Color(0.92, 0.9, 0.84, 1)
+texture_filter = 2
+position = Vector2(9158, 144)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_174" type="Sprite2D" parent="瓦片层" unique_id=650926667]
+modulate = Color(0.92, 0.9, 0.84, 1)
+texture_filter = 2
+position = Vector2(9358, 144)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="窗_地下" type="Sprite2D" parent="瓦片层" unique_id=855849424]
+modulate = Color(0.72, 0.66, 0.5, 1)
+texture_filter = 2
+position = Vector2(5008, 400)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_窗")
+centered = false
+
+[node name="装饰" type="Node2D" parent="." unique_id=1870516345]
+z_index = -1
+
+[node name="摆件_175" type="Sprite2D" parent="装饰" unique_id=1240481724]
+texture_filter = 2
+position = Vector2(1200, 210)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_公告")
+
+[node name="摆件_176" type="Sprite2D" parent="装饰" unique_id=903034705]
+texture_filter = 2
+position = Vector2(2150, 205)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_公告")
+
+[node name="摆件_177" type="Sprite2D" parent="装饰" unique_id=1044967772]
+texture_filter = 2
+position = Vector2(1850, 200)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_钟")
+
+[node name="摆件_178" type="Sprite2D" parent="装饰" unique_id=361004792]
+texture_filter = 2
+position = Vector2(2600, 283)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_灭")
+
+[node name="摆件_179" type="Sprite2D" parent="装饰" unique_id=1522667112]
+texture_filter = 2
+position = Vector2(800, 283)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_灭")
+
+[node name="书架" type="Polygon2D" parent="装饰" unique_id=241760685]
+color = Color(0.26, 0.22, 0.18, 1)
+polygon = PackedVector2Array(-800, 150, -762, 150, -762, 320, -800, 320)
+
+[node name="书架板_200" type="Line2D" parent="装饰" unique_id=242988858]
+points = PackedVector2Array(-800, 200, -762, 200)
+width = 2.0
+default_color = Color(0.38, 0.31, 0.24, 1)
+
+[node name="书架板_240" type="Line2D" parent="装饰" unique_id=672398679]
+points = PackedVector2Array(-800, 240, -762, 240)
+width = 2.0
+default_color = Color(0.38, 0.31, 0.24, 1)
+
+[node name="书架板_280" type="Line2D" parent="装饰" unique_id=414062251]
+points = PackedVector2Array(-800, 280, -762, 280)
+width = 2.0
+default_color = Color(0.38, 0.31, 0.24, 1)
+
+[node name="书_-794" type="Polygon2D" parent="装饰" unique_id=1096791946]
+color = Color(0.55, 0.28, 0.24, 1)
+polygon = PackedVector2Array(-794, 256, -785, 256, -785, 278, -794, 278)
+
+[node name="书_-782" type="Polygon2D" parent="装饰" unique_id=1651319595]
+color = Color(0.3, 0.4, 0.5, 1)
+polygon = PackedVector2Array(-782, 256, -773, 256, -773, 278, -782, 278)
+
+[node name="书_-770" type="Polygon2D" parent="装饰" unique_id=1272651115]
+color = Color(0.52, 0.46, 0.28, 1)
+polygon = PackedVector2Array(-770, 256, -761, 256, -761, 278, -770, 278)
+
+[node name="摆件_180" type="Sprite2D" parent="装饰" unique_id=1010657256]
+modulate = Color(0.95, 0.84, 0.68, 1)
+texture_filter = 2
+position = Vector2(-650, 302)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_桌")
+
+[node name="摆件_181" type="Sprite2D" parent="装饰" unique_id=1794904181]
+modulate = Color(0.95, 0.84, 0.68, 1)
+texture_filter = 2
+position = Vector2(-575, 302)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_桌")
+
+[node name="摆件_182" type="Sprite2D" parent="装饰" unique_id=570100412]
+modulate = Color(0.85, 0.28, 0.24, 1)
+texture_filter = 2
+position = Vector2(2550, 283)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_灭")
+
+[node name="广播室牌底" type="Polygon2D" parent="装饰" unique_id=542839844]
+color = Color(0.24, 0.19, 0.15, 1)
+polygon = PackedVector2Array(2308, 192, 2392, 192, 2392, 226, 2308, 226)
+
+[node name="广播室牌" type="Label" parent="装饰" unique_id=2004973733]
+offset_left = 2310.0
+offset_top = 194.0
+offset_right = 2390.0
+offset_bottom = 224.0
+theme_override_colors/font_color = Color(0.96, 0.9, 0.78, 1)
+theme_override_font_sizes/font_size = 17
+text = "广播室"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="摆件_183" type="Sprite2D" parent="装饰" unique_id=757615491]
+modulate = Color(0.72, 0.58, 0.42, 1)
+texture_filter = 2
+position = Vector2(3330, 302)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_桌")
+
+[node name="摆件_184" type="Sprite2D" parent="装饰" unique_id=655171192]
+modulate = Color(0.72, 0.58, 0.42, 1)
+texture_filter = 2
+position = Vector2(3400, 302)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_桌")
+
+[node name="黑板" type="Polygon2D" parent="装饰" unique_id=1037006265]
+color = Color(0.1, 0.13, 0.12, 1)
+polygon = PackedVector2Array(3300, 178, 3520, 178, 3520, 268, 3300, 268)
+
+[node name="黑板框上" type="Line2D" parent="装饰" unique_id=1737738996]
+points = PackedVector2Array(3300, 178, 3520, 178)
+width = 3.0
+default_color = Color(0.42, 0.36, 0.28, 1)
+
+[node name="黑板框下" type="Line2D" parent="装饰" unique_id=367201986]
+points = PackedVector2Array(3300, 268, 3520, 268)
+width = 3.0
+default_color = Color(0.42, 0.36, 0.28, 1)
+
+[node name="黑板框左" type="Line2D" parent="装饰" unique_id=1851986833]
+points = PackedVector2Array(3300, 178, 3300, 268)
+width = 3.0
+default_color = Color(0.42, 0.36, 0.28, 1)
+
+[node name="黑板框右" type="Line2D" parent="装饰" unique_id=1361960505]
+points = PackedVector2Array(3520, 178, 3520, 268)
+width = 3.0
+default_color = Color(0.42, 0.36, 0.28, 1)
+
+[node name="黑板槽" type="Line2D" parent="装饰" unique_id=206435789]
+points = PackedVector2Array(3302, 272, 3518, 272)
+width = 4.0
+default_color = Color(0.34, 0.28, 0.22, 1)
+
+[node name="黑板字" type="Label" parent="装饰" unique_id=322387048]
+offset_left = 3312.0
+offset_top = 196.0
+offset_right = 3508.0
+offset_bottom = 250.0
+theme_override_colors/font_color = Color(0.66, 0.92, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "三班 · 靠窗第三排"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_显隐")
+only_in = "黑夜"
+mode = "fade"
+fade_time = 0.9
+
+[node name="桌_185" type="Sprite2D" parent="装饰" unique_id=462854728]
+texture_filter = 2
+position = Vector2(3560, 302)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_桌")
+
+[node name="桌_186" type="Sprite2D" parent="装饰" unique_id=1887585181]
+texture_filter = 2
+position = Vector2(3720, 302)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_桌")
+
+[node name="桌_187" type="Sprite2D" parent="装饰" unique_id=1912615051]
+texture_filter = 2
+position = Vector2(3800, 302)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_桌")
+
+[node name="桌_188" type="Sprite2D" parent="装饰" unique_id=475163070]
+texture_filter = 2
+position = Vector2(3960, 302)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_桌")
+
+[node name="桌_189" type="Sprite2D" parent="装饰" unique_id=388512576]
+texture_filter = 2
+position = Vector2(4120, 302)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_桌")
+
+[node name="扶手" type="Line2D" parent="装饰" unique_id=345946941]
+points = PackedVector2Array(4700, 330, 4740, 370, 4780, 410, 4820, 450, 4880, 450, 4920, 490, 4960, 530, 5000, 570)
+width = 3.0
+default_color = Color(0.62, 0.62, 0.66, 1)
+
+[node name="管道1" type="Line2D" parent="装饰" unique_id=1368926197]
+points = PackedVector2Array(5100, 440, 6000, 440)
+width = 8.0
+default_color = Color(0.22, 0.19, 0.17, 1)
+
+[node name="管道2" type="Line2D" parent="装饰" unique_id=1920766798]
+points = PackedVector2Array(5100, 470, 6000, 470)
+width = 6.0
+default_color = Color(0.22, 0.19, 0.17, 1)
+
+[node name="三号管" type="Polygon2D" parent="装饰" unique_id=1037403037]
+color = Color(0.34, 0.3, 0.26, 1)
+polygon = PackedVector2Array(5542, 420, 5558, 420, 5558, 560, 5542, 560)
+
+[node name="配电箱" type="Polygon2D" parent="装饰" unique_id=1282267521]
+color = Color(0.3, 0.32, 0.3, 1)
+polygon = PackedVector2Array(5720, 450, 5780, 450, 5780, 510, 5720, 510)
+
+[node name="配电箱门" type="Polygon2D" parent="装饰" unique_id=1702133190]
+color = Color(0.22, 0.24, 0.22, 1)
+polygon = PackedVector2Array(5726, 456, 5774, 456, 5774, 504, 5726, 504)
+
+[node name="箭头" type="Label" parent="装饰" unique_id=2125202919]
+offset_left = 5830.0
+offset_top = 410.0
+offset_right = 5920.0
+offset_bottom = 450.0
+theme_override_colors/font_color = Color(0.85, 0.85, 0.8, 0.55)
+theme_override_font_sizes/font_size = 26
+text = "→"
+
+[node name="梯左" type="Line2D" parent="装饰" unique_id=733112348]
+points = PackedVector2Array(6064, 160, 6064, 560)
+width = 4.0
+default_color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="梯右" type="Line2D" parent="装饰" unique_id=642532044]
+points = PackedVector2Array(6080, 160, 6080, 560)
+width = 4.0
+default_color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="梯横_180" type="Line2D" parent="装饰" unique_id=1673809992]
+points = PackedVector2Array(6064, 180, 6080, 180)
+width = 3.0
+default_color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="梯横_212" type="Line2D" parent="装饰" unique_id=1975651522]
+points = PackedVector2Array(6064, 212, 6080, 212)
+width = 3.0
+default_color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="梯横_244" type="Line2D" parent="装饰" unique_id=881067752]
+points = PackedVector2Array(6064, 244, 6080, 244)
+width = 3.0
+default_color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="梯横_276" type="Line2D" parent="装饰" unique_id=1822220959]
+points = PackedVector2Array(6064, 276, 6080, 276)
+width = 3.0
+default_color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="梯横_308" type="Line2D" parent="装饰" unique_id=676983259]
+points = PackedVector2Array(6064, 308, 6080, 308)
+width = 3.0
+default_color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="梯横_340" type="Line2D" parent="装饰" unique_id=1649514767]
+points = PackedVector2Array(6064, 340, 6080, 340)
+width = 3.0
+default_color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="梯横_372" type="Line2D" parent="装饰" unique_id=720373976]
+points = PackedVector2Array(6064, 372, 6080, 372)
+width = 3.0
+default_color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="梯横_404" type="Line2D" parent="装饰" unique_id=624956511]
+points = PackedVector2Array(6064, 404, 6080, 404)
+width = 3.0
+default_color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="梯横_436" type="Line2D" parent="装饰" unique_id=230940820]
+points = PackedVector2Array(6064, 436, 6080, 436)
+width = 3.0
+default_color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="梯横_468" type="Line2D" parent="装饰" unique_id=1921220493]
+points = PackedVector2Array(6064, 468, 6080, 468)
+width = 3.0
+default_color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="梯横_500" type="Line2D" parent="装饰" unique_id=30375248]
+points = PackedVector2Array(6064, 500, 6080, 500)
+width = 3.0
+default_color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="梯横_532" type="Line2D" parent="装饰" unique_id=744212244]
+points = PackedVector2Array(6064, 532, 6080, 532)
+width = 3.0
+default_color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="摆件_190" type="Sprite2D" parent="装饰" unique_id=606596774]
+modulate = Color(0.72, 0.24, 0.2, 1)
+texture_filter = 2
+position = Vector2(5150, 520)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_灭")
+
+[node name="摆件_191" type="Sprite2D" parent="装饰" unique_id=354674793]
+modulate = Color(0.72, 0.24, 0.2, 1)
+texture_filter = 2
+position = Vector2(5980, 520)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_灭")
+
+[node name="摆件_192" type="Sprite2D" parent="装饰" unique_id=1607166021]
+modulate = Color(0.85, 0.82, 0.7, 1)
+texture_filter = 2
+position = Vector2(5400, 470)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_公告")
+
+[node name="断口" type="Polygon2D" parent="装饰" unique_id=1399789378]
+color = Color(0.03, 0.03, 0.05, 1)
+polygon = PackedVector2Array(6600, 160, 6720, 160, 6720, 260, 6600, 260)
+
+[node name="瓦片_194" type="Sprite2D" parent="装饰" unique_id=1251519969]
+modulate = Color(0.46, 0.34, 0.22, 1)
+texture_filter = 2
+position = Vector2(6600, 160)
+scale = Vector2(0.333333, 0.3333)
+texture = ExtResource("T_地")
+centered = false
+
+[node name="钢琴身" type="Polygon2D" parent="装饰" unique_id=2091613158]
+color = Color(0.16, 0.14, 0.17, 1)
+polygon = PackedVector2Array(7638, 96, 7772, 96, 7772, 136, 7638, 136)
+
+[node name="摆件_195" type="Sprite2D" parent="装饰" unique_id=1962517954]
+modulate = Color(0.2, 0.18, 0.2, 1)
+texture_filter = 2
+position = Vector2(7670, 142)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_桌")
+
+[node name="摆件_196" type="Sprite2D" parent="装饰" unique_id=2145441211]
+modulate = Color(0.2, 0.18, 0.2, 1)
+texture_filter = 2
+position = Vector2(7740, 142)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_桌")
+
+[node name="琴键" type="Line2D" parent="装饰" unique_id=263348963]
+points = PackedVector2Array(7640, 134, 7770, 134)
+width = 4.0
+default_color = Color(0.9, 0.88, 0.8, 1)
+
+[node name="琴键格_7650" type="Line2D" parent="装饰" unique_id=337921529]
+points = PackedVector2Array(7650, 131, 7650, 137)
+width = 1.0
+default_color = Color(0.18, 0.16, 0.18, 1)
+
+[node name="琴键格_7662" type="Line2D" parent="装饰" unique_id=920679726]
+points = PackedVector2Array(7662, 131, 7662, 137)
+width = 1.0
+default_color = Color(0.18, 0.16, 0.18, 1)
+
+[node name="琴键格_7674" type="Line2D" parent="装饰" unique_id=2052771896]
+points = PackedVector2Array(7674, 131, 7674, 137)
+width = 1.0
+default_color = Color(0.18, 0.16, 0.18, 1)
+
+[node name="琴键格_7686" type="Line2D" parent="装饰" unique_id=1116404408]
+points = PackedVector2Array(7686, 131, 7686, 137)
+width = 1.0
+default_color = Color(0.18, 0.16, 0.18, 1)
+
+[node name="琴键格_7698" type="Line2D" parent="装饰" unique_id=969285631]
+points = PackedVector2Array(7698, 131, 7698, 137)
+width = 1.0
+default_color = Color(0.18, 0.16, 0.18, 1)
+
+[node name="琴键格_7710" type="Line2D" parent="装饰" unique_id=461088939]
+points = PackedVector2Array(7710, 131, 7710, 137)
+width = 1.0
+default_color = Color(0.18, 0.16, 0.18, 1)
+
+[node name="琴键格_7722" type="Line2D" parent="装饰" unique_id=1458515743]
+points = PackedVector2Array(7722, 131, 7722, 137)
+width = 1.0
+default_color = Color(0.18, 0.16, 0.18, 1)
+
+[node name="琴键格_7734" type="Line2D" parent="装饰" unique_id=1512463381]
+points = PackedVector2Array(7734, 131, 7734, 137)
+width = 1.0
+default_color = Color(0.18, 0.16, 0.18, 1)
+
+[node name="琴键格_7746" type="Line2D" parent="装饰" unique_id=1758795380]
+points = PackedVector2Array(7746, 131, 7746, 137)
+width = 1.0
+default_color = Color(0.18, 0.16, 0.18, 1)
+
+[node name="琴键格_7758" type="Line2D" parent="装饰" unique_id=50729455]
+points = PackedVector2Array(7758, 131, 7758, 137)
+width = 1.0
+default_color = Color(0.18, 0.16, 0.18, 1)
+
+[node name="摆件_197" type="Sprite2D" parent="装饰" unique_id=728721226]
+modulate = Color(1, 0.85, 0.45, 1)
+texture_filter = 2
+position = Vector2(7810, 112)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_钟")
+
+[node name="铃片牌" type="Label" parent="装饰" unique_id=549544865]
+offset_left = 7784.0
+offset_top = 124.0
+offset_right = 7838.0
+offset_bottom = 148.0
+theme_override_colors/font_color = Color(0.28, 0.22, 0.16, 1)
+theme_override_font_sizes/font_size = 14
+text = "铃片"
+horizontal_alignment = 1
+
+[node name="摆件_198" type="Sprite2D" parent="装饰" unique_id=33509299]
+modulate = Color(0.78, 0.26, 0.22, 1)
+texture_filter = 2
+position = Vector2(8500, 151)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_灭")
+
+[node name="摆件_199" type="Sprite2D" parent="装饰" unique_id=318963803]
+modulate = Color(0.78, 0.26, 0.22, 1)
+texture_filter = 2
+position = Vector2(8600, 151)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_灭")
+
+[node name="摆件_200" type="Sprite2D" parent="装饰" unique_id=60526237]
+modulate = Color(0.78, 0.26, 0.22, 1)
+texture_filter = 2
+position = Vector2(8700, 151)
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("T_灭")
+
+[node name="红毯" type="Polygon2D" parent="装饰" unique_id=1817861115]
+color = Color(0.4, 0.16, 0.16, 1)
+polygon = PackedVector2Array(9030, 312, 9480, 312, 9480, 320, 9030, 320)
+
+[node name="灯组" type="Node2D" parent="." unique_id=1361641156]
+z_index = -8
+script = ExtResource("2_灯组")
+
+[node name="灯1" type="Node2D" parent="灯组" unique_id=716130341]
+position = Vector2(-600, 132)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯1" unique_id=1224826156]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯1" unique_id=461919260]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯1" unique_id=1524240599]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 180, 90, 180, 60, 212, -60, 212)
+
+[node name="灯2" type="Node2D" parent="灯组" unique_id=498024493]
+position = Vector2(-330, 132)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯2" unique_id=1031479872]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯2" unique_id=101249620]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯2" unique_id=2109051675]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 180, 90, 180, 60, 212, -60, 212)
+
+[node name="灯3" type="Node2D" parent="灯组" unique_id=338809147]
+position = Vector2(780, 164)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯3" unique_id=1559020702]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯3" unique_id=139864437]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯3" unique_id=1256681227]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 148, 90, 148, 60, 180, -60, 180)
+
+[node name="灯4" type="Node2D" parent="灯组" unique_id=165161325]
+position = Vector2(1750, 164)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯4" unique_id=400590179]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯4" unique_id=932848381]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯4" unique_id=2099877101]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 148, 90, 148, 60, 180, -60, 180)
+
+[node name="灯5" type="Node2D" parent="灯组" unique_id=450663117]
+position = Vector2(2000, 164)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯5" unique_id=477033008]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯5" unique_id=893459864]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯5" unique_id=611652723]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 148, 90, 148, 60, 180, -60, 180)
+
+[node name="灯6" type="Node2D" parent="灯组" unique_id=1325322910]
+position = Vector2(2400, 164)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯6" unique_id=1535742903]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯6" unique_id=961636704]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯6" unique_id=1135047449]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 148, 90, 148, 60, 180, -60, 180)
+
+[node name="灯7" type="Node2D" parent="灯组" unique_id=1587471056]
+position = Vector2(2800, 164)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯7" unique_id=1697603861]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯7" unique_id=1917123451]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯7" unique_id=838590951]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 148, 90, 148, 60, 180, -60, 180)
+
+[node name="灯8" type="Node2D" parent="灯组" unique_id=1889422869]
+position = Vector2(3050, 164)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯8" unique_id=1487153132]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯8" unique_id=296692998]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯8" unique_id=1567680925]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 148, 90, 148, 60, 180, -60, 180)
+
+[node name="灯9" type="Node2D" parent="灯组" unique_id=1086055025]
+position = Vector2(3500, 92)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯9" unique_id=913564973]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯9" unique_id=2039061228]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯9" unique_id=1896997338]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 220, 90, 220, 60, 252, -60, 252)
+
+[node name="灯10" type="Node2D" parent="灯组" unique_id=975823080]
+position = Vector2(4000, 92)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯10" unique_id=2113050109]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯10" unique_id=1292707622]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯10" unique_id=507455649]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 220, 90, 220, 60, 252, -60, 252)
+
+[node name="灯11" type="Node2D" parent="灯组" unique_id=435110042]
+position = Vector2(4550, 92)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯11" unique_id=1137934512]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯11" unique_id=876888868]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯11" unique_id=207569769]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 220, 90, 220, 60, 252, -60, 252)
+
+[node name="灯12" type="Node2D" parent="灯组" unique_id=1688140445]
+position = Vector2(5200, 412)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯12" unique_id=1676914025]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯12" unique_id=1153237131]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯12" unique_id=1988812648]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 140, 90, 140, 60, 172, -60, 172)
+
+[node name="灯13" type="Node2D" parent="灯组" unique_id=1088283335]
+position = Vector2(5900, 412)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯13" unique_id=1425739283]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯13" unique_id=395643096]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯13" unique_id=629077718]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 140, 90, 140, 60, 172, -60, 172)
+
+[node name="灯14" type="Node2D" parent="灯组" unique_id=1568898857]
+position = Vector2(6300, 4)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯14" unique_id=508477121]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯14" unique_id=1544833400]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯14" unique_id=327992946]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 148, 90, 148, 60, 180, -60, 180)
+
+[node name="灯15" type="Node2D" parent="灯组" unique_id=1053030816]
+position = Vector2(7100, 4)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯15" unique_id=989859796]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯15" unique_id=560631441]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯15" unique_id=1398585317]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 148, 90, 148, 60, 180, -60, 180)
+
+[node name="灯16" type="Node2D" parent="灯组" unique_id=762717166]
+position = Vector2(7600, -28)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯16" unique_id=995437247]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯16" unique_id=1802879438]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯16" unique_id=1240642968]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 180, 90, 180, 60, 212, -60, 212)
+
+[node name="灯17" type="Node2D" parent="灯组" unique_id=718505833]
+position = Vector2(8000, -28)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯17" unique_id=151538466]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯17" unique_id=2047223302]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯17" unique_id=808598791]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 180, 90, 180, 60, 212, -60, 212)
+
+[node name="灯18" type="Node2D" parent="灯组" unique_id=378625196]
+position = Vector2(8500, 4)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯18" unique_id=2063911911]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯18" unique_id=749343717]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯18" unique_id=1452867596]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 148, 90, 148, 60, 180, -60, 180)
+
+[node name="灯19" type="Node2D" parent="灯组" unique_id=2104014805]
+position = Vector2(8750, 4)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯19" unique_id=1777978526]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯19" unique_id=309942863]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯19" unique_id=574447835]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 148, 90, 148, 60, 180, -60, 180)
+
+[node name="灯20" type="Node2D" parent="灯组" unique_id=1727029409]
+position = Vector2(9100, 164)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯20" unique_id=457611141]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯20" unique_id=505041515]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯20" unique_id=1201870671]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 148, 90, 148, 60, 180, -60, 180)
+
+[node name="灯21" type="Node2D" parent="灯组" unique_id=780622048]
+position = Vector2(9400, 164)
+
+[node name="晕" type="Polygon2D" parent="灯组/灯21" unique_id=154765603]
+color = Color(1, 0.9, 0.7, 0.18)
+polygon = PackedVector2Array(-70, -6, -30, -30, 30, -30, 70, -6, 44, 34, -44, 34)
+
+[node name="芯" type="Polygon2D" parent="灯组/灯21" unique_id=232906063]
+color = Color(1, 0.96, 0.82, 0.85)
+polygon = PackedVector2Array(-26, -3, 26, -3, 26, 3, -26, 3)
+
+[node name="光池" type="Polygon2D" parent="灯组/灯21" unique_id=1189401404]
+color = Color(1, 0.88, 0.62, 0.1)
+polygon = PackedVector2Array(-90, 148, 90, 148, 60, 180, -60, 180)
+
+[node name="白光层" type="Node2D" parent="." unique_id=145231815]
+z_index = 30
+
+[node name="白幕" type="Polygon2D" parent="白光层" unique_id=193058963]
+color = Color(1, 1, 1, 0.72)
+polygon = PackedVector2Array(9570, 140, 9900, 140, 9900, 420, 9570, 420)
+
+[node name="氛围层" type="CanvasLayer" parent="." unique_id=2033305010]
+
+[node name="暗角" type="TextureRect" parent="氛围层" unique_id=1314878867]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("33_暗角")
+expand_mode = 1
+
+[node name="提示层" type="CanvasLayer" parent="." unique_id=978938709]
+layer = 5
+
+[node name="战斗提示" type="Label" parent="提示层" unique_id=831051504]
+offset_left = 40.0
+offset_top = 32.0
+offset_right = 1000.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.88, 0.66, 0.58, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/font_size = 24
+text = "X 束缚：贴身 90 像素内定住她 2 秒（冷却 8 秒）"
+script = ExtResource("3_显隐")
+only_in = "黑夜战争"
+mode = "transparent"
+fade_time = 0.8
+
+[node name="剪影" parent="." unique_id=515719953 instance=ExtResource("6_剪影")]
+position = Vector2(2400, 320)
+start_offset = 340.0
+end_offset = -540.0
+walk_time = 3.6
+
+[node name="student" parent="." unique_id=439510971 instance=ExtResource("5_学生")]
+position = Vector2(-730, 320)
+
+[node name="物件代理" type="Node2D" parent="." unique_id=1903657554]
+script = ExtResource("4_代理")
+list_path = "res://数据/正式/物件清单_完整关卡_瓦片.gd"
+
+[node name="声纹" parent="." unique_id=830626349 instance=ExtResource("7_声纹")]
+
+[node name="日记字幕" parent="." unique_id=762307047 instance=ExtResource("8_字幕")]
+
+[node name="结算" parent="." unique_id=147531528 instance=ExtResource("9_结算")]
+
+[node name="暂停" parent="." unique_id=1368842265 instance=ExtResource("11_暂停")]

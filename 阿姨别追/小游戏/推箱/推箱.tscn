@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://小游戏/推箱/推箱.gd" id="1_push"]
+[ext_resource type="Texture2D" path="res://素材/小游戏/箱_推.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="Rect_body"]
+size = Vector2(30, 30)
+
+[node name="推箱" type="StaticBody2D"]
+z_index = -2
+collision_layer = 17
+collision_mask = 0
+script = ExtResource("1_push")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Rect_body")

@@ -2,7 +2,7 @@ extends Node
 ## 诊断：无头下从宿管朝学生直打一条射线，看到底撞到什么
 
 func _ready() -> void:
-	var packed: PackedScene = load("res://场景/主场景.tscn")
+	var packed: PackedScene = load("res://场景/测试/主场景.tscn")
 	var scene := packed.instantiate()
 	get_parent().add_child.call_deferred(scene)
 	await get_tree().process_frame

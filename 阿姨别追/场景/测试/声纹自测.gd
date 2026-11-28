@@ -15,7 +15,7 @@ var 面: Control
 
 
 func _ready() -> void:
-	var packed: PackedScene = load("res://场景/主场景.tscn")
+	var packed: PackedScene = load("res://场景/测试/主场景.tscn")
 	var scene := packed.instantiate()
 	get_parent().add_child.call_deferred(scene)
 	await get_tree().process_frame
@@ -41,8 +41,8 @@ func _ready() -> void:
 	# ── 1. 基线钉在视口正中偏下，不随镜头 ──
 	var 底: Vector2 = 面.基线()
 	断言("1 基线在视口正中偏下",
-		底 == Vector2(320.0, 326.0),
-		"基线 (%.0f, %.0f)（应 320,326 = 640×360 正中、离底 34）" % [底.x, 底.y])
+		底 == Vector2(640.0, 652.0),
+		"基线 (%.0f, %.0f)（应 640,652 = 1280×720 正中、离底 68）" % [底.x, 底.y])
 
 	# ── 2. 没人出声时只是一条静线（呼吸不超过 2px）──
 	var 静: Dictionary = 面.峰值()

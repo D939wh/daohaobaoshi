@@ -41,14 +41,14 @@ const 声音表 := preload("res://数据/声音表.gd")
 # —— 摆放（编辑器里直接调，不用改代码）——
 @export_group("摆放")
 ## 线有多长（像素）。填 0 = 跟视口一样宽。
-@export var line_length: float = 360.0
+@export var line_length: float = 720.0
 ## 基线离屏幕底边多少像素。
-@export var bottom_margin: float = 34.0
+@export var bottom_margin: float = 68.0
 
 # —— 观感 ——
 @export_group("观感")
 ## 最响的一声能顶多高（像素）。整条线的纵向预算就是它。
-@export var max_amplitude: float = 26.0
+@export var max_amplitude: float = 52.0
 ## 向下画多少（1 = 完全对称）。线在屏幕底部，向下容易出屏，默认压扁一点。
 @export var down_ratio: float = 0.38
 ## 线的左右两端代表「离听者多远的水平距离」。默认 = 最响那档的传播半径。

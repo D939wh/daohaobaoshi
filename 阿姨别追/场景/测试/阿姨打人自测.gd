@@ -11,7 +11,7 @@ var k: CharacterBody2D
 func _ready() -> void:
 	# 把主场景整个实例化进来（学生宿管地图门全都在，autoload 也照常跑）
 	# call_deferred：_ready 里父节点还在搭，直接 add_child 会被拒绝
-	var packed: PackedScene = load("res://场景/主场景.tscn")
+	var packed: PackedScene = load("res://场景/测试/主场景.tscn")
 	var scene := packed.instantiate()
 	get_parent().add_child.call_deferred(scene)
 	await get_tree().process_frame

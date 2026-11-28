@@ -13,7 +13,7 @@ var k: CharacterBody2D
 
 
 func _ready() -> void:
-	var packed: PackedScene = load("res://场景/主场景.tscn")
+	var packed: PackedScene = load("res://场景/测试/主场景.tscn")
 	var scene := packed.instantiate()
 	get_parent().add_child.call_deferred(scene)
 	await get_tree().process_frame
@@ -35,8 +35,8 @@ func _ready() -> void:
 	# ── 1. 底环钉死视口正中，不随镜头 ──
 	var 中心: Vector2 = 画面.环中心()
 	断言("1 底环在视口正中",
-		中心 == Vector2(320.0, 180.0),
-		"底环中心 (%.0f, %.0f)（应 320,180，视口正中）" % [中心.x, 中心.y])
+		中心 == Vector2(640.0, 360.0),
+		"底环中心 (%.0f, %.0f)（应 640,360，视口正中）" % [中心.x, 中心.y])
 
 	# ── 2. 够响的声 → 生成一道朝声源方向的波 ──
 	s.global_position = Vector2(1000, 208)

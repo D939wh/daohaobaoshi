@@ -1,0 +1,101 @@
+extends Node2D
+## 主角骨架驱动（RimWorld 式分层摆动）
+## 层级：显示 → 骨架 → 骨盆(Bone2D) → [身体, 领角, 脖子(Bone2D) → 头]
+## 头在身体下层，领角补在身体缺口里 —— 所以头无论怎么转，脖子都被挡住。
+## 三张图都是 3 倍世界尺寸（角色总高 132px = 世界 44 的 3 倍），所以本节点 scale = 1/3。
+## 原图朝左。
+
+@export_group("跑动")
+@export var 身体起伏: float = 1.1      ## 上下起伏（世界像素）
+@export var 身体倾角: float = 2.6      ## 左右微倾（度）
+@export var 前倾基准: float = 4.0      ## 整体前倾（度）
+@export var 头部转角: float = 3.8      ## 头部额外转动（度）；超过 4.5 下巴会钻进领口
+@export var 头部起伏: float = 0.4
+@export var 头部滞后: float = 1.1      ## 头部相位滞后
+@export var 参考速度: float = 200.0    ## 达到它算“全速跑”
+
+@export_group("待机")
+@export var 呼吸幅度: float = 0.018    ## 竖直缩放 ±
+@export var 呼吸频率: float = 0.28     ## 每秒呼吸次数
+
+@export_group("朝向")
+@export var 默认朝右: bool = true      ## 开局面朝哪边
+
+@export_group("调试")
+## >0 时直接按这个比例播放跑动，不看实际速度。调参时把它拉到 1 就能在编辑器里预览
+@export_range(0.0, 1.0, 0.01) var 调试力度: float = 0.0
+
+const 三倍 := 3.0                      ## 骨架活在 3 倍像素空间
+
+var _t := 0.0
+var _呼吸 := 0.0
+var _朝向 := 1                         ## +1 = 面朝右（图要翻）, -1 = 面朝左（原图）
+var _基准 := {}
+var _上次位置 := Vector2.ZERO
+var _已有上次 := false
+
+@onready var _骨盆: Bone2D = $骨架/骨盆
+@onready var _脖子: Bone2D = $骨架/骨盆/脖子
+@onready var _身体: Sprite2D = $骨架/骨盆/身体
+@onready var _领角: Sprite2D = $骨架/骨盆/领角
+@onready var _头: Sprite2D = $骨架/骨盆/脖子/头
+
+
+func _ready() -> void:
+	_朝向 = 1 if 默认朝右 else -1
+	for n in [_身体, _领角, _头]:
+		_基准[n] = n.position
+	_基准[_脖子] = _脖子.position
+
+
+func _process(delta: float) -> void:
+	var 父 := get_parent() as Node2D
+	# 速度用位置差算：不依赖角色是用 velocity 还是直接改 position 移动的
+	var 位速 := Vector2.ZERO
+	if 父:
+		if _已有上次 and delta > 0.0001:
+			位速 = (父.global_position - _上次位置) / delta
+		_上次位置 = 父.global_position
+		_已有上次 = true
+	var 横 := 位速.x
+	if absf(横) > 6.0:
+		_朝向 = 1 if 横 > 0.0 else -1
+	var 比 := clampf(位速.length() / 参考速度, 0.0, 1.0)
+	if 调试力度 > 0.0:
+		比 = 调试力度
+
+	# 跑：一个周期颠两下；待机：慢呼吸，动起来就淡下去
+	_t += delta * TAU * lerpf(1.1, 2.6, 比)
+	_呼吸 += delta * TAU * 呼吸频率
+	var 呼 := sin(_呼吸) * 呼吸幅度 * (1.0 - 比 * 0.7)
+
+	var a := _t
+	var 起伏 := -身体起伏 * sin(2.0 * a) * 比
+	var 倾 := (前倾基准 + 身体倾角 * sin(a + 0.4)) * 比
+
+	_骨盆.position.y = 起伏 * 三倍
+	_骨盆.rotation = deg_to_rad(倾)
+	_骨盆.scale = Vector2(1.0 / (1.0 + 呼), 1.0 + 呼)
+
+	var 头起伏 := -头部起伏 * sin(2.0 * a - 头部滞后) * 比
+	var 头转 := 头部转角 * sin(a - 头部滞后) * 比 + 倾 * 0.4
+	_脖子.position.y = (_基准[_脖子] as Vector2).y + 头起伏 * 三倍
+	_脖子.rotation = deg_to_rad(头转)
+
+	_摆(_身体)
+	_摆(_领角)
+	_摆(_头)
+
+	# 跟父节点上的 AnimatedSprite2D 一起变色（瘫痪/受伤变色都靠它）
+	if 父:
+		var 源 := 父.get_node_or_null("AnimatedSprite2D")
+		if 源:
+			modulate = (源 as CanvasItem).modulate
+
+
+## 原图朝左：面朝右时要翻图，同时把所有部件的位置镜像
+func _摆(n: Sprite2D) -> void:
+	var b: Vector2 = _基准[n]
+	var 翻 := _朝向 > 0
+	n.flip_h = 翻
+	n.position.x = -b.x if 翻 else b.x
