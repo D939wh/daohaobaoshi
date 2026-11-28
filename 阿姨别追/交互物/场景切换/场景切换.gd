@@ -13,6 +13,13 @@ extends Area2D
 ## 要求键】非空时，`Story` 里没有这一笔就不切。防止玩家乱跑跳关。
 ## 发放键】非空时，真正切走的那一刻记一笔进度（小游戏通关就靠它开门）。
 ##         放在「切走前」记，而不是进图就记 —— 免得还没通关就把关跳了。
+##
+## 【2026-11-28 加：按 F 才进】小游戏入口不能再「碰到就传送」，
+##   否则玩家沿主线往右走会被自动吸进与剧情无关的小游戏。
+##   开关 `need_press` 默认 false —— 主线的出口、小游戏内部的接力一律保持原样，
+##   只有明确打开它的入口（A2/A3/A4 的谜题入口）才改成「站在光圈里按 F」。
+##   打开后还会在入口处生成立柱光标记：不按 F 也能看出这里是个可交互物，
+##   键没拿到时按 F 会红闪一下并给出提示，而不是毫无反馈。
 
 const 规则 := preload("res://数据/通用规则.gd")
 
@@ -24,8 +31,15 @@ const 规则 := preload("res://数据/通用规则.gd")
 @export var grant_key: String = ""
 ## 淡出用时（秒）。
 @export var fade_time: float = 0.35
+## 是否必须站在里面按 F 才进（小游戏入口用）。false = 旧的「碰到就切」。
+@export var need_press: bool = false
+## 是否在入口处生成立柱光标记，把「这里能进」画出来。只在 `need_press` 时生效。
+@export var show_marker: bool = true
 
 var _已切: bool = false
+## 此刻站在判定区里的学生（按 F 时取最近的那个）
+var _身在其中: Array = []
+var _标记: Node2D = null
 
 
 func _ready() -> void:
@@ -33,6 +47,10 @@ func _ready() -> void:
 	collision_mask = 规则.场上有个人
 	monitorable = false
 	body_entered.connect(_有人进来)
+	if need_press:
+		body_exited.connect(_有人出去)
+	if show_marker:
+		_做标记()
 
 
 func _有人进来(body: Node) -> void:
@@ -40,12 +58,93 @@ func _有人进来(body: Node) -> void:
 		return
 	if not body.is_in_group("student"):
 		return
+	if need_press:
+		if not _身在其中.has(body):
+			_身在其中.append(body)
+		return          # 按 F 才进，见 _physics_process
+	_尝试切(body)
+
+
+func _有人出去(body: Node) -> void:
+	_身在其中.erase(body)
+
+
+func _physics_process(_delta: float) -> void:
+	if not need_press or _已切 or _身在其中.is_empty():
+		return
+	if not Input.is_action_just_pressed("interaction"):
+		return
+	var 谁: Node = null
+	var 最近 := INF
+	for n in _身在其中:
+		if n == null or not is_instance_valid(n):
+			continue
+		var d: float = global_position.distance_to((n as Node2D).global_position)
+		if d < 最近:
+			最近 = d
+			谁 = n
+	if 谁 != null:
+		_尝试切(谁)
+
+
+func _尝试切(body: Node) -> void:
+	if _已切:
+		return
+	if not body.is_in_group("student"):
+		return
 	if required_key != "" and not Story.有进度(required_key):
+		_锁住了()
 		return
 	_已切 = true
 	if grant_key != "":
 		Story.记进度(grant_key)
 	_切()
+
+
+## 键没拿到：红闪一下 + 打印一行，让玩家知道「这里能进，但还差东西」。
+func _锁住了() -> void:
+	print("[场景切换] %s 还差钥匙（%s），先别进" % [name, required_key])
+	if _标记 == null:
+		return
+	var tw := create_tween()
+	tw.tween_property(_标记, "modulate", Color(1.6, 0.55, 0.55, 1), 0.12)
+	tw.tween_property(_标记, "modulate", Color(1, 1, 1, 1), 0.28)
+
+
+## 立柱光：一个宽一点的冷光柱 + 一根更亮的内芯，缓慢呼吸。
+## 纯代码生成，不占美术资源，也不改场景文件。
+func _做标记() -> void:
+	var 根 := Node2D.new()
+	根.name = "入口光柱"
+	根.z_index = 5
+	add_child(根)
+
+	var 外 := Polygon2D.new()
+	外.color = Color(0.45, 0.85, 1.0, 0.10)
+	外.polygon = PackedVector2Array([
+		Vector2(-15, 0), Vector2(15, 0), Vector2(10, -112), Vector2(-10, -112)])
+	根.add_child(外)
+
+	var 内 := Polygon2D.new()
+	内.color = Color(0.72, 0.94, 1.0, 0.34)
+	内.polygon = PackedVector2Array([
+		Vector2(-5, 0), Vector2(5, 0), Vector2(3, -104), Vector2(-3, -104)])
+	根.add_child(内)
+
+	# 底座光池：让「脚踩进来」这件事在地面上先看出来
+	var 池 := Polygon2D.new()
+	池.color = Color(0.55, 0.88, 1.0, 0.30)
+	var pts := PackedVector2Array()
+	for i in range(24):
+		var a := TAU * float(i) / 24.0
+		pts.append(Vector2(cos(a) * 26.0, sin(a) * 7.0))
+	池.polygon = pts
+	根.add_child(池)
+
+	var tw := create_tween().set_loops()
+	tw.tween_property(根, "modulate:a", 0.55, 1.2).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(根, "modulate:a", 1.0, 1.2).set_trans(Tween.TRANS_SINE)
+	_标记 = 根
 
 
 func _切() -> void:

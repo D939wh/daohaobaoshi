@@ -200,12 +200,13 @@ position = Vector2(600, 152)
 target_scene = "res://场景/流程/A4_门厅.tscn"
 required_key = "搬东西通关"
 fade_time = 0.5
-
+show_marker = true
 [node name="谜题入口" parent="." instance=ExtResource("s4")]
 position = Vector2(512, 152)
 target_scene = "res://场景/测试/小游戏/搬东西/地图1.tscn"
 fade_time = 0.5
-
+need_press = true
+show_marker = true
 [node name="氛围层" type="CanvasLayer" parent="."]
 
 [node name="暗角" type="TextureRect" parent="氛围层"]
