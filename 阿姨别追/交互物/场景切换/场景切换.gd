@@ -33,8 +33,10 @@ const 规则 := preload("res://数据/通用规则.gd")
 @export var fade_time: float = 0.35
 ## 是否必须站在里面按 F 才进（小游戏入口用）。false = 旧的「碰到就切」。
 @export var need_press: bool = false
-## 是否在入口处生成立柱光标记，把「这里能进」画出来。只在 `need_press` 时生效。
-@export var show_marker: bool = true
+## 是否在入口处生成立柱光标记，把「这里能进」画出来。
+## 默认 false —— 校门、门厅这类本来就一眼能认的出口不需要光柱；
+## 只有「玩家可能看不出能交互」的小游戏入口才显式打开。
+@export var show_marker: bool = false
 
 var _已切: bool = false
 ## 此刻站在判定区里的学生（按 F 时取最近的那个）
