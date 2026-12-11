@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3 uid="uid://b7dkntyscnrui"]
 
-[ext_resource type="Script" path="res://场景/真的：关卡/第一关.gd" id="1_level"]
+[ext_resource type="Script" uid="uid://br7g53f7fg3dw" path="res://场景/真的：关卡/第一关.gd" id="1_level"]
 [ext_resource type="PackedScene" path="res://角色/学生/主角外观.tscn" id="2_look"]
-[ext_resource type="Texture2D" path="res://场景/正式关卡/DI.png" id="3_di"]
-[ext_resource type="Texture2D" path="res://素材/场景/美术/暗角.png" id="4_vig"]
+[ext_resource type="Texture2D" uid="uid://bry0o6076xuxn" path="res://场景/正式关卡/DI.png" id="3_di"]
+[ext_resource type="Texture2D" uid="uid://c7wybmflibl8b" path="res://素材/场景/美术/暗角.png" id="4_vig"]
+[ext_resource type="Script" uid="uid://d0bow5a38a55t" path="res://角色/学生/剑.gd" id="5_sword"]
 
 [sub_resource type="Gradient" id="Gradient_bg"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -14,6 +15,9 @@ gradient = SubResource("Gradient_bg")
 width = 1280
 height = 720
 fill_to = Vector2(0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(7800, 140)
 
 [sub_resource type="Gradient" id="Gradient_shadow"]
 offsets = PackedFloat32Array(0, 0.6, 1)
@@ -27,25 +31,22 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
-size = Vector2(7800, 140)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(20, 44)
 
-[node name="第一关" type="Node2D"]
+[node name="第一关" type="Node2D" unique_id=1203137965]
 script = ExtResource("1_level")
 
-[node name="背景层" type="CanvasLayer" parent="."]
+[node name="背景层" type="CanvasLayer" parent="." unique_id=1844179604]
 layer = -100
 
-[node name="灰底" type="TextureRect" parent="背景层"]
+[node name="灰底" type="TextureRect" parent="背景层" unique_id=1437467801]
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
 texture = SubResource("GradientTexture2D_bg")
 
-[node name="地砖1" type="Sprite2D" parent="."]
+[node name="地砖1" type="Sprite2D" parent="." unique_id=501297897]
 z_index = -1
 texture_repeat = 2
 position = Vector2(640, 700)
@@ -53,7 +54,7 @@ texture = ExtResource("3_di")
 region_enabled = true
 region_rect = Rect2(0, 0, 1280, 240)
 
-[node name="地砖2" type="Sprite2D" parent="."]
+[node name="地砖2" type="Sprite2D" parent="." unique_id=346102041]
 z_index = -1
 texture_repeat = 2
 position = Vector2(1920, 700)
@@ -61,52 +62,44 @@ texture = ExtResource("3_di")
 region_enabled = true
 region_rect = Rect2(0, 0, 1280, 240)
 
-[node name="地面" type="StaticBody2D" parent="."]
-collision_layer = 1
+[node name="地面" type="StaticBody2D" parent="." unique_id=1279602030]
 collision_mask = 0
 
-[node name="形状" type="CollisionShape2D" parent="地面"]
+[node name="形状" type="CollisionShape2D" parent="地面" unique_id=272841041]
 position = Vector2(3380, 650)
 shape = SubResource("RectangleShape2D_ground")
 
-[node name="落地影" type="Sprite2D" parent="."]
+[node name="落地影" type="Sprite2D" parent="." unique_id=628250310]
 position = Vector2(980, 584)
 scale = Vector2(0.62, 0.13)
 texture = SubResource("GradientTexture2D_shadow")
 
-[node name="学生" type="CharacterBody2D" parent="."]
+[node name="学生" type="CharacterBody2D" parent="." unique_id=1992224542]
 position = Vector2(980, 580)
 scale = Vector2(4, 4)
 collision_layer = 32
 collision_mask = 3
 
-[node name="形状" type="CollisionShape2D" parent="学生"]
+[node name="形状" type="CollisionShape2D" parent="学生" unique_id=261316828]
 position = Vector2(0, -22)
 shape = SubResource("RectangleShape2D_body")
 
-[node name="主角外观" parent="学生" instance=ExtResource("2_look")]
+[node name="主角外观" parent="学生" unique_id=1264982395 instance=ExtResource("2_look")]
 
-[node name="镜头" type="Camera2D" parent="."]
+[node name="剑" type="Node2D" parent="学生" unique_id=1352625174]
+z_index = 3
+position = Vector2(7, -26)
+script = ExtResource("5_sword")
+
+[node name="镜头" type="Camera2D" parent="." unique_id=29596892]
 position = Vector2(640, 360)
 
-[node name="氛围层" type="CanvasLayer" parent="."]
+[node name="氛围层" type="CanvasLayer" parent="." unique_id=1641652863]
 layer = 5
 
-[node name="暗角" type="TextureRect" parent="氛围层"]
+[node name="暗角" type="TextureRect" parent="氛围层" unique_id=1177965166]
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
 texture = ExtResource("4_vig")
 expand_mode = 1
-
-[node name="教程层" type="CanvasLayer" parent="."]
-layer = 10
-
-[node name="教程组" type="Control" parent="教程层"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2

@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>怪物组谱面编辑器 · 阿姨别追了</title>
+<style>
+  :root{
+    --bg:#0e1014; --panel:#161a21; --panel2:#1c212a; --line:#2a3140;
+    --txt:#e6eaf2; --dim:#8b95a7; --ground:#ff8a3c; --air:#4ec3f7;
+    --accent:#ffd34d; --danger:#ff5f56;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    background:var(--bg); color:var(--txt); overflow:hidden;
+    font:13px/1.5 "Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  #app{height:100%;display:grid;grid-template-rows:52px 1fr;}
+
+  /* ── 顶栏 ── */
+  header{
+    display:flex;align-items:center;gap:18px;padding:0 16px;
+    background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto;
+  }
+  .brand{font-size:15px;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+  .brand .sub{font-size:11px;font-weight:400;color:var(--dim);margin-left:8px;letter-spacing:0}
+  .tools{display:flex;align-items:center;gap:14px;margin-left:auto;flex-wrap:nowrap}
+  .tools label{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:12px;white-space:nowrap}
+  input[type=number],input[type=text],select{
+    background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+    border-radius:6px;padding:4px 7px;font:12px/1.4 inherit;outline:none;
+  }
+  input[type=number]{width:64px}
+  input[type=text]{width:100%}
+  input:focus,select:focus{border-color:#4a5a75}
+  input[type=range]{width:92px;accent-color:var(--accent)}
+  button{
+    background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+    border-radius:7px;padding:6px 12px;font:12px/1.4 inherit;cursor:pointer;white-space:nowrap;
+  }
+  button:hover{border-color:#4a5a75;background:#232a35}
+  button.primary{background:#2b3a2b;border-color:#3f5a3f;color:#c9f0b8}
+  button.primary:hover{background:#334833}
+  button.ghost{background:transparent}
+  button.danger:hover{border-color:var(--danger);color:#ffb4ae}
+  button:disabled{opacity:.4;cursor:default}
+
+  /* ── 主区 ── */
+  main{display:grid;grid-template-columns:236px 1fr 268px;min-height:0}
+  aside{background:var(--panel);overflow-y:auto;min-height:0}
+  #groups{border-right:1px solid var(--line);display:flex;flex-direction:column}
+  #props{border-left:1px solid var(--line);padding:14px}
+  .asideHead{
+    padding:10px 12px 8px;font-size:11px;color:var(--dim);letter-spacing:1px;
+    border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:2;
+  }
+  #list{flex:1;overflow-y:auto;padding:6px}
+  .gitem{
+    display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;
+    cursor:pointer;border:1px solid transparent;margin-bottom:2px;
+  }
+  .gitem:hover{background:var(--panel2)}
+  .gitem.on{background:#22303f;border-color:#3c5470}
+  .gitem .idx{
+    width:20px;height:20px;flex:0 0 20px;border-radius:5px;background:#2a3140;
+    color:var(--dim);font-size:11px;display:grid;place-items:center;
+  }
+  .gitem.on .idx{background:#3c5470;color:#dff0ff}
+  .gitem .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gitem .meta{font-size:10px;color:var(--dim);flex:0 0 auto}
+  .gitem .arrows{display:none;gap:2px}
+  .gitem:hover .arrows{display:flex}
+  .gitem .arrows button{padding:0 4px;font-size:10px;border-radius:4px;background:transparent;border-color:transparent;color:var(--dim)}
+  .gitem .arrows button:hover{color:var(--txt);border-color:var(--line)}
+  #listFoot{padding:8px;border-top:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+  #listFoot button{flex:1;padding:5px 6px}
+
+  #board{display:flex;flex-direction:column;min-width:0;min-height:0;background:#0b0d11}
+  #scroll{flex:1;overflow:auto;padding:14px 14px 8px}
+  canvas{display:block;cursor:crosshair}
+  #hint{
+    padding:6px 14px 10px;font-size:11.5px;color:var(--dim);
+    display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid #1a1f28;
+  }
+  #hint b{color:#c8d2e2;font-weight:600}
+  .k{display:inline-block;padding:0 4px;border:1px solid var(--line);border-radius:4px;background:var(--panel2);font-size:10.5px}
+
+  /* ── 右栏 ── */
+  .sec{margin-bottom:16px}
+  .sec h3{
+    margin:0 0 8px;font-size:11px;color:var(--dim);letter-spacing:1px;font-weight:600;
+    display:flex;align-items:center;gap:6px;
+  }
+  .sec h3::after{content:"";flex:1;height:1px;background:var(--line)}
+  .field{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .field label{width:52px;flex:0 0 52px;color:var(--dim);font-size:12px}
+  .field .grow{flex:1;min-width:0}
+  .row2{display:flex;gap:7px}
+  .row2 > *{flex:1;min-width:0}
+  .stat{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;color:var(--dim)}
+  .stat b{color:var(--txt);font-weight:600}
+  .warn{color:#ffb46b}
+  .bad{color:#ff7a72}
+  .btns{display:flex;gap:6px;flex-wrap:wrap}
+  .btns button{flex:1}
+
+  /* ── 提示 ── */
+  #toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);
+    background:#233042;border:1px solid #3c5470;color:#dff0ff;
+    padding:9px 18px;border-radius:9px;font-size:12.5px;opacity:0;pointer-events:none;
+    transition:.22s;box-shadow:0 8px 26px rgba(0,0,0,.5);z-index:99;
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  #toast.err{background:#3a1f1f;border-color:#7a3333;color:#ffc9c4}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">怪物组谱面编辑器<span class="sub">第一关 · Ctrl+S 导出 .gd</span></div>
+    <div class="tools">
+      <label>BPM <input id="bpm" type="number" min="40" max="260" step="1" value="110"></label>
+      <label>网格
+        <select id="grid">
+          <option value="4">1/4 · 每拍 1 格</option>
+          <option value="8" selected>1/8 · 每拍 2 格</option>
+          <option value="16">1/16 · 每拍 4 格</option>
+          <option value="32">1/32 · 每拍 8 格</option>
+        </select>
+      </label>
+      <label>缩放 <input id="zoom" type="range" min="60" max="220" value="100"></label>
+      <button id="playBtn">▶ 播放</button>
+      <label><input type="checkbox" id="metro"> 节拍器</label>
+      <button id="importBtn" class="ghost">导入…</button>
+      <button id="saveBtn" class="primary">保存（Ctrl+S）</button>
+      <input id="fileInput" type="file" accept=".gd,.txt,.json" class="sr">
+    </div>
+  </header>
+
+  <main>
+    <aside id="groups">
+      <div class="asideHead">怪物组 · 这里每一段都会进随机池</div>
+      <div id="list"></div>
+      <div id="listFoot">
+        <button id="addBtn">＋ 新建</button>
+        <button id="dupBtn">复制</button>
+        <button id="delBtn" class="danger">删除</button>
+      </div>
+    </aside>
+
+    <section id="board">
+      <div id="scroll"><canvas id="cv"></canvas></div>
+      <div id="hint">
+        <span><b>左键点格子</b> 放一只怪，再点一次删掉；按住拖动可以连着涂。</span>
+        <span><b>上排 = 空中</b>（<span class="k">K</span>）　<b>下排 = 地面</b>（<span class="k">J</span>）</span>
+        <span><b>空格</b> 播放/暂停　<b>Ctrl+Z</b> 撤销</span>
+        <span style="margin-left:auto;display:flex;gap:6px">
+          <button id="growBtn" class="ghost">＋4 拍</button>
+          <button id="shrinkBtn" class="ghost">−4 拍</button>
+        </span>
+      </div>
+    </section>
+
+    <aside id="props">
+      <div class="sec">
+        <h3>这一组</h3>
+        <div class="field"><label>名字</label><input id="pName" type="text" class="grow"></div>
+        <div class="field"><label>皮</label><input id="pSkin" type="text" class="grow" list="skinList">
+          <datalist id="skinList"><option value="橙块"></option></datalist>
+        </div>
+        <div class="field"><label>组后歇</label><input id="pRest" type="number" step="0.1" min="0" class="grow"><span style="color:var(--dim);font-size:11px">秒</span></div>
+      </div>
+
+      <div class="sec">
+        <h3>快速铺（按拍）</h3>
+        <div class="field"><label>起始拍</label><input id="fStart" type="number" step="0.5" min="0" value="0" class="grow"></div>
+        <div class="field"><label>只数</label><input id="fCount" type="number" step="1" min="1" value="8" class="grow"></div>
+        <div class="field"><label>间隔</label><input id="fGap" type="number" step="0.5" min="0.125" value="0.5" class="grow"><span style="color:var(--dim);font-size:11px">拍</span></div>
+        <div class="field"><label>轨道</label><select id="fRow" class="grow">
+          <option value="0">地面</option><option value="1">空中</option>
+        </select></div>
+        <div class="btns">
+          <button id="fillAdd">追加</button>
+          <button id="fillSet">覆盖本组</button>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3>本组数据</h3>
+        <div class="stat"><span>只数</span><b id="sCount">0</b></div>
+        <div class="stat"><span>谱面长度</span><b id="sDur">0 秒</b></div>
+        <div class="stat"><span>最密间隔</span><b id="sGap">—</b></div>
+        <div class="stat"><span>最密间距</span><b id="sPx">—</b></div>
+        <div class="stat"><span>上下同拍</span><b id="sBoth">0 处</b></div>
+      </div>
+
+      <div class="sec">
+        <h3>整关</h3>
+        <div class="stat"><span>组数</span><b id="sGroups">0</b></div>
+        <div class="stat"><span>循环一圈</span><b id="sLoop">0 秒</b></div>
+        <div class="btns" style="margin-top:8px">
+          <button id="clearBtn" class="danger">清空本组</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+
+// ══════════════════════════════════════════════════════════════
+//  常量与状态
+// ══════════════════════════════════════════════════════════════
+const WALK_SPEED = 800;      // 世界像素 / 秒（游戏里走速 200 × 尺度 4），用来折算怪与怪的间距
+const ROW_AIR = 1;           // 数据里的「行」：1 = 空中（上轨）
+const ROW_GND = 0;           // 0 = 地面（下轨）
+const MIN_BEATS = 8;         // 每组最少 8 拍
+const PAD_LEFT = 66;         // 左边轨道名占的宽
+const PAD_TOP = 26;          // 顶上刻度的厚
+const PAD_RIGHT = 90;
+const ROW_H = 78;
+const ROW_GAP = 12;
+const PAD_BOTTOM = 16;
+
+const state = {
+  bpm: 110,
+  grid: 8,                   // 每拍几格（1/8 = 2 格）
+  zoom: 1,
+  groups: [],
+  sel: 0,
+  playing: false,
+  playBeat: 0,
+  metro: false,
+};
+
+let undoStack = [];
+let cv, ctx;
+let hover = null;            // { beat, row }
+
+// ══════════════════════════════════════════════════════════════
+//  工具
+// ══════════════════════════════════════════════════════════════
+const $ = (id) => document.getElementById(id);
+const secPerBeat = () => 60 / state.bpm;
+const beatToSec = (b) => b * secPerBeat();
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const round3 = (v) => Math.round(v * 1000) / 1000;
+
+function fmtSec(v){
+  if (v >= 10) return v.toFixed(1) + " 秒";
+  return v.toFixed(2) + " 秒";
+}
+
+function toast(msg, isErr){
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = "on" + (isErr ? " err" : "");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { t.className = isErr ? "err" : ""; }, 2200);
+}
+
+function group(){
+  return state.groups[state.sel] || null;
+}
+
+function sortNotes(g){
+  return g.notes.slice().sort((a, b) => a.b - b.b || a.row - b.row);
+}
+
+function groupEndBeat(g){
+  let m = 0;
+  for (const n of g.notes) m = Math.max(m, n.b);
+  return m;
+}
+
+// 本组需要的拍长：至少 MIN_BEATS，按 4 拍（一小节）对齐
+function needBeats(g){
+  const end = groupEndBeat(g);
+  const need = Math.max(MIN_BEATS, Math.ceil((end + 0.25) / 4) * 4);
+  return need;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  默认内容（就是工程里现在那份怪物组，导进来即可改）
+// ══════════════════════════════════════════════════════════════
+function defaultGroups(){
+  const B = (s) => s / (60 / 110);   // 秒 → 拍（110 BPM）
+  const mk = (name, rest, list) => ({
+    name, skin: "橙块", rest,
+    notes: list.map(([s, r]) => ({ b: B(s), row: r })),
+    beatLen: 8,
+  });
+  return [
+    mk("起手", 0.9, [[0,0],[0.273,0],[0.545,0],[0.818,0],[1.091,0],[1.364,0],[1.636,0],[1.909,0]]),
+    mk("夹心", 0.9, [[0,0],[0.545,1],[1.091,0],[1.636,1],[2.182,0],[2.727,1],[3.273,0],[3.818,1]]),
+    mk("地面冲刺", 1.0, [[0,0],[0.273,0],[0.545,0],[0.818,0],[1.091,0],[1.364,0],[2.0,1],[2.273,1]]),
+    mk("空中三连", 1.2, [[0,1],[0.273,1],[0.545,1],[1.2,0],[1.473,0],[1.745,0]]),
+  ];
+}
+
+// ══════════════════════════════════════════════════════════════
+//  画布
+// ══════════════════════════════════════════════════════════════
+const pxPerBeat = () => 40 * state.zoom;
+
+function rowRect(row){
+  // row=1 上（空中），row=0 下（地面）
+  const y = row === ROW_AIR ? PAD_TOP : PAD_TOP + ROW_H + ROW_GAP;
+  return { y, h: ROW_H };
+}
+
+function layout(){
+  const g = group();
+  const beats = g ? g.beatLen : MIN_BEATS;
+  const w = PAD_LEFT + beats * pxPerBeat() + PAD_RIGHT;
+  const h = PAD_TOP + ROW_H * 2 + ROW_GAP + PAD_BOTTOM;
+  return { w, h, beats };
+}
+
+function resizeCanvas(){
+  const { w, h } = layout();
+  const dpr = window.devicePixelRatio || 1;
+  cv.style.width = w + "px";
+  cv.style.height = h + "px";
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function draw(){
+  const g = group();
+  const { w, h, beats } = layout();
+  const pb = pxPerBeat();
+  const step = 1 / state.grid;            // 一格多少拍
+
+  // 底
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#0b0d11";
+  ctx.fillRect(0, 0, w, h);
+
+  // 两条轨道
+  for (const row of [ROW_AIR, ROW_GND]){
+    const r = rowRect(row);
+    const grd = ctx.createLinearGradient(0, r.y, 0, r.y + r.h);
+    if (row === ROW_AIR){
+      grd.addColorStop(0, "#12202b"); grd.addColorStop(1, "#0e1822");
+    } else {
+      grd.addColorStop(0, "#2a1c12"); grd.addColorStop(1, "#1d140d");
+    }
+    ctx.fillStyle = grd;
+    ctx.fillRect(PAD_LEFT, r.y, beats * pb, r.h);
+    // 上下边线
+    ctx.strokeStyle = row === ROW_AIR ? "#1f3a4d" : "#4a2c18";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(PAD_LEFT + 0.5, r.y + 0.5, beats * pb - 1, r.h - 1);
+  }
+
+  // 竖向网格
+  const total = Math.round(beats / step);
+  for (let i = 0; i <= total; i++){
+    const b = i * step;
+    const x = Math.round(PAD_LEFT + b * pb) + 0.5;
+    const isBar = Math.abs(b % 4) < 1e-6;
+    const isBeat = Math.abs(b - Math.round(b)) < 1e-6;
+    ctx.beginPath();
+    ctx.strokeStyle = isBar ? "#3a4a60" : isBeat ? "#26303c" : "#1b222b";
+    ctx.lineWidth = isBar ? 1.4 : 1;
+    ctx.moveTo(x, PAD_TOP);
+    ctx.lineTo(x, h - PAD_BOTTOM);
+    ctx.stroke();
+  }
+
+  // 顶上刻度
+  ctx.font = "11px ui-monospace,Consolas,monospace";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "bottom";
+  const beatEvery = pb < 26 ? 2 : 1;
+  for (let b = 0; b <= beats; b++){
+    if (b % beatEvery !== 0) continue;
+    const x = PAD_LEFT + b * pb;
+    const isBar = b % 4 === 0;
+    ctx.fillStyle = isBar ? "#9fb0c8" : "#5d6a7d";
+    ctx.fillText(String(b + 1), x, PAD_TOP - 6);
+    if (isBar && b > 0){
+      ctx.fillStyle = "#43505f";
+      ctx.font = "9.5px ui-monospace,Consolas,monospace";
+      ctx.fillText(beatToSec(b).toFixed(2) + "s", x, PAD_TOP - 18);
+      ctx.font = "11px ui-monospace,Consolas,monospace";
+    }
+  }
+
+  // 左标签
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  const lab = [
+    { row: ROW_AIR, txt: "空中", key: "K", col: "#4ec3f7" },
+    { row: ROW_GND, txt: "地面", key: "J", col: "#ff8a3c" },
+  ];
+  for (const L of lab){
+    const r = rowRect(L.row);
+    ctx.fillStyle = L.col;
+    ctx.fillRect(14, r.y + r.h / 2 - 15, 3, 30);
+    ctx.font = "600 12px 'Microsoft YaHei',sans-serif";
+    ctx.fillText(L.txt, 22, r.y + r.h / 2 - 7);
+    ctx.font = "10px ui-monospace,monospace";
+    ctx.fillStyle = "#7b8798";
+    ctx.fillText("[" + L.key + "]", 22, r.y + r.h / 2 + 9);
+  }
+
+  // hover
+  if (hover && g){
+    const r = rowRect(hover.row);
+    const x = PAD_LEFT + hover.beat * pb;
+    ctx.fillStyle = "rgba(255,211,77,.10)";
+    ctx.fillRect(x, r.y, pb * step, r.h);
+    ctx.strokeStyle = "rgba(255,211,77,.35)";
+    ctx.strokeRect(x + 0.5, r.y + 0.5, pb * step - 1, r.h - 1);
+  }
+
+  // 音符
+  if (g){
+    const nw = Math.max(6, Math.min(pb * step * 0.72, 24));
+    const nh = 38;
+    const both = new Set();
+    const key = (n) => n.b.toFixed(4);
+    const byBeat = {};
+    for (const n of g.notes){
+      (byBeat[key(n)] = byBeat[key(n)] || new Set()).add(n.row);
+    }
+    for (const k in byBeat) if (byBeat[k].size === 2) both.add(k);
+
+    for (const n of sortNotes(g)){
+      const r = rowRect(n.row);
+      const cx = PAD_LEFT + n.b * pb;
+      const cy = r.y + r.h / 2;
+      const main = n.row === ROW_AIR ? "#4ec3f7" : "#ff8a3c";
+      const dark = n.row === ROW_AIR ? "#1c6c8e" : "#8f4715";
+      // 描边底
+      ctx.fillStyle = "#0a0c10";
+      ctx.fillRect(cx - nw / 2 - 2, cy - nh / 2 - 2, nw + 4, nh + 4);
+      // 本体
+      ctx.fillStyle = main;
+      ctx.fillRect(cx - nw / 2, cy - nh / 2, nw, nh);
+      // 下半厚
+      ctx.fillStyle = dark;
+      ctx.fillRect(cx - nw / 2, cy + nh / 2 - 8, nw, 8);
+      // 高光
+      ctx.fillStyle = "rgba(255,255,255,.30)";
+      ctx.fillRect(cx - nw / 2 + 2, cy - nh / 2 + 3, Math.max(2, nw * 0.22), nh - 12);
+      // 双押标记
+      if (both.has(n.b.toFixed(4))){
+        ctx.strokeStyle = "rgba(255,211,77,.55)";
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(cx, rowRect(ROW_AIR).y + ROW_H);
+        ctx.lineTo(cx, rowRect(ROW_GND).y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+  }
+
+  // 播放头
+  if (state.playing || state.playBeat > 0.001){
+    const x = Math.round(PAD_LEFT + state.playBeat * pb) + 0.5;
+    ctx.strokeStyle = "#ffd34d";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(x, PAD_TOP - 2);
+    ctx.lineTo(x, h - PAD_BOTTOM);
+    ctx.stroke();
+    ctx.fillStyle = "#ffd34d";
+    ctx.beginPath();
+    ctx.moveTo(x - 5, PAD_TOP - 8);
+    ctx.lineTo(x + 5, PAD_TOP - 8);
+    ctx.lineTo(x, PAD_TOP - 1);
+    ctx.closePath();
+    ctx.fill();
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+//  组列表
+// ══════════════════════════════════════════════════════════════
+function renderList(){
+  const box = $("list");
+  box.innerHTML = "";
+  state.groups.forEach((g, i) => {
+    const dur = beatToSec(groupEndBeat(g)) + g.rest;
+    const d = document.createElement("div");
+    d.className = "gitem" + (i === state.sel ? " on" : "");
+    d.innerHTML = `
+      <span class="idx">${i + 1}</span>
+      <span class="nm">${escapeHtml(g.name || "未命名")}</span>
+      <span class="meta">${g.notes.length} 只</span>
+      <span class="arrows">
+        <button data-up="${i}" title="上移">↑</button>
+        <button data-dn="${i}" title="下移">↓</button>
+      </span>`;
+    d.addEventListener("click", (e) => {
+      if (e.target.dataset.up !== undefined){
+        moveGroup(i, -1); return;
+      }
+      if (e.target.dataset.dn !== undefined){
+        moveGroup(i, +1); return;
+      }
+      state.sel = i;
+      state.playBeat = 0;
+      renderAll();
+    });
+    box.appendChild(d);
+  });
+  $("sGroups").textContent = state.groups.length;
+  const loop = state.groups.reduce((s, g) => s + beatToSec(groupEndBeat(g)) + g.rest, 0);
+  $("sLoop").textContent = fmtSec(loop);
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function moveGroup(i, dir){
+  const j = i + dir;
+  if (j < 0 || j >= state.groups.length) return;
+  pushUndo();
+  const t = state.groups[i];
+  state.groups[i] = state.groups[j];
+  state.groups[j] = t;
+  state.sel = j;
+  renderAll();
+}
+
+// ══════════════════════════════════════════════════════════════
+//  右栏
+// ══════════════════════════════════════════════════════════════
+function renderProps(){
+  const g = group();
+  const on = !!g;
+  ["pName","pSkin","pRest","fillAdd","fillSet","clearBtn","dupBtn","delBtn"].forEach((id) => {
+    $(id).disabled = !on;
+  });
+  if (!g){
+    $("pName").value = ""; $("pSkin").value = ""; $("pRest").value = "";
+    return;
+  }
+  $("pName").value = g.name;
+  $("pSkin").value = g.skin;
+  $("pRest").value = g.rest;
+
+  // 统计
+  const sorted = sortNotes(g);
+  $("sCount").textContent = sorted.length;
+  const dur = beatToSec(groupEndBeat(g));
+  $("sDur").textContent = fmtSec(dur);
+
+  let minGapSec = Infinity;
+  const times = sorted.map((n) => beatToSec(n.b));
+  for (let i = 1; i < times.length; i++){
+    const d = times[i] - times[i - 1];
+    if (d > 0.0005) minGapSec = Math.min(minGapSec, d);
+  }
+  if (!isFinite(minGapSec)){
+    $("sGap").textContent = "—";
+    $("sPx").textContent = "—";
+    $("sPx").className = "";
+  } else {
+    $("sGap").textContent = minGapSec.toFixed(3) + " 秒";
+    const px = Math.round(minGapSec * WALK_SPEED);
+    $("sPx").textContent = px + " px";
+    $("sPx").className = px < 70 ? "bad" : px < 120 ? "warn" : "";
+  }
+
+  // 同拍上下
+  let both = 0;
+  const map = {};
+  for (const n of g.notes) map[n.b.toFixed(4)] = (map[n.b.toFixed(4)] || 0) + 1;
+  for (const k in map) if (map[k] > 1) both++;
+  $("sBoth").textContent = both + " 处";
+}
+
+// ══════════════════════════════════════════════════════════════
+//  渲染总入口
+// ══════════════════════════════════════════════════════════════
+function renderAll(){
+  renderList();
+  renderProps();
+  resizeCanvas();
+  draw();
+}
+
+// ══════════════════════════════════════════════════════════════
+//  撤销
+// ══════════════════════════════════════════════════════════════
+function snapshot(){
+  return JSON.stringify(state.groups.map((g) => ({
+    name: g.name, skin: g.skin, rest: g.rest, beatLen: g.beatLen,
+    notes: sortNotes(g),
+  })));
+}
+
+function pushUndo(){
+  undoStack.push(snapshot());
+  if (undoStack.length > 60) undoStack.shift();
+}
+
+function undo(){
+  if (!undoStack.length){ toast("没有可撤销的了"); return; }
+  const s = JSON.parse(undoStack.pop());
+  s.forEach((g) => { g.beatLen = g.beatLen || MIN_BEATS; });
+  state.groups = s;
+  state.sel = clamp(state.sel, 0, state.groups.length - 1);
+  renderAll();
+  toast("已撤销");
+}
+
+// ══════════════════════════════════════════════════════════════
+//  画布交互：点格子 / 涂绘
+// ══════════════════════════════════════════════════════════════
+function hitTest(ev){
+  const g = group();
+  if (!g) return null;
+  const r = cv.getBoundingClientRect();
+  const x = ev.clientX - r.left;
+  const y = ev.clientY - r.top;
+  if (x < PAD_LEFT || x > PAD_LEFT + g.beatLen * pxPerBeat()) return null;
+
+  const step = 1 / state.grid;
+  let beat = Math.floor((x - PAD_LEFT) / pxPerBeat() / step) * step;
+  beat = clamp(round3(beat), 0, g.beatLen - step);
+
+  let row = null;
+  const ra = rowRect(ROW_AIR), rg = rowRect(ROW_GND);
+  if (y >= ra.y && y <= ra.y + ra.h) row = ROW_AIR;
+  else if (y >= rg.y && y <= rg.y + rg.h) row = ROW_GND;
+  if (row === null) return null;
+  return { beat: round3(beat), row };
+}
+
+let painting = null;   // { mode: "add" | "del" }
+
+function noteAt(g, beat, row){
+  return g.notes.find((n) => Math.abs(n.b - beat) < 1e-4 && n.row === row);
+}
+
+function applyPaint(hit){
+  const g = group();
+  if (!g || !hit || !painting) return;
+  if (painting.mode === "add"){
+    if (noteAt(g, hit.beat, hit.row)) return;
+    g.notes.push({ b: hit.beat, row: hit.row });
+  } else {
+    const n = noteAt(g, hit.beat, hit.row);
+    if (!n) return;
+    g.notes.splice(g.notes.indexOf(n), 1);
+  }
+  if (hit.beat + 1e-6 >= g.beatLen){
+    g.beatLen = Math.ceil((hit.beat + 1) / 4) * 4;
+  }
+  renderProps();
+  resizeCanvas();
+  draw();
+}
+
+cv = $("cv");
+ctx = cv.getContext("2d");
+
+cv.addEventListener("pointerdown", (ev) => {
+  if (ev.button !== 0) return;
+  const hit = hitTest(ev);
+  if (!hit) return;
+  const g = group();
+  pushUndo();
+  painting = { mode: noteAt(g, hit.beat, hit.row) ? "del" : "add" };
+  applyPaint(hit);
+  cv.setPointerCapture(ev.pointerId);
+});
+
+cv.addEventListener("pointermove", (ev) => {
+  const hit = hitTest(ev);
+  hover = hit;
+  if (painting) applyPaint(hit);
+  else draw();
+});
+
+cv.addEventListener("pointerup", () => { painting = null; });
+cv.addEventListener("pointerleave", () => { hover = null; painting = null; draw(); });
+cv.addEventListener("contextmenu", (ev) => ev.preventDefault());
+
+// ══════════════════════════════════════════════════════════════
+//  组操作
+// ══════════════════════════════════════════════════════════════
+function newGroupName(){
+  let i = 1;
+  const has = (n) => state.groups.some((g) => g.name === n);
+  while (has("新组" + i)) i++;
+  return "新组" + i;
+}
+
+$("addBtn").addEventListener("click", () => {
+  pushUndo();
+  state.groups.splice(state.sel + 1, 0, {
+    name: newGroupName(), skin: "橙块", rest: 1.0, notes: [], beatLen: MIN_BEATS,
+  });
+  state.sel++;
+  renderAll();
+});
+
+$("dupBtn").addEventListener("click", () => {
+  const g = group();
+  if (!g) return;
+  pushUndo();
+  const copy = JSON.parse(JSON.stringify(g));
+  copy.name = g.name + " 副本";
+  state.groups.splice(state.sel + 1, 0, copy);
+  state.sel++;
+  renderAll();
+  toast("已复制一份");
+});
+
+$("delBtn").addEventListener("click", () => {
+  if (state.groups.length <= 1){ toast("至少留一组", true); return; }
+  const g = group();
+  if (!g) return;
+  if (!confirm("删掉「" + g.name + "」？")) return;
+  pushUndo();
+  state.groups.splice(state.sel, 1);
+  state.sel = clamp(state.sel, 0, state.groups.length - 1);
+  renderAll();
+});
+
+$("clearBtn").addEventListener("click", () => {
+  const g = group();
+  if (!g || !g.notes.length) return;
+  if (!confirm("清空「" + g.name + "」里所有怪？")) return;
+  pushUndo();
+  g.notes = [];
+  renderAll();
+});
+
+// 属性输入
+$("pName").addEventListener("input", (e) => {
+  const g = group();
+  if (!g) return;
+  g.name = e.target.value;
+  renderList();
+});
+$("pSkin").addEventListener("input", (e) => {
+  const g = group(); if (g) g.skin = e.target.value || "橙块";
+});
+$("pRest").addEventListener("input", (e) => {
+  const g = group(); if (!g) return;
+  g.rest = Math.max(0, parseFloat(e.target.value) || 0);
+  renderList();
+});
+
+// 快速铺
+function fill(mode){
+  const g = group();
+  if (!g) return;
+  const start = Math.max(0, parseFloat($("fStart").value) || 0);
+  const count = Math.max(1, parseInt($("fCount").value) || 1);
+  const gap = Math.max(0.125, parseFloat($("fGap").value) || 0.5);
+  const row = parseInt($("fRow").value) === 1 ? ROW_AIR : ROW_GND;
+  pushUndo();
+  if (mode === "set") g.notes = [];
+  for (let i = 0; i < count; i++){
+    const b = round3(start + i * gap);
+    if (!noteAt(g, b, row)) g.notes.push({ b, row });
+  }
+  g.beatLen = Math.max(g.beatLen, Math.ceil((start + (count - 1) * gap + 1) / 4) * 4);
+  renderAll();
+  toast(mode === "set" ? "已覆盖：" + count + " 只" : "已追加：" + count + " 只");
+}
+$("fillAdd").addEventListener("click", () => fill("add"));
+$("fillSet").addEventListener("click", () => fill("set"));
+
+// 加长 / 缩短谱面（每组自己的长度，按 4 拍一小节走）
+$("growBtn").addEventListener("click", () => {
+  const g = group(); if (!g) return;
+  pushUndo();
+  g.beatLen += 4;
+  renderAll();
+});
+$("shrinkBtn").addEventListener("click", () => {
+  const g = group(); if (!g) return;
+  const end = Math.ceil((groupEndBeat(g) + 0.001) / 4) * 4;
+  const nb = Math.max(MIN_BEATS, Math.max(end, g.beatLen - 4));
+  if (nb >= g.beatLen){ toast("这一组已经到最短了（后面不能再裁）", true); return; }
+  pushUndo();
+  g.beatLen = nb;
+  renderAll();
+});
+
+// ══════════════════════════════════════════════════════════════
+//  播放 + 节拍器
+// ══════════════════════════════════════════════════════════════
+let ac = null, lastTick = 0, lastBeatInt = -1;
+
+function click_(freq, dur, gain){
+  if (!state.metro) return;
+  try{
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "square";
+    o.frequency.value = freq;
+    g.gain.value = gain;
+    o.connect(g); g.connect(ac.destination);
+    const t = ac.currentTime;
+    g.gain.setValueAtTime(gain, t);
+    g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+    o.start(t); o.stop(t + dur + 0.01);
+  }catch(e){ /* 静音就算了 */ }
+}
+
+function loop(now){
+  if (!state.playing) return;
+  const g = group();
+  const dt = lastTick ? (now - lastTick) / 1000 : 0;
+  lastTick = now;
+  state.playBeat += dt / secPerBeat();
+
+  if (g){
+    if (state.playBeat >= g.beatLen){
+      state.playBeat = 0;
+      lastBeatInt = -1;
+    }
+    const bi = Math.floor(state.playBeat);
+    if (bi !== lastBeatInt){
+      lastBeatInt = bi;
+      click_(bi % 4 === 0 ? 1320 : 880, 0.035, bi % 4 === 0 ? 0.16 : 0.09);
+    }
+    // 让播放头留在视野里
+    const sc = $("scroll");
+    const x = PAD_LEFT + state.playBeat * pxPerBeat();
+    if (x < sc.scrollLeft + 40 || x > sc.scrollLeft + sc.clientWidth - 40){
+      sc.scrollLeft = Math.max(0, x - sc.clientWidth * 0.45);
+    }
+  }
+  draw();
+  requestAnimationFrame(loop);
+}
+
+function togglePlay(){
+  state.playing = !state.playing;
+  $("playBtn").textContent = state.playing ? "■ 停止" : "▶ 播放";
+  if (state.playing){
+    if (!ac && state.metro){
+      try{ ac = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){}
+    }
+    lastTick = 0; lastBeatInt = -1;
+    if (!group()) return;
+    requestAnimationFrame(loop);
+  } else {
+    draw();
+  }
+}
+$("playBtn").addEventListener("click", togglePlay);
+
+// ══════════════════════════════════════════════════════════════
+//  顶栏
+// ══════════════════════════════════════════════════════════════
+$("bpm").addEventListener("input", (e) => {
+  const v = clamp(parseFloat(e.target.value) || 110, 40, 260);
+  state.bpm = v;
+  draw();
+  renderProps();
+});
+$("grid").addEventListener("change", (e) => {
+  state.grid = parseInt(e.target.value) || 8;
+  draw();
+});
+$("zoom").addEventListener("input", (e) => {
+  state.zoom = (parseInt(e.target.value) || 100) / 100;
+  resizeCanvas();
+  draw();
+});
+$("metro").addEventListener("change", (e) => {
+  state.metro = e.target.checked;
+  if (state.metro && !ac){
+    try{ ac = new (window.AudioContext || window.webkitAudioContext)(); }catch(err){}
+  }
+});
+
+// ══════════════════════════════════════════════════════════════
+//  导出 .gd
+// ══════════════════════════════════════════════════════════════
+function gdHead(){
+  return [
+    'extends RefCounted',
+    '## 怪物组 —— **第一关的怪全从这张表来，代码只负责读**。',
+    '##',
+    '## 【它是什么】这不是「一队几只、隔多久」，而是一张**谱面**：',
+    '## 每一组里写清楚「第几秒、哪一排」来一只，像乐谱一样一个一个点出来。',
+    '## 想加密、想留空、想上下交替、想两只几乎同时来，都只是改这里的数字。',
+    '##',
+    '## 【每一组的字段】',
+    '##   名   = 组名。**随机池**里用这个名字引用；也方便看懂。',
+    '##   歇   = 这一组**最后一拍之后**再歇几秒才开下一组。',
+    '##   皮   = 外观标识，**换皮就改这里**（现在只有 "橙块"）。',
+    '##   谱   = 音符表，一项一只：[相对这一组开始的秒数, 行]。',
+    '##          行 0 = 地面排，行 1 = 空中排。**必须按时间从小到大排好。**',
+    '##          同一时刻写两条 = 上下同时来（玩家得用 J+K 双押）。',
+    '##',
+    '## 【这份文件怎么来的】`调试工具/怪物组谱面编辑器.html` 导出。',
+    '## 手改也行；想回编辑器改，就在网页里点「导入…」选这份文件。',
+    '##',
+    '## 【随机池】`关卡` 里列出的组名，游戏会**随机抽**（不按顺序、不连着抽同一段）。',
+    '## 这一段发完歇 `歇` 秒，再抽下一段。想让某段更常出现就手改那行多写一次名字',
+    '## （本页导出时按「一个组一次」重写，会覆盖手写的权重）。',
+    '## 名字写错不会崩：找不到就退回第一组。',
+    '',
+    '## @bpm ' + state.bpm,
+    '## @格 ' + state.grid,
+    '',
+  ];
+}
+
+function toGd(){
+  const L = gdHead();
+  L.push('## 所有可用的组。');
+  L.push('const 组 := [');
+  for (const g of state.groups){
+    const notes = sortNotes(g);
+    L.push('\t{');
+    L.push('\t\t"名": ' + gdStr(g.name) + ',');
+    L.push('\t\t"皮": ' + gdStr(g.skin || "橙块") + ',');
+    L.push('\t\t"歇": ' + (Math.round(g.rest * 100) / 100).toFixed(2) + ',');
+    L.push('\t\t"谱": [');
+    // 一行 4 只
+    const cells = notes.map((n) =>
+      '[' + beatToSec(n.b).toFixed(3) + ', ' + n.row + ']');
+    if (cells.length === 0){
+      L.push('\t\t\t# 空的：这一组不出怪（留着当间隔）');
+    } else {
+      for (let i = 0; i < cells.length; i += 4){
+        L.push('\t\t\t' + cells.slice(i, i + 4).join(', ') + ',');
+      }
+    }
+    L.push('\t\t],');
+    L.push('\t},');
+  }
+  L.push(']');
+  L.push('');
+  L.push('## 这一关的流程：一组接一组，取完循环。');
+  L.push('const 关卡 := [' + state.groups.map((g) => gdStr(g.name)).join(', ') + ']');
+  L.push('');
+  return L.join('\n');
+}
+
+function gdStr(s){
+  return '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+}
+
+function download(name, text){
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function save(){
+  // 重名检查（游戏按名字取组，重名会永远取到第一个）
+  const seen = {};
+  const dup = [];
+  for (const g of state.groups){
+    if (seen[g.name]) dup.push(g.name);
+    seen[g.name] = true;
+  }
+  if (dup.length){
+    toast("组名重复：" + dup.join(" / ") + "　先改成不同的名字", true);
+    return;
+  }
+  const empty = state.groups.filter((g) => g.notes.length === 0).map((g) => g.name);
+  download("怪物组.gd", toGd());
+  toast("已导出 怪物组.gd" + (empty.length ? "（注意：" + empty.join("，") + " 是空的）" : ""));
+}
+
+$("saveBtn").addEventListener("click", save);
+
+// ══════════════════════════════════════════════════════════════
+//  导入 .gd / .json
+// ══════════════════════════════════════════════════════════════
+$("importBtn").addEventListener("click", () => $("fileInput").click());
+
+$("fileInput").addEventListener("change", (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try{
+      const txt = String(rd.result);
+      const data = f.name.toLowerCase().endsWith(".json") ? parseJson(txt) : parseGd(txt);
+      if (!data.groups.length) throw new Error("没读到任何怪物组");
+      pushUndo();
+      state.bpm = data.bpm || state.bpm;
+      state.grid = data.grid || state.grid;
+      $("bpm").value = state.bpm;
+      $("grid").value = String(state.grid);
+      state.groups = data.groups;
+      state.sel = 0;
+      state.playBeat = 0;
+      renderAll();
+      toast("已导入 " + data.groups.length + " 组 / BPM " + state.bpm);
+    }catch(err){
+      toast("导入失败：" + err.message, true);
+    }
+  };
+  rd.readAsText(f, "utf-8");
+  e.target.value = "";
+});
+
+// 从 [ 起找配对 ]，忽略引号里的内容
+function sliceBracket(text, open){
+  if (open < 0) return "";
+  let depth = 0, inStr = false, esc = false;
+  for (let i = open; i < text.length; i++){
+    const c = text[i];
+    if (inStr){
+      if (esc) esc = false;
+      else if (c === "\\") esc = true;
+      else if (c === '"') inStr = false;
+      continue;
+    }
+    if (c === '"'){ inStr = true; continue; }
+    if (c === "[") depth++;
+    else if (c === "]"){ depth--; if (depth === 0) return text.slice(open, i + 1); }
+  }
+  return text.slice(open);
+}
+
+// 从组字典里抠字段：先找字符串（支持 \" 转义），再找数字
+function pickField(body, key){
+  let m = body.match(new RegExp('"' + key + '"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"'));
+  if (m) return m[1].replace(/\\"/g, '"').replace(/\\\\/g, "\\");
+  m = body.match(new RegExp('"' + key + '"\\s*:\\s*(-?[\\d.]+)'));
+  return m ? m[1] : null;
+}
+
+function parseGd(text){
+  const bpmM = text.match(/@bpm\s+([\d.]+)/);
+  const gridM = text.match(/@\s*格\s+(\d+)/);
+  const bpm = bpmM ? parseFloat(bpmM[1]) : 110;
+
+  const gi = text.indexOf("const 组");
+  let block = "";
+  if (gi >= 0) block = sliceBracket(text, text.indexOf("[", gi));
+
+  const groups = [];
+  const re = /\{([^{}]*)\}/g;
+  let m;
+  while ((m = re.exec(block))){
+    const body = m[1];
+    const name = pickField(body, "名") || ("组" + (groups.length + 1));
+    const skin = pickField(body, "皮") || "橙块";
+    const restRaw = pickField(body, "歇");
+    const rest = restRaw === null ? 1.2 : parseFloat(restRaw);
+
+    const notes = [];
+    const pm = body.match(/"谱"\s*:\s*\[([\s\S]*)\]/);
+    if (pm){
+      const nr = /\[\s*(-?[\d.]+)\s*,\s*(\d)\s*\]/g;
+      let n;
+      while ((n = nr.exec(pm[1]))){
+        const sec = parseFloat(n[1]);
+        notes.push({ b: sec / (60 / bpm), row: parseInt(n[2]) === 1 ? 1 : 0 });
+      }
+    }
+    // 兼容「只数 / 间隔 / 行」的老写法
+    if (!notes.length && body.indexOf('"只数"') >= 0){
+      const cnt = parseInt(pickField(body, "只数")) || 3;
+      const gap = parseFloat(pickField(body, "间隔")) || 0.42;
+      const row = parseInt(pickField(body, "行")) || 0;
+      for (let i = 0; i < cnt; i++) notes.push({ b: (i * gap) / (60 / bpm), row });
+    }
+    groups.push({ name, skin, rest, notes, beatLen: MIN_BEATS });
+  }
+
+  // 关卡顺序
+  const ki = text.indexOf("const 关卡");
+  let order = [];
+  if (ki >= 0){
+    const kb = sliceBracket(text, text.indexOf("[", ki));
+    order = [...kb.matchAll(/"((?:[^"\\]|\\.)*)"/g)]
+      .map((x) => x[1].replace(/\\"/g, '"').replace(/\\\\/g, "\\"));
+  }
+  let ordered = [];
+  if (order.length){
+    const pool = groups.slice();
+    for (const nm of order){
+      const idx = pool.findIndex((g) => g.name === nm);
+      if (idx >= 0) ordered.push(pool.splice(idx, 1)[0]);
+    }
+    ordered = ordered.concat(pool);
+  } else {
+    ordered = groups;
+  }
+
+  // 对齐网格 + 拍长
+  const grid = gridM ? parseInt(gridM[1]) : 8;
+  const per = 1 / grid;
+  for (const g of ordered){
+    g.notes = g.notes.map((n) => ({
+      b: Math.round(n.b / per) * per,
+      row: n.row,
+    }));
+    // 去重
+    const seen = new Set();
+    g.notes = g.notes.filter((n) => {
+      const k = n.b.toFixed(4) + "|" + n.row;
+      if (seen.has(k)) return false;
+      seen.add(k); return true;
+    });
+    g.beatLen = needBeats(g);
+  }
+  return { bpm, grid, groups: ordered };
+}
+
+function parseJson(text){
+  const d = JSON.parse(text);
+  return {
+    bpm: d.bpm || 110,
+    grid: d.grid || 8,
+    groups: (d.groups || []).map((g) => ({
+      name: g.name || "未命名",
+      skin: g.skin || "橙块",
+      rest: typeof g.rest === "number" ? g.rest : 1.2,
+      beatLen: Math.max(MIN_BEATS, g.beatLen || MIN_BEATS),
+      notes: (g.notes || []).map((n) => ({ b: n.b, row: n.row ? 1 : 0 })),
+    })),
+  };
+}
+
+// ══════════════════════════════════════════════════════════════
+//  快捷键
+// ══════════════════════════════════════════════════════════════
+window.addEventListener("keydown", (e) => {
+  const inField = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s"){
+    e.preventDefault();
+    save();
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z"){
+    e.preventDefault();
+    undo();
+    return;
+  }
+  if (e.code === "Space" && !inField){
+    e.preventDefault();
+    togglePlay();
+  }
+});
+
+// ══════════════════════════════════════════════════════════════
+//  启动
+// ══════════════════════════════════════════════════════════════
+state.groups = defaultGroups();
+state.groups.forEach((g) => { g.beatLen = needBeats(g); });
+renderAll();
+</script>
+</body>
+</html>

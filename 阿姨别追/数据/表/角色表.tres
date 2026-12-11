@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RoleTable" format=3]
+
+[ext_resource type="Script" path="res://数据/表/角色数据.gd" id="1_uxthq"]
+[ext_resource type="Script" path="res://数据/表/角色表.gd" id="2_wo175"]
+
+[sub_resource type="Resource" id="Resource_c62f0"]
+script = ExtResource("1_uxthq")
+id = &"主角"
+label = "主角"
+speed = 800.0
+accel = 4000.0
+friction = 7200.0
+swing = 0.12
+recover = 0.1
+combo_window = 0.22
+fall_speed = 800.0
+fall_gravity = 2000.0
+
+[resource]
+script = ExtResource("2_wo175")
+items = Array[ExtResource("1_uxthq")]([SubResource("Resource_c62f0")])

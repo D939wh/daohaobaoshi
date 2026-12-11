@@ -454,7 +454,7 @@ func _按开始() -> void:
 	# meta 的键只能用 ASCII（中文会报 Invalid metadata identifier），所以叫 tile_phase。
 	get_tree().root.set_meta("tile_phase",
 		minf(_地砖[0].position.x, _地砖[1].position.x))
-	# 走「地图管理」登记过的路由；路径只写在地图路由表里，这里只认名字。
+	# 走「地图管理」登记过的关卡；路径只写在 数据/表/关卡表.tres 里，这里只认名字。
 	MapManager.切到("第一关")
 
 

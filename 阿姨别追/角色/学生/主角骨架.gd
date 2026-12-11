@@ -52,6 +52,9 @@ extends Node2D
 
 @export_group("朝向")
 @export var 默认朝右: bool = true      ## 开局面朝哪边
+## 0 = 跟着速度自动翻（默认）；+1 / -1 = 由外部锁死朝哪边。
+## 第一关「按住 A 转身 + 按住 J 回头砍」用它：人继续往前跑，脸朝后挥刀。
+var 朝向锁: int = 0
 
 @export_group("调试")
 ## >0 时直接按这个比例播放跑动，不看实际速度。调参时把它拉到 1 就能在编辑器里预览
@@ -106,7 +109,9 @@ func _process(delta: float) -> void:
 		_上次位置 = 父.global_position
 		_已有上次 = true
 	var 横 := 位速.x
-	if absf(横) > 6.0:
+	if 朝向锁 != 0:
+		_朝向 = 朝向锁
+	elif absf(横) > 6.0:
 		_朝向 = 1 if 横 > 0.0 else -1
 	# 再平滑一道：目标值万一还是跳，实际值按时间常数追过去，不会一帧到位
 	var 目标比 := clampf(位速.length() / 参考速度, 0.0, 1.0)

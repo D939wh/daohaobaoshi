@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://角色/跑道怪/跑道怪.gd" id="1_mon"]
+[ext_resource type="Script" path="res://角色/受击表现/受击表现.gd" id="2_fx"]
+
+[node name="跑道怪" type="Node2D"]
+script = ExtResource("1_mon")
+
+[node name="受击表现" type="Node" parent="."]
+script = ExtResource("2_fx")

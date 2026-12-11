@@ -1,8 +1,8 @@
 [gd_scene load_steps=40 format=3]
 
-[ext_resource type="Script" path="res://场景/场景状态.gd" id="1_状态"]
-[ext_resource type="Script" path="res://场景/灯组.gd" id="2_灯组"]
-[ext_resource type="Script" path="res://场景/按状态显隐.gd" id="3_显隐"]
+[ext_resource type="Script" path="res://场景/测试/场景状态.gd" id="1_状态"]
+[ext_resource type="Script" path="res://场景/测试/灯组.gd" id="2_灯组"]
+[ext_resource type="Script" path="res://场景/测试/按状态显隐.gd" id="3_显隐"]
 [ext_resource type="Script" path="res://场景/物件代理/物件代理.gd" id="4_代理"]
 [ext_resource type="PackedScene" path="res://角色/学生/student.tscn" id="5_学生"]
 [ext_resource type="PackedScene" path="res://角色/宿管/剪影/剪影.tscn" id="6_剪影"]
